@@ -1,0 +1,5 @@
+---
+layout: null
+---
+{% for p in site.work %}.vt-{{ p.slug }}{view-transition-name:{{ p.slug }}}
+{% endfor %}

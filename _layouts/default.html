@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.web3forms.com; form-action https://api.web3forms.com; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.url == "/" %}Casey Arterburn, technical artist and mixed reality developer{% else %}{{ page.title }} · Casey Arterburn{% endif %}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url | remove: '.html' }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ page.url | remove: '.html' }}">
+<meta property="og:image" content="{{ site.url }}/img/{{ page.lead | default: 'hyperion/1' }}.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#171616">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/afacad-flux-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/caps.css">
+<link rel="stylesheet" href="/css/work.css">
+<script src="/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Casey Arterburn, home">{% include mark.html %}<span class="name">Casey Arterburn</span></a>
+  <nav aria-label="Main">
+    {%- assign here = page.url | remove: ".html" -%}
+    <a href="/"{% if here == "/" %} aria-current="page"{% elsif page.collection == "work" %} aria-current="true"{% endif %}>Work</a>
+    <a href="/about"{% if here == "/about" %} aria-current="page"{% endif %}>About</a>
+    <a href="/resume"{% if here == "/resume" %} aria-current="page"{% endif %}>Resume</a>
+    <a href="/contact"{% if here == "/contact" %} aria-current="page"{% endif %}>Contact</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+{{ content }}
+</main>
+<footer class="foot">
+  <p>© Casey Arterburn {{ site.time | date: "%Y" }}. All rights reserved.</p>
+  <p><a href="https://www.linkedin.com/in/carterburn">LinkedIn</a> <a href="https://www.artstation.com/averageace">ArtStation</a></p>
+</footer>
+</body>
+</html>

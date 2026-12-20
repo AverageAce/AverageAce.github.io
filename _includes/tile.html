@@ -1,0 +1,5 @@
+{%- assign p = include.p -%}
+<li class="tile{% if include.lead %} tile-lead{% endif %}"><a href="{{ p.url }}">
+  <span class="tile-art vt-{{ p.slug }}">{% if include.lead %}{% include picture.html id=p.lead sizes="(min-width: 1000px) 1200px, (min-width: 560px) 178vw, 178vw" alt="" eager=true %}{% else %}{% include picture.html id=p.lead sizes="(min-width: 1400px) 600px, (min-width: 1000px) 44vw, (min-width: 560px) 88vw, 178vw" alt="" eager=include.eager %}{% endif %}</span>
+  <span class="tile-text"><span class="tile-title">{{ p.title }}</span><span class="tile-meta">{{ p.role }}{% if p.year %} · {{ p.year }}{% endif %}</span></span>
+</a></li>
