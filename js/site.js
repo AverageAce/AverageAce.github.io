@@ -1,4 +1,4 @@
-// The site works without this file. It adds: picture placeholders and retries, the moving key light on tiles,
+// The site works without this file. It adds: picture placeholders and retries,
 // the final/clay divider, the full-size viewer and the contact form.
 "use strict";
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -31,14 +31,6 @@ for (const img of $$("picture img")) {
   };
   img.addEventListener("load", done); img.addEventListener("error", failed);
   if (img.complete) (img.naturalWidth ? done : failed)(); else img.classList.add("wait");
-}
-
-// Key light: a warm light follows the pointer across a tile and lifts only what is already bright.
-if (matchMedia("(hover: hover)").matches && !calm.matches) for (const art of $$(".tile-art")) {
-  art.closest("a").addEventListener("pointermove", (e) => {
-    const r = art.getBoundingClientRect();
-    art.style.setProperty("--x", `${e.clientX - r.left}px`); art.style.setProperty("--y", `${e.clientY - r.top}px`);
-  }, { passive: true });
 }
 
 // Final and clay: the divider follows the pointer or the arrow keys.

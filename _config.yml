@@ -1,7 +1,7 @@
 title: Casey Arterburn
 url: https://averageace.github.io
 # The contact form. Web3Forms sends you this key by email. Without it, the Contact page shows your links and no form.
-contact_key: ""
+contact_key: "3baff778-aca9-4055-a78b-c0d2ac4cc306"
 collections:
   work:
     output: true

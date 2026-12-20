@@ -9,6 +9,7 @@ lead: "ship-weapons/14"
 lead_cap: "Three sizes, side by side"
 redirect_from: "/asset-5c"
 place: "Impeller Studios"
+year: "2016–2017"
 order: 3
 part_of: "in-the-black"
 groups:
@@ -34,3 +35,4 @@ groups:
       - {"n": "15", "cap": "Three sizes, base materials"}
 ---
 
+Weapon systems used by various different corporations and combat platforms in In the Black. These models represent early concepts for light, medium, and heavy munitions for the game leading into the Kickstarter campaign in 2016–2017.

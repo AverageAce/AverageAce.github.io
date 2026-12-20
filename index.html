@@ -9,7 +9,7 @@ lead: hyperion/1
   <p class="actions"><a class="btn btn-main" href="/resume">Read my resume</a></p>
 </div>
 {% assign top = site.work | where: "part_of", "" | sort: "order" %}
-<h2 class="grid-title">Selected work, 2014 to 2022</h2>
+<h2 class="grid-title">Selected work, 2014 to 2023</h2>
 <ul class="grid grid-home">
 {% for p in top %}{% if forloop.first %}{% include tile.html p=p lead=true %}{% else %}{% assign soon = false %}{% if forloop.index < 4 %}{% assign soon = true %}{% endif %}{% include tile.html p=p eager=soon %}{% endif %}{% endfor %}
 <li class="tile tile-more"><a href="https://www.artstation.com/averageace"><strong>More on ArtStation</strong><span>My portfolio there</span></a></li>

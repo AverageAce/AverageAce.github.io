@@ -8,7 +8,7 @@ folder: "kusa-kp9"
 lead: "kusa-kp9/1"
 lead_cap: "The finished weapon"
 redirect_from: "/asset-1"
-year: "2021"
+year: "2022–2023"
 order: 2
 part_of: ""
 compare: {"from": "kusa-kp9/4", "to": "kusa-kp9/10"}

@@ -8,7 +8,7 @@ folder: "srs99d-sniper-rifle"
 lead: "srs99d-sniper-rifle/1"
 lead_cap: "Tan finish"
 redirect_from: "/asset-2"
-year: "2020"
+year: "2022"
 order: 4
 part_of: ""
 compare: {"from": "srs99d-sniper-rifle/5", "to": "srs99d-sniper-rifle/18"}

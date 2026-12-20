@@ -26,3 +26,4 @@ groups:
       - {"n": "9", "cap": "In shadow", "span": "half"}
 ---
 
+During my time with Impeller I was asked to refine the visuals for large asteroids and other existing environments such as an asteroid mining facility and an abandoned mine shaft that represented an early exploration for a tutorial level. I was tasked with not only concepting and designing the tutorial environment, but also building out the first in-game variations of it which involved designing modular mining conveyance machinery and animating robotic arms to bring the environment to life. The screenshots below also showcase some of the procedural materials I developed for bringing more granular detail to the large surfaces of asteroids.
