@@ -16,7 +16,23 @@ The renders are the reason the site exists. Everything else gives them room, say
 - GitHub Pages builds the pages with Jekyll. Project addresses name the project, and the old addresses forward.
 - Public pages use general wording for military service: no state, no unit.
 
-- The logo and the lettering of the name both change: an improved version of the old ones, or new ones. The draft shows a new pair, not yet chosen by the owner.
+- The logo and the lettering of the name both change: an improved version of the old ones, or new ones.
+
+## Approved (20 December 2026, draft answers)
+
+- The draft replaces the 2024 site, and keeps being refined: the owner found it still basic.
+- The logo starts from the owner's four signs (cube, headset, code, helmet), redrawn. Which redrawing is open in round 2.
+- More motion, from creative options. The pointer light on tiles is removed: it distracted and covered the pictures.
+- The contact form uses Web3Forms with the owner's key.
+- KP9 is from 2022–2023 and the SRS99D rifle from 2022. Ship Weapons is from 2016–2017 (the owner's text).
+- The owner wrote the introductions to Ship Weapons and Environments.
+- The words on the pages get an edit pass, in the voice of the new headline.
+- New typefaces: professional, clean and uncommon, with a distinct face allowed for the name and page titles. The site follows the UI rules.
+- The history cleanup also removes the old About and KP9 texts.
+
+## Open in round 2
+
+Type direction, logo redrawing, motions, headline, a Codex check, and the form's first real message. The page: `_Resume/work/pages/site-round2.data.js`.
 
 ## Look
 
@@ -47,7 +63,6 @@ Each motion has one purpose, uses `transform` and `opacity`, and goes away under
 | Motion | Purpose |
 | --- | --- |
 | Tile to project page | The picture travels from the tile to its place on the page, so that the visitor keeps their bearings |
-| Key light on a tile | A warm light follows the pointer, as a light does in a 3D scene, and shows which tile will open |
 | Final and clay divider | The visitor wipes between the finished render and the clay render. It moves once by itself, to show that it can. It stands right under the hero picture, with both sides labeled |
 | Pictures arriving | A small rise while scrolling, at full brightness |
 | Tiles, buttons | A 4 px lift on hover, a small press on click (MOT-14, MOT-19) |
@@ -70,9 +85,7 @@ Checked by Claude, with one independent check and one follow-up by Codex (`gpt-6
 
 | Rule | Place | State |
 | --- | --- | --- |
-| EFF-01 | Contact form | Built. Waits for the owner's key. Without it, the page shows links only |
-| HON, text | KP9 and SRS99D | Title and text give different years. The owner decides |
-| LST-01 | Ship Weapons, Environments | No introduction. The owner writes a few sentences |
+| EFF-01 | Contact form | Key in place. Waits for the owner's first real message |
 | BTN-01 | THAAD videos | "Part 1" and "part 2" do not say what each shows |
 | LOD-04 | Pictures | A slow picture has no time limit of its own. The browser ends the wait |
 
