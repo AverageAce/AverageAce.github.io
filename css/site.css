@@ -1,6 +1,5 @@
 /* Casey Arterburn's portfolio. Plain CSS, no framework. Colors and sizes are set once, here. */
 @font-face{font-family:"Afacad Flux";src:url(/fonts/afacad-flux-latin-wght-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-@font-face{font-family:Monoton;src:url(/fonts/monoton-latin-400-normal.woff2) format("woff2");font-display:swap}
 :root{
   --bg:#171616; --bar:#0d0c0c; --s1:#211f1f; --s2:#2d2a2a;
   --text:#e8e4e1; --dim:#b8b1ac; --faint:#9b948f;
@@ -30,7 +29,9 @@ img{display:block}
 .bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar-h);padding:0 var(--pad);background:rgb(13 12 12/.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;min-height:48px;min-width:44px;color:#fff;text-decoration:none}
 .mark{width:52px;height:52px;flex:none}
-.name{font:400 1.45rem/1 Monoton,sans-serif;font-variant:small-caps;white-space:nowrap}
+.mark g{transition:transform .25s var(--ease)}
+.name{font-size:1.7rem;font-weight:850;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.name span{font-weight:350}
 .bar nav{display:flex;flex-wrap:wrap;gap:4px}
 .bar nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:var(--dim);text-decoration:none;position:relative;border-radius:8px;transition:color .15s}
 .bar nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:3px;border-radius:2px;background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
@@ -162,6 +163,7 @@ form h2{margin-bottom:4px}
 .foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--text)}
 
 @media (hover:hover){
+  .brand:hover .m-solid{transform:translateX(-2px)}.brand:hover .m-wire{transform:translateX(2px)}
   .bar nav a:hover{color:#fff}.bar nav a:hover::after{transform:none}
   .btn:hover{border-color:#fff;background:rgb(255 255 255/.07)}
   .btn-main:hover{background:#ff7a5f;border-color:#ff7a5f}
@@ -222,5 +224,5 @@ form h2{margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .tile a:hover .tile-art::after{opacity:0}
-  .tile a:hover,.tile a:hover img,.links a:hover,.next a:hover .next-title,.btn:active{transform:none}
+  .brand:hover .mark g,.tile a:hover,.tile a:hover img,.links a:hover,.next a:hover .next-title,.btn:active{transform:none}
 }

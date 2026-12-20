@@ -8,7 +8,7 @@ The renders are the reason the site exists. Everything else gives them room, say
 
 ## Approved (20 December 2026)
 
-- Direction "Gallery first": the dark page, the square grid and the red-orange mark stay. One line says who the owner is. Each tile shows title, role and year. Project pages are short case pages. The display font stays in the name only.
+- Direction "Gallery first": the dark page, the square grid and the red-orange mark stay. One line says who the owner is. Each tile shows title, role and year. Project pages are short case pages.
 - A picture never appears below its own quality. It is never shown larger than its own pixels.
 - Placeholders stand in for anything that loads.
 - Tasteful, modern motion across the site.
@@ -16,7 +16,7 @@ The renders are the reason the site exists. Everything else gives them room, say
 - GitHub Pages builds the pages with Jekyll. Project addresses name the project, and the old addresses forward.
 - Public pages use general wording for military service: no state, no unit.
 
-- Logo, stand-in for now: the owner's drawing `concepts/logo-concept-1.png`, unchanged, at every size. `tools/logo.mjs` makes the sizes.
+- The logo and the lettering of the name both change: an improved version of the old ones, or new ones. The draft shows a new pair, not yet chosen by the owner.
 
 ## Look
 
@@ -26,7 +26,8 @@ The renders are the reason the site exists. Everything else gives them room, say
 | Surfaces | `#211f1f`, `#2d2a2a`: lighter means higher (COL-09) |
 | Text tiers | `#e8e4e1`, `#b8b1ac`, `#9b948f` (TYP-01, COL-07) |
 | Accent | `#e74c32` for the current page and the one main action. `#ff8266` for links in text (COL-03, COL-08) |
-| Type | Afacad Flux for everything. Monoton, in small capitals, for the name in the bar |
+| Type | Afacad Flux for everything. In the bar, "Casey" is heavy and "Arterburn" light |
+| Mark (draft) | A cube, half finished render, half wireframe. It repeats the idea of the final and clay divider. Inline SVG, under 1 KB |
 | Running text | 18 px or more, left-aligned, at most 65 characters to a line (TYP-06) |
 | Targets | At least 44 px, buttons 48 px, form fields 56 px (BTN-03, FRM-04) |
 | Corners | Tiles 14 px, pictures and controls 10 px |
@@ -74,7 +75,6 @@ Checked by Claude, with one independent check and one follow-up by Codex (`gpt-6
 | LST-01 | Ship Weapons, Environments | No introduction. The owner writes a few sentences |
 | BTN-01 | THAAD videos | "Part 1" and "part 2" do not say what each shows |
 | LOD-04 | Pictures | A slow picture has no time limit of its own. The browser ends the wait |
-| ICO, logo | Bar and browser tab | The logo's thin lines fade on ordinary screens. A heavier small version is proposed |
 
 ### Waiting checks
 
