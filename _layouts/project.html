@@ -14,11 +14,6 @@ layout: default
     </dl>
   </header>
   <div class="hero vt-{{ page.slug }}">{% include shot.html id=page.lead cap=page.lead_cap name=page.title eager=true %}</div>
-  {% assign words = content | strip_html | strip_newlines | strip %}{% if words != "" or page.links %}
-  <div class="story">
-    {{ content }}
-    {% if page.links %}<p class="actions">{% for l in page.links %}<a class="btn" href="{{ l.url }}">{{ l.text }}</a>{% endfor %}</p>{% endif %}
-  </div>{% endif %}
   {% if page.compare %}
   {% assign a = site.data.images[page.compare.from] %}
   <section class="compare" aria-labelledby="h-compare">
@@ -27,11 +22,17 @@ layout: default
       {% assign ca = page.title | append: ": textured render" %}{% assign cb = page.title | append: ": clay render from the same camera" %}
       {% include picture.html id=page.compare.from sizes="min(94vw, 1280px)" alt=ca %}
       <div class="over">{% include picture.html id=page.compare.to sizes="min(94vw, 1280px)" alt=cb %}</div>
+      <span class="side side-a">Final</span><span class="side side-b">Clay</span>
       <span class="edge" aria-hidden="true"></span>
       <input type="range" min="0" max="100" value="50" step="1" aria-label="Share of the picture that shows the clay render">
     </div>
     <p class="hint">Drag across the picture, or use the arrow keys.</p>
   </section>{% endif %}
+  {% assign words = content | strip_html | strip_newlines | strip %}{% if words != "" or page.links %}
+  <div class="story">
+    {{ content }}
+    {% if page.links %}<p class="actions">{% for l in page.links %}<a class="btn" href="{{ l.url }}">{{ l.text }}</a>{% endfor %}</p>{% endif %}
+  </div>{% endif %}
   {% assign parts = site.work | where: "part_of", page.slug | sort: "order" %}{% if parts.size > 0 %}
   <section class="group" aria-labelledby="h-parts">
     <h2 id="h-parts">What I made for it <span class="count">{{ parts.size }}</span></h2>
@@ -39,7 +40,7 @@ layout: default
   </section>{% endif %}
   {% for g in page.groups %}
   <section class="group" aria-labelledby="g{{ forloop.index }}">
-    <h2 id="g{{ forloop.index }}">{{ g.name }} {% if g.pics.size > 1 %}<span class="count">{{ g.pics.size }}</span>{% endif %}</h2>
+    <h2 id="g{{ forloop.index }}">{{ g.name }} {% if g.pics.size > 1 %}<span class="count">{{ g.pics.size }}</span>{% endif %}<span class="of" aria-hidden="true">{{ page.title }}</span></h2>
     <div class="shots">{% for s in g.pics %}{% assign id = page.folder | append: "/" | append: s.n %}{% include shot.html id=id cap=s.cap name=page.title span=s.span %}{% endfor %}</div>
   </section>{% endfor %}
   {% assign ring = site.work | where: "part_of", page.part_of | sort: "order" %}{% for p in ring %}{% if p.slug == page.slug %}{% assign i = forloop.index %}{% endif %}{% endfor %}{% assign next = ring[i] | default: ring[0] %}

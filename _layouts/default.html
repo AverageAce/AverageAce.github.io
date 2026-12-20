@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.web3forms.com; form-action https://api.web3forms.com; base-uri 'none'">
+{% if page.url contains "/contact" and site.contact_key != "" %}{% assign mail = "https://api.web3forms.com" %}{% else %}{% assign mail = "'none'" %}{% endif -%}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src {{ mail }}; form-action {{ mail }}; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.url == "/" %}Casey Arterburn, technical artist and mixed reality developer{% else %}{{ page.title }} · Casey Arterburn{% endif %}</title>
 <meta name="description" content="{{ page.description | escape }}">
@@ -14,7 +15,8 @@
 <meta property="og:image" content="{{ site.url }}/img/{{ page.lead | default: 'hyperion/1' }}.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#171616">
-<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" href="/fonts/afacad-flux-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/caps.css">

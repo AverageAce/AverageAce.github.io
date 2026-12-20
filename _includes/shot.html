@@ -1,6 +1,6 @@
 {%- comment -%} id, cap, name (what the picture belongs to), span, eager {%- endcomment -%}
 {%- assign im = site.data.images[include.id] -%}
 <figure class="shot{% if include.span %} {{ include.span }}{% endif %}">
-  <button type="button" class="frame cap-{{ im.w }}" data-full="/img/{{ include.id }}-{{ im.w }}.avif" data-w="{{ im.w }}" data-h="{{ im.h }}">{% assign alt = include.name | append: ": " | append: include.cap %}{% if include.span == "half" %}{% assign sizes = "(min-width: 760px) min(48vw, 632px), 94vw" %}{% elsif include.span == "third" %}{% assign sizes = "(min-width: 760px) min(31vw, 416px), 94vw" %}{% else %}{% assign sizes = "min(94vw, 1280px)" %}{% endif %}{% include picture.html id=include.id sizes=sizes alt=alt eager=include.eager %}<span class="inspect" aria-hidden="true">Inspect</span></button>
+  <a class="frame cap-{{ im.w }}" href="/img/{{ include.id }}-{{ im.w }}.avif" data-w="{{ im.w }}" data-h="{{ im.h }}">{% assign alt = include.name | append: ": " | append: include.cap %}{% if include.span == "half" %}{% assign sizes = "(min-width: 760px) min(48vw, 632px), 94vw" %}{% elsif include.span == "third" %}{% assign sizes = "(min-width: 760px) min(31vw, 416px), 94vw" %}{% else %}{% assign sizes = "min(94vw, 1280px)" %}{% endif %}{% include picture.html id=include.id sizes=sizes alt=alt eager=include.eager %}<span class="inspect" aria-hidden="true">Inspect</span></a>
   <figcaption>{{ include.cap }}</figcaption>
 </figure>

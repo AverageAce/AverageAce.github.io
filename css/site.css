@@ -29,10 +29,9 @@ img{display:block}
 /* The bar */
 .bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar-h);padding:0 var(--pad);background:rgb(13 12 12/.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;min-height:48px;min-width:44px;color:#fff;text-decoration:none}
-.mark{width:44px;height:44px;color:var(--hot);flex:none}
-.signs path{fill:none;stroke:var(--bar);stroke-width:3.6;stroke-linejoin:round;stroke-linecap:round;transform-box:fill-box;transform-origin:center;transition:transform .35s var(--ease)}
+.mark{width:52px;height:52px;flex:none}
 .name{font:400 1.45rem/1 Monoton,sans-serif;font-variant:small-caps;white-space:nowrap}
-.bar nav{display:flex;gap:4px}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px}
 .bar nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:var(--dim);text-decoration:none;position:relative;border-radius:8px;transition:color .15s}
 .bar nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:3px;border-radius:2px;background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
 .bar nav a[aria-current]{color:#fff;font-weight:700}
@@ -49,7 +48,7 @@ img{display:block}
 .intro h1{max-width:30ch;font-size:clamp(1.9rem,3.7vw,3.1rem)}
 .intro p{color:var(--dim);font-size:1.25rem;margin:0;max-width:60ch}
 .intro .actions{margin-top:8px}
-.grid-title{margin:0 0 18px}
+.grid-title{margin:0 0 14px;font-size:1.25rem;color:var(--dim)}
 .grid{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:1fr}
 .tile a{display:flex;flex-direction:column;height:100%;background:var(--s1);border-radius:var(--r);color:var(--text);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .2s}
 .tile a:focus-visible{border-radius:var(--r)}
@@ -92,6 +91,8 @@ figcaption{width:100%;color:var(--dim);font-size:1rem;padding:10px 2px 0}
 .group,.compare{margin-top:clamp(48px,8vw,104px)}
 .group>h2{position:sticky;top:var(--bar-h);z-index:3;padding:14px 0;background:var(--bg);margin-bottom:8px}
 .compare>h2{margin-bottom:18px}
+.group>h2{display:flex;align-items:baseline;gap:.4em}
+.of{margin-left:auto;padding-left:24px;color:var(--faint);font-size:1rem;font-weight:500;letter-spacing:0}
 .count{color:var(--faint);font-weight:500;margin-left:.3em}
 .shots{display:grid;grid-template-columns:1fr;gap:28px 16px}
 .next{margin-top:clamp(64px,10vw,128px);border-top:1px solid var(--line)}
@@ -108,6 +109,9 @@ figcaption{width:100%;color:var(--dim);font-size:1rem;padding:10px 2px 0}
 .wipe input{position:relative;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .wipe:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
 .hint{color:var(--dim);margin:12px auto 0;text-align:center;max-width:none}
+html:not(.js) .hint,html:not(.js) .wipe input{display:none}
+.side{position:absolute;top:12px;z-index:1;padding:4px 12px;border-radius:8px;background:rgb(13 12 12/.9);color:#fff;font-size:1rem;line-height:1.4;pointer-events:none}
+.side-a{left:12px}.side-b{right:12px}
 
 /* Viewer */
 .viewer{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0d0c0c;color:var(--text)}
@@ -122,6 +126,8 @@ figcaption{width:100%;color:var(--dim);font-size:1rem;padding:10px 2px 0}
 .v-note{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none}
 .v-note .btn{pointer-events:auto}
 
+.miss{position:absolute;inset:auto 12px 12px;color:var(--text);font-size:1rem}
+
 /* About, Resume, Contact */
 .page-head{padding:clamp(36px,6vw,72px) 0 24px;display:grid;gap:12px}
 .page-head p{margin:0;color:var(--dim);font-size:1.25rem}
@@ -134,8 +140,8 @@ figcaption{width:100%;color:var(--dim);font-size:1rem;padding:10px 2px 0}
 .cv h2{color:var(--text)}
 .job{margin:0 0 28px}.job:last-child{margin:0}
 .job .when{color:var(--dim);margin:4px 0 10px}
-.cv ul{margin:0;padding-left:1.15em;max-width:70ch}.cv li{margin:0 0 .5em}.cv li::marker{color:var(--hot)}
-.cv p{max-width:70ch;margin:0 0 .6em}
+.cv ul{margin:0;padding-left:1.15em;max-width:58ch}.cv li{margin:0 0 .5em}.cv li::marker{color:var(--hot)}
+.cv p{max-width:58ch;margin:0 0 .6em}
 .links{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;max-width:640px}
 .links a{display:grid;gap:2px;padding:18px 20px;border:1.5px solid var(--edge);border-radius:var(--r);color:var(--text);text-decoration:none;transition:border-color .15s,transform .2s var(--ease)}
 .links strong{font-size:1.2rem}.links span{color:var(--dim)}
@@ -156,8 +162,6 @@ form h2{margin-bottom:4px}
 .foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--text)}
 
 @media (hover:hover){
-  .brand:hover .signs path{transform:scale(1.14)}
-  .brand:hover .signs path:nth-child(2){transition-delay:.05s}.brand:hover .signs path:nth-child(3){transition-delay:.1s}.brand:hover .signs path:nth-child(4){transition-delay:.15s}
   .bar nav a:hover{color:#fff}.bar nav a:hover::after{transform:none}
   .btn:hover{border-color:#fff;background:rgb(255 255 255/.07)}
   .btn-main:hover{background:#ff7a5f;border-color:#ff7a5f}
@@ -168,6 +172,7 @@ form h2{margin-bottom:4px}
   .links a:hover{border-color:#fff;transform:translateY(-2px)}
   .next a:hover .next-title{transform:translateX(12px);color:var(--hot-text)}
 }
+@media (hover:none){.inspect{opacity:1;transform:none;padding:5px 11px}}
 @media (min-width:560px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .tile-art{aspect-ratio:1}
@@ -179,6 +184,8 @@ form h2{margin-bottom:4px}
   .about{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px}
 }
 @media (min-width:1000px){
+  .intro{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px 48px;align-items:end;padding:36px 0 30px}
+  .intro h1{grid-row:span 2}
   .grid{grid-template-columns:repeat(4,1fr)}
   .tile-lead{grid-row:span 2}.tile-lead .tile-art{aspect-ratio:auto;flex:1}
   .tile-lead .tile-title{font-size:1.6rem}
@@ -187,12 +194,13 @@ form h2{margin-bottom:4px}
 @media (max-width:759px){
   :root{--bar-h:60px}
   .name{display:none}
-  .mark{width:38px;height:38px}
+  .mark{width:44px;height:44px}
   .bar{gap:4px}
   .bar nav{gap:0}
   .bar nav a{padding:0 clamp(6px,2.4vw,14px)}
   .bar nav a::after{left:clamp(6px,2.4vw,14px);right:clamp(6px,2.4vw,14px)}
-  .inspect{display:none}
+  .intro .actions{display:none} /* Resume is in the menu, one line above */
+  .of{display:none}
 }
 @media (prefers-reduced-transparency:reduce){.bar{background:var(--bar);backdrop-filter:none;-webkit-backdrop-filter:none}}
 
@@ -209,9 +217,10 @@ form h2{margin-bottom:4px}
   .viewer[open]{animation:open .2s var(--ease)}
 }
 @keyframes settle{from{transform:translateY(14px)}}
-@keyframes arrive{from{opacity:.25;transform:translateY(36px) scale(.985)}}
+@keyframes arrive{from{transform:translateY(36px)}}
 @keyframes open{from{opacity:0;transform:scale(.985)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .tile a:hover,.tile a:hover img,.links a:hover,.next a:hover .next-title,.btn:active,.brand:hover .signs path{transform:none}
+  .tile a:hover .tile-art::after{opacity:0}
+  .tile a:hover,.tile a:hover img,.links a:hover,.next a:hover .next-title,.btn:active{transform:none}
 }

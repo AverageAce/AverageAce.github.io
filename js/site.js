@@ -13,15 +13,19 @@ for (const img of $$("picture img")) {
   const inWipe = box.classList.contains("wipe");
   const done = () => { img.classList.remove("wait"); if (!inWipe || $$("img", box).every((i) => i.complete && i.naturalWidth)) box.classList.add("ready"); };
   const failed = () => {
-    box.classList.add("ready");
-    if (box.matches(".tile-art") || box.parentElement.querySelector(":scope > .fail")) return; // a tile keeps its title and its link
+    img.dataset.failed = "1"; box.classList.add("ready");
+    if (box.matches(".tile-art")) { if (!$(".miss", box)) box.append(make("span", { className: "miss", textContent: "This picture did not load." })); return; } // its title and link still work
+    if (box.parentElement.querySelector(":scope > .fail")) return;
     const again = make("button", { type: "button", className: "btn", textContent: "Try again" });
     const note = make("p", { className: "fail", role: "status" }, "This picture did not load.", again);
     again.onclick = () => {
-      note.remove(); box.classList.remove("ready"); img.classList.add("wait");
+      note.remove(); box.classList.remove("ready");
       const fresh = (u) => u.replace(/\.(avif|webp)(\?\d+)?/g, `.$1?${Date.now()}`);
-      for (const s of $$("source", img.parentElement)) s.srcset = fresh(s.srcset);
-      img.src = fresh(img.getAttribute("src"));
+      for (const i of $$("img[data-failed]", box)) {
+        i.removeAttribute("data-failed"); i.classList.add("wait");
+        for (const s of $$("source", i.parentElement)) s.srcset = fresh(s.srcset);
+        i.src = fresh(i.getAttribute("src"));
+      }
     };
     box.after(note);
   };
@@ -30,7 +34,7 @@ for (const img of $$("picture img")) {
 }
 
 // Key light: a warm light follows the pointer across a tile and lifts only what is already bright.
-if (matchMedia("(hover: hover)").matches) for (const art of $$(".tile-art")) {
+if (matchMedia("(hover: hover)").matches && !calm.matches) for (const art of $$(".tile-art")) {
   art.closest("a").addEventListener("pointermove", (e) => {
     const r = art.getBoundingClientRect();
     art.style.setProperty("--x", `${e.clientX - r.left}px`); art.style.setProperty("--y", `${e.clientY - r.top}px`);
@@ -77,25 +81,27 @@ if (frames.length) {
     at = (i + frames.length) % frames.length; big = false;
     const f = frames[at], name = f.parentElement.querySelector("figcaption").textContent;
     cap.replaceChildren(name, make("span", { textContent: `${at + 1} of ${frames.length} · ${f.dataset.w} × ${f.dataset.h} pixels` }));
-    const note = make("div", { className: "v-note" }, "Loading the full picture…");
+    const note = make("div", { className: "v-note", role: "status" }, "Loading the full picture…");
     img = make("img", { alt: $("img", f).alt, decoding: "async" });
     img.onload = () => note.remove();
     img.onerror = () => { const again = btn("Try again"); again.onclick = () => show(at); note.replaceChildren("The full picture did not load.", again); };
-    stage.replaceChildren(img, note); fit(); img.src = f.dataset.full;
+    stage.replaceChildren(img, note); fit(); img.src = f.href;
   };
-  frames.forEach((f, i) => f.addEventListener("click", () => { box.showModal(); show(i); close.focus(); }));
+  let opener;
+  // A plain click opens the viewer. With a modifier key, the picture opens by itself, as any link does.
+  frames.forEach((f, i) => f.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); opener = f; box.showModal(); show(i); close.focus(); }));
   prev.onclick = () => show(at - 1); next.onclick = () => show(at + 1); close.onclick = () => box.close();
   const toggle = (x = 0.5, y = 0.5) => { if (size.hidden) return; big = !big; fit(); if (big) { stage.scrollLeft = x * img.width - stage.clientWidth / 2; stage.scrollTop = y * img.height - stage.clientHeight / 2; } };
   size.onclick = () => toggle();
   box.addEventListener("keydown", (e) => { if (big || frames.length < 2) return; if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
-  box.addEventListener("close", () => { stage.replaceChildren(); frames[at].focus(); frames[at].scrollIntoView({ block: "nearest" }); });
+  box.addEventListener("close", () => { stage.replaceChildren(); opener.focus(); });
   addEventListener("resize", () => box.open && fit());
   // With a mouse: click to switch the size, drag to look around. A finger scrolls the stage by itself.
   let from = null, moved = false;
   stage.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button) return; from = [e.clientX, e.clientY, stage.scrollLeft, stage.scrollTop]; moved = false; e.preventDefault(); });
   addEventListener("pointermove", (e) => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; if (Math.hypot(dx, dy) > 4) moved = true; if (big && moved) { stage.classList.add("drag"); stage.scrollLeft = from[2] - dx; stage.scrollTop = from[3] - dy; } });
   addEventListener("pointerup", () => { from = null; stage.classList.remove("drag"); });
-  stage.addEventListener("click", (e) => { if (moved) { moved = false; return; } if (e.target !== img) return; const r = img.getBoundingClientRect(); toggle((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+  stage.addEventListener("click", (e) => { if (moved) { moved = false; return; } if (e.target === stage) { box.close(); return; } if (e.target !== img) return; const r = img.getBoundingClientRect(); toggle((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
 }
 
 // Contact form. What the visitor typed stays in place until the service says that it arrived.
@@ -112,13 +118,13 @@ if (form) {
     if (send.getAttribute("aria-busy") === "true") return;
     const bad = fields.filter((f) => !check(f));
     if (bad.length) { state.textContent = ""; bad[0].focus(); return; }
-    send.setAttribute("aria-busy", "true"); send.textContent = "Sending…"; state.textContent = "";
+    send.setAttribute("aria-busy", "true"); send.textContent = "Sending…"; state.textContent = ""; for (const f of fields) f.readOnly = true;
     let ok = false;
     try {
       const r = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
       ok = r.ok && (await r.json()).success === true;
     } catch { ok = false; }
-    send.setAttribute("aria-busy", "false"); send.textContent = label;
+    send.setAttribute("aria-busy", "false"); send.textContent = label; for (const f of fields) f.readOnly = false;
     if (ok) { form.reset(); state.textContent = "Your message is on its way. I will answer by email."; }
     else state.textContent = "Your message could not be confirmed as sent. Your text is still here. Try again, or write to me on LinkedIn.";
   });

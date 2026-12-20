@@ -14,6 +14,7 @@ lead: hyperion/1
 {% if site.contact_key != "" %}
 <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
   <h2>Send me a message</h2>
+  <p>I need all three fields to answer you.</p>
   <input type="hidden" name="access_key" value="{{ site.contact_key }}">
   <input type="hidden" name="subject" value="Message from your portfolio site">
   <p class="trap" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
