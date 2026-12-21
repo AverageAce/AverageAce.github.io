@@ -222,9 +222,9 @@ form h2{margin-bottom:4px}
 @media (hover:none){.inspect{opacity:1;transform:none;padding:5px 11px}}
 @media (min-width:560px){
   .grid{grid-template-columns:repeat(2,1fr)}
-  .tile-art{aspect-ratio:1}
+  .tile-art{aspect-ratio:4/3} /* round 4: more of each wide render than a square shows */
   .tile-lead{grid-column:span 2}.tile-lead .tile-art{aspect-ratio:16/10}
-  .more-cell a{height:auto;aspect-ratio:1}
+  .more-cell a{height:auto;aspect-ratio:4/3}
 }
 @media (min-width:760px){
   .shots{grid-template-columns:repeat(6,1fr);gap:36px 16px}
@@ -253,7 +253,6 @@ form h2{margin-bottom:4px}
   .bar nav{gap:0}
   .bar nav a{padding:0 clamp(3px,1.2vw,14px);font-size:.8125rem;letter-spacing:0} /* the four links fit one line from 320 px */
   .bar nav a::after{left:clamp(3px,1.2vw,14px);right:clamp(3px,1.2vw,14px)}
-  .intro .actions{display:none} /* Resume is in the menu, one line above */
   .of{display:none}
   .project{display:flex;flex-direction:column}.head{display:contents}
   .trail{order:0;margin-top:20px}.head h1{order:1;margin:10px 0 20px}.hero{order:2}.facts{order:3;margin:22px 0 0}

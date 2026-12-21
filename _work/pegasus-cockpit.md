@@ -1,6 +1,7 @@
 ---
 slug: "pegasus-cockpit"
 title: "Pegasus Cockpit"
+year: "2016"
 description: "The spherical cockpit of the Pegasus for In the Black."
 role: "Hard-surface and concept artist"
 tools: "3ds Max, ZBrush, Substance Painter, Substance Designer, Marmoset Toolbag, V-Ray, Unreal Engine 4"

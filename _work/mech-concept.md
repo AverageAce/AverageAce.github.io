@@ -1,6 +1,7 @@
 ---
 slug: "mech-concept"
 title: "Mech Concept"
+thumb_pos: "50% 0"
 description: "A mech modeled from a concept by Chang Woo Lee, with his permission."
 role: "College project"
 tools: "3ds Max, ZBrush, Marmoset Toolbag"

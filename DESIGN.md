@@ -59,16 +59,23 @@ The renders are the reason the site exists. Everything else gives them room, say
 - Home, About, Resume, Contact and the missing page share the logo card as their link picture. Project pages keep their own first picture.
 - No visible credit for the logo's symbols; the license texts stay in `licenses/`.
 
-## Round 4 pass (21 December 2026, waiting for the owner)
+## Approved (21 December 2026, round 4)
 
-Impeccable's typeset, layout and polish passes, asked for by the owner, checked by Claude and by Codex (`gpt-6.3-astra`) on its own. On the branch, shown on the round 4 page; not approved yet.
+- The typeset, layout and polish pass below stays. Its text width is open: the owner finds 65 letters too narrow on wide screens (round 5).
+- Tiles are 4:3, in place of the square grid approved on 20 December: more of each wide render shows. Mech Concept's tile keeps its top in view (`thumb_pos`).
+- Phones show the "Read my resume" button.
+- Years: Hyperion 2015–2016, Pegasus Cockpit 2016, Environments 2016–2017.
+- Background: the glow, a grid over the whole page, and fine dots, together. How dots meet the grid is open (round 5): the exact mix puts faint labels at 3.6:1 where a dot lands on a crossing, under the COL-01 floor.
+
+## Round 4 pass (21 December 2026)
+
+Impeccable's typeset, layout and polish passes, asked for by the owner, checked by Claude and by Codex (`gpt-6.3-astra`) on its own.
 
 - Type roles: 20 px lead text (intro, page heads, About, project stories), 18 px body and tile titles, 16 px captions and hints, 13 px labels. Lines at most 65 characters (TYP-06). `text-wrap: pretty` on running text, `balance` on titles and tile details.
 - Fonts: Saira cut to the name, 4 KB; Saira and Martian Mono preloaded with Hubot and Mona. 160 KB in all.
 - The bar, the content and the footer share one left edge (LAY-03). Home's ninth cell links to ArtStation, with the tiles' corners. Half and third pictures on project pages sit in rows that share one height, each as wide as its shape (`--ar`, from `css/work.css`); nothing is cropped. Contact has two columns from 1000 px. Resume titles wrap at their text's edge.
 - Drawn icons (Phosphor, bold) replace the → and ✓ glyphs. Selection and the text cursor use the accent. Links' underlines thicken on hover. The menu's hover mark is gray; only the current page has the accent bar (NAV-02). Chips on pictures use a 4 px corner (RAD-04).
 - Fixes from the Codex check: the viewer's focus ring has a dark edge (ACC-05); phones move the first picture 14 px, clear of the facts; picture retries and the viewer's time limit no longer cancel each other (LOD-04, ERR-05); the viewer falls back to WebP; the form clears old answers on edit, marks fields while sending, and asks the visitor to wait after an unconfirmed send (ERR-05, FRM-10).
-- Open on the page: the background (grid, glow, both, dots or none), tile shape (square or 4:3), the resume button on phones, years for three In the Black parts.
 
 ## Look
 
@@ -129,7 +136,7 @@ Checked by Claude, with one independent check and one follow-up by Codex (`gpt-6
 | BTN-01 | THAAD videos | "Part 1" and "part 2" do not say what each shows |
 | ACC-01 | Project pages on phones | A screen reader hears the facts before the first picture; the eye sees the picture first (round 3 choice). Left: neither depends on the other. Codex flags it |
 | LAY-07 | Fonts | Stand-in fonts are not tuned to the real ones' sizes, so text may shift slightly as fonts load. Not measured |
-| JDG-05 | Home tiles | Square tiles show 56% of a wide render's width. Owner's call on the round 4 page |
+| TYP-06 | Running text on wide screens | The owner asks for text that uses the width. Lines past 75 letters break TYP-06 (not a floor); the owner chooses on the round 5 page |
 
 ### Waiting checks
 

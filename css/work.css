@@ -2,7 +2,8 @@
 layout: null
 ---
 {% for p in site.work %}.vt-{{ p.slug }}{view-transition-name:{{ p.slug }}}
-{% endfor %}{%- comment -%} Each half or third picture's shape (width / height x 100), for the rows in css/site.css. {%- endcomment -%}
+{% if p.thumb_pos %}.tile-art.vt-{{ p.slug }} img{object-position:{{ p.thumb_pos }}}
+{% endif %}{% endfor %}{%- comment -%} Each half or third picture's shape (width / height x 100), for the rows in css/site.css. {%- endcomment -%}
 {%- assign ars = "" -%}
 {%- for p in site.work -%}{%- for g in p.groups -%}{%- for s in g.pics -%}{%- if s.span -%}{%- assign id = p.folder | append: "/" | append: s.n -%}{%- assign im = site.data.images[id] -%}{%- assign a = im.w | times: 100 | divided_by: im.h -%}{%- assign ars = ars | append: a | append: " " -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endfor -%}
 {%- assign ars = ars | split: " " | uniq -%}

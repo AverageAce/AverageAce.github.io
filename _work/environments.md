@@ -1,6 +1,7 @@
 ---
 slug: "environments"
 title: "Environments"
+year: "2016–2017"
 description: "Stations, shafts and asteroids for In the Black."
 role: "Environment artist"
 tools: "3ds Max, ZBrush, Substance Painter, Substance Designer, Marmoset Toolbag, V-Ray, Unreal Engine 4"

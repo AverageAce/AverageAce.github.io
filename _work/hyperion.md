@@ -1,6 +1,7 @@
 ---
 slug: "hyperion"
 title: "Hyperion Heavy Fighter"
+year: "2015–2016"
 description: "The Hyperion heavy fighter for In the Black, from clay model to engine."
 role: "Hard-surface artist"
 tools: "3ds Max, ZBrush, Substance Painter, Substance Designer, Marmoset Toolbag, V-Ray, Unreal Engine 4"
