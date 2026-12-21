@@ -35,8 +35,8 @@ img{display:block}
 /* The bar */
 .bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--bar-h);padding:0 var(--pad);background:rgb(13 12 12/.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:14px;min-height:48px;min-width:44px;color:#fff;text-decoration:none}
-.mark{width:44px;height:44px;flex:none}
-.mark g{transition:transform .25s var(--ease)}
+.mark{width:44px;height:44px;flex:none;transition:transform .12s var(--ease)}
+.brand:active .mark{transform:scale(.94)} /* the logo sinks when pressed (MOT-14) */
 .name{font:800 1.02rem/1 var(--title);font-stretch:125%;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .bar nav{display:flex;flex-wrap:wrap;gap:4px}
 .bar nav a{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:0 14px;color:var(--dim);font:var(--nav);letter-spacing:.08em;text-decoration:none;position:relative;border-radius:8px;transition:color .15s}
@@ -189,7 +189,6 @@ form h2{margin-bottom:4px}
 .foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--text)}
 
 @media (hover:hover){
-  .brand:hover .m-solid{transform:translateX(-2px)}.brand:hover .m-wire{transform:translateX(2px)}
   .bar nav a:hover{color:#fff}.bar nav a:hover::after{transform:none}
   .btn:hover{border-color:#fff;background:rgb(255 255 255/.07)}
   .btn-main:hover{background:#ff7a5f;border-color:#ff7a5f}
@@ -245,7 +244,7 @@ form h2{margin-bottom:4px}
   }
   .viewer[open]{animation:open .2s var(--ease)}
   /* Changing hats: the signs of the logo light up in turn (js/site.js adds .hats). */
-  .hats .sign{animation:hat .3s linear calc(var(--i,0)*.25s) both}
+  .hats .sign{animation:hat .3s ease-out calc(var(--i,0)*.25s) both}
 }
 @keyframes settle{from{transform:translateY(14px)}}
 @keyframes arrive{from{transform:translateY(36px)}}
@@ -254,5 +253,5 @@ form h2{margin-bottom:4px}
 @keyframes hat{20%,70%{color:#fff4ef}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .brand:hover .mark g,.tile a:hover img,.links a:hover,.next a:hover .next-title,.btn:active,.sel{transform:none}
+  .brand:active .mark,.tile a:hover img,.links a:hover,.next a:hover .next-title,.btn:active,.sel{transform:none}
 }

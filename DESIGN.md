@@ -34,6 +34,13 @@ The renders are the reason the site exists. Everything else gives them room, say
 
 - Type "Engineered": Hubot Sans for the name and titles, Mona Sans for reading, Martian Mono for labels. All three are served from the site.
 - The logo is redesigned in a separate conversation. The half-render cube stays until that logo is chosen.
+
+## Approved (21 December 2026, logo)
+
+- Mark "C2": four red-orange keys (#e74c32) in a 2 × 2 grid with a cube, a headset, code brackets in an outlined key, and a high-cut helmet. Files and rules: `_Resume/work/site/logo/final/` and its `DECISION.md`.
+- Browser tab: the four keys without symbols (`img/icon.svg`, `img/favicon-32.png`). Home-screen icon: the full mark (`img/icon-180.png`).
+- The changing-hats motion flashes each key near-white in turn. This approved look animates `color`, not transform or opacity (MOT-06): it is four small shapes and never changes layout.
+- The cube, code and cap symbols come from Phosphor Icons, the headset from Tabler Icons, both MIT. Their license texts are in `licenses/`.
 - All five motions: render buckets, selection corners, changing hats, frame counter, depth on scroll.
 - Headline: "Worlds, machines, and the interfaces that run them. I change hats often, and effort never."
 - Codex checks the built result against the UI rules, once.
@@ -48,7 +55,7 @@ The renders are the reason the site exists. Everything else gives them room, say
 | Text tiers | `#e8e4e1`, `#b8b1ac`, `#9b948f` (TYP-01, COL-07) |
 | Accent | `#e74c32` for the current page and the one main action. `#ff8266` for links in text (COL-03, COL-08) |
 | Type | Name: Hubot Sans 800, widest (125%), capitals. Titles: Hubot Sans at 108% width. Text: Mona Sans. Labels, nav, tile details: Martian Mono, at least 13 px, sentence case (TYP-03). 156 KB of fonts in all |
-| Mark (draft) | A cube, half finished render, half wireframe. It repeats the idea of the final and clay divider. Inline SVG, under 1 KB |
+| Mark | C2, inline SVG (7 KB), 44 px in the bar, 40 px on phones. Sinks slightly when pressed (MOT-14) |
 | Running text | 18 px or more, left-aligned, at most 65 characters to a line (TYP-06) |
 | Targets | At least 44 px, buttons 48 px, form fields 56 px (BTN-03, FRM-04) |
 | Corners | 6 px for pictures, buttons and fields. Tiles have no card: the picture, then its title and details on the page |
@@ -72,7 +79,7 @@ Each motion has one purpose, uses `transform` and `opacity`, and goes away under
 | Pictures arriving | A small rise while scrolling, at full brightness |
 | Render buckets | A picture that arrives while the visitor is on the page fills in square by square from the middle, as a renderer draws buckets. 420 ms, each square at full quality. Not on return visits |
 | Selection corners | Orange corners around a tile's picture on hover and on keyboard focus, as on a selected object in a 3D editor. The white focus ring stays (ACC-05) |
-| Changing hats | The logo's signs light up in turn when a page opens and when the pointer rests on the logo. Waits for the new logo: the cube has one sign |
+| Changing hats | The logo's four keys flash near-white in turn when a page opens and when the pointer rests on the logo. About 1 second |
 | Frame counter | On project pages, the picture in the middle of the window shows its number, "04 / 10". Hidden from screen readers: the viewer already says it |
 | Depth on scroll | On project pages, the first picture trails the page by up to 32 px over the first 400 px of scroll. Moved whole, never enlarged |
 | Buttons | A small press on click (MOT-14, MOT-19) |
@@ -100,7 +107,6 @@ Checked by Claude, with one independent check and one follow-up by Codex (`gpt-6
 
 ### Waiting checks
 
-- Changing hats with the new logo.
 - VoiceOver, a real phone, Safari and Firefox.
 - The site at its real address, after the push.
 
