@@ -1,17 +1,50 @@
-// The site works without this file. It adds: picture placeholders and retries,
-// the final/clay divider, the full-size viewer and the contact form.
+// The site works without this file. It adds: picture placeholders and retries, render buckets,
+// changing hats, the frame counter, the final/clay divider, the full-size viewer and the contact form.
 "use strict";
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 document.documentElement.classList.add("js");
 
+// Render buckets: a picture that arrives while the visitor is here fills in square by square, from the middle out,
+// the way a renderer draws its buckets. Each square shows the finished picture. Under half a second, and once.
+const bucket = (box, img) => {
+  const { width: w, height: h } = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2);
+  const c = make("canvas", { className: "buckets", width: Math.round(w * dpr), height: Math.round(h * dpr) });
+  c.setAttribute("aria-hidden", "true");
+  const g = c.getContext("2d"), size = Math.max(w, h) / 8, cols = Math.ceil(w / size), rows = Math.ceil(h / size), cells = [];
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) cells.push([x * size, y * size, Math.abs(x + 0.5 - cols / 2) + Math.abs(y + 0.5 - rows / 2) + Math.random()]);
+  cells.sort((a, b) => a[2] - b[2]);
+  const fill = getComputedStyle(box).backgroundColor, t0 = performance.now();
+  g.scale(dpr, dpr); g.lineWidth = 1.5; g.strokeStyle = "#e74c32";
+  const draw = (t) => {
+    const k = Math.min(1, (t - t0) / 420), left = cells.slice(Math.round(cells.length * k));
+    g.clearRect(0, 0, w, h); g.fillStyle = fill;
+    for (const [x, y] of left) g.fillRect(x, y, size + 0.5, size + 0.5);
+    for (const [x, y] of left.slice(0, 6)) g.strokeRect(x + 0.75, y + 0.75, size - 1.5, size - 1.5);
+    if (k < 1) requestAnimationFrame(draw); else c.remove();
+  };
+  box.append(c); draw(t0);
+  img.style.transition = "none"; img.classList.remove("wait"); void img.offsetWidth; img.style.transition = "";
+};
+const seen = new WeakSet(), drawn = new WeakSet();
+const reveal = (box, img) => { if (seen.has(box) && box.classList.contains("ready") && !drawn.has(box) && !img.dataset.failed) { drawn.add(box); bucket(box, img); } };
+const watch = calm.matches || !window.IntersectionObserver ? null : new IntersectionObserver((list) => {
+  for (const e of list) if (e.isIntersecting) { watch.unobserve(e.target); seen.add(e.target); reveal(e.target, $("img", e.target)); }
+}, { threshold: 0.15 });
+
 // Pictures: hide the placeholder when a picture arrives; say so when it does not, and offer another try.
 for (const img of $$("picture img")) {
   const box = img.closest(".tile-art, .frame, .portrait, .wipe");
   if (!box) continue;
   const inWipe = box.classList.contains("wipe");
-  const done = () => { img.classList.remove("wait"); if (!inWipe || $$("img", box).every((i) => i.complete && i.naturalWidth)) box.classList.add("ready"); };
+  // A picture already here when the page opens (a return visit) shows at once; only one that arrives gets buckets.
+  const buckets = watch && !inWipe && !img.complete;
+  if (buckets) watch.observe(box);
+  const done = () => {
+    if (buckets && !drawn.has(box)) { box.classList.add("ready"); reveal(box, img); return; } // stays hidden until it is in view
+    img.classList.remove("wait"); if (!inWipe || $$("img", box).every((i) => i.complete && i.naturalWidth)) box.classList.add("ready");
+  };
   const failed = () => {
     img.dataset.failed = "1"; box.classList.add("ready");
     if (box.matches(".tile-art")) { if (!$(".miss", box)) box.append(make("span", { className: "miss", textContent: "This picture did not load." })); return; } // its title and link still work
@@ -31,6 +64,33 @@ for (const img of $$("picture img")) {
   };
   img.addEventListener("load", done); img.addEventListener("error", failed);
   if (img.complete) (img.naturalWidth ? done : failed)(); else img.classList.add("wait");
+}
+
+// Changing hats: the signs of the logo light up in turn when the page opens, and again when the pointer rests on it.
+const brand = $(".brand"), signs = $$(".mark .sign");
+if (brand && signs.length > 1 && !calm.matches) {
+  signs.forEach((s, i) => s.style.setProperty("--i", i)); // the page allows no inline style, so the order is set here
+  const play = () => { brand.classList.remove("hats"); void brand.offsetWidth; brand.classList.add("hats"); };
+  signs.at(-1).addEventListener("animationend", () => brand.classList.remove("hats"));
+  let rest = 0;
+  brand.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") rest = setTimeout(play, 250); });
+  brand.addEventListener("pointerleave", () => clearTimeout(rest));
+  play();
+}
+
+// Frame counter: on a project page, the picture in the middle of the window shows its number, such as "04 / 11".
+const shots = $$(".frame");
+if (shots.length > 2 && window.IntersectionObserver) {
+  const tag = make("span", { className: "counter" }), two = (n) => String(n).padStart(2, "0"), near = new Set();
+  tag.setAttribute("aria-hidden", "true"); // the viewer and the captions already say where a picture is
+  const io = new IntersectionObserver((list) => {
+    for (const e of list) e.isIntersecting ? near.add(e.target) : near.delete(e.target);
+    const f = shots.find((s) => near.has(s));
+    if (!f || f === tag.parentElement) return;
+    tag.textContent = `${two(shots.indexOf(f) + 1)} / ${two(shots.length)}`;
+    tag.classList.add("new"); f.append(tag); void tag.offsetWidth; tag.classList.remove("new");
+  }, { rootMargin: "-40% 0px -40% 0px" });
+  for (const s of shots) io.observe(s);
 }
 
 // Final and clay: the divider follows the pointer or the arrow keys.

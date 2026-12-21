@@ -4,13 +4,13 @@ description: Casey Arterburn is a technical artist and mixed reality developer i
 lead: hyperion/1
 ---
 <div class="intro">
-  <h1>I build what people see inside a headset. First the 3D worlds, now the interfaces.</h1>
-  <p>I am Casey Arterburn, a technical artist and mixed reality developer in the Washington, DC area.</p>
+  <h1>Worlds, machines, and the interfaces that run them. I change hats often, and effort never.</h1>
+  <p>I’m Casey Arterburn, a technical artist and mixed reality developer near Washington, DC.</p>
   <p class="actions"><a class="btn btn-main" href="/resume">Read my resume</a></p>
 </div>
 {% assign top = site.work | where: "part_of", "" | sort: "order" %}
 <h2 class="grid-title">Selected work, 2014 to 2023</h2>
 <ul class="grid grid-home">
 {% for p in top %}{% if forloop.first %}{% include tile.html p=p lead=true %}{% else %}{% assign soon = false %}{% if forloop.index < 4 %}{% assign soon = true %}{% endif %}{% include tile.html p=p eager=soon %}{% endif %}{% endfor %}
-<li class="tile tile-more"><a href="https://www.artstation.com/averageace"><strong>More on ArtStation</strong><span>My portfolio there</span></a></li>
 </ul>
+<p class="more"><a href="https://www.artstation.com/averageace">More on ArtStation <span aria-hidden="true">→</span></a></p>
