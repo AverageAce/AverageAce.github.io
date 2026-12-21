@@ -9,6 +9,7 @@ document.documentElement.classList.add("js");
 // Render buckets: a picture that arrives while the visitor is here fills in square by square, from the middle out,
 // the way a renderer draws its buckets. Each square shows the finished picture. Under half a second, and once.
 const bucket = (box, img) => {
+  if (calm.matches) { img.classList.remove("wait"); return; } // the setting can change during a visit
   const { width: w, height: h } = box.getBoundingClientRect(), dpr = Math.min(devicePixelRatio, 2);
   const c = make("canvas", { className: "buckets", width: Math.round(w * dpr), height: Math.round(h * dpr) });
   c.setAttribute("aria-hidden", "true");
@@ -66,6 +67,10 @@ for (const img of $$("picture img")) {
   if (img.complete) (img.naturalWidth ? done : failed)(); else img.classList.add("wait");
 }
 
+// The bar can grow taller than planned when large text wraps its links. Sticky headings and scrolling use its real height.
+const bar = $(".bar");
+if (bar && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty("--bar-now", `${bar.offsetHeight}px`)).observe(bar);
+
 // Changing hats: the signs of the logo light up in turn when the page opens, and again when the pointer rests on it.
 const brand = $(".brand"), signs = $$(".mark .sign");
 if (brand && signs.length > 1 && !calm.matches) {
@@ -85,10 +90,12 @@ if (shots.length > 2 && window.IntersectionObserver) {
   tag.setAttribute("aria-hidden", "true"); // the viewer and the captions already say where a picture is
   const io = new IntersectionObserver((list) => {
     for (const e of list) e.isIntersecting ? near.add(e.target) : near.delete(e.target);
-    const f = shots.find((s) => near.has(s));
-    if (!f || f === tag.parentElement) return;
-    tag.textContent = `${two(shots.indexOf(f) + 1)} / ${two(shots.length)}`;
-    tag.classList.add("new"); f.append(tag); void tag.offsetWidth; tag.classList.remove("new");
+    const at = shots.flatMap((s, i) => (near.has(s) ? [i + 1] : []));
+    if (!at.length) return;
+    const text = `${two(at[0])}${at.length > 1 ? `–${two(at.at(-1))}` : ""} / ${two(shots.length)}`;
+    if (text === tag.textContent) return;
+    tag.textContent = text;
+    tag.classList.add("new"); shots[at[0] - 1].append(tag); void tag.offsetWidth; tag.classList.remove("new");
   }, { rootMargin: "-40% 0px -40% 0px" });
   for (const s of shots) io.observe(s);
 }
@@ -106,6 +113,7 @@ for (const w of $$(".wipe")) {
   new IntersectionObserver((seen, io) => {
     if (!seen[0].isIntersecting) return;
     io.disconnect();
+    if (calm.matches) return;
     const t0 = performance.now();
     const step = (t) => { const k = Math.min(1, (t - t0) / 900), v = 100 - 50 * (1 - (1 - k) ** 4); set(v); if (k < 1) sweep = requestAnimationFrame(step); else range.value = 50; };
     sweep = requestAnimationFrame(step);
@@ -119,14 +127,14 @@ if (frames.length) {
   const btn = (t) => make("button", { type: "button", className: "btn", textContent: t });
   const prev = btn("Previous"), next = btn("Next"), size = btn("Actual pixels"), close = btn("Close");
   const box = make("dialog", { className: "viewer" }, make("div", { className: "v-bar" }, cap, size, ...(frames.length > 1 ? [prev, next] : []), close), stage);
-  box.setAttribute("aria-label", "Picture viewer"); document.body.append(box);
+  box.setAttribute("aria-label", "Picture viewer"); stage.setAttribute("aria-label", "Picture at actual pixels. The arrow keys move around it."); document.body.append(box);
   let at = 0, img, big = false;
   const own = () => { const f = frames[at]; return [f.dataset.w / devicePixelRatio, f.dataset.h / devicePixelRatio]; };
   const fit = () => {
     const [w, h] = own(), k = Math.min(1, stage.clientWidth / w, stage.clientHeight / h);
     const room = k < 0.98;
     if (!room) big = false;
-    size.hidden = !room; size.textContent = big ? "Fit to window" : "Actual pixels"; stage.classList.toggle("big", big);
+    size.hidden = !room; size.textContent = big ? "Fit to window" : "Actual pixels"; stage.classList.toggle("big", big); stage.tabIndex = big ? 0 : -1;
     img.width = Math.round(w * (big ? 1 : k)); img.height = Math.round(h * (big ? 1 : k));
   };
   const show = (i) => {
@@ -164,20 +172,29 @@ if (form) {
   const fix = { name: "Write your name, so I know who to answer.", email: "Write an email address such as name@example.com.", message: "Write your message." };
   const check = (f) => { const bad = !f.checkValidity() || !f.value.trim(), e = $(`#${f.id}-err`); f.setAttribute("aria-invalid", bad); e.textContent = bad ? fix[f.name] : ""; return !bad; };
   const fields = $$(".field input, .field textarea", form);
-  for (const f of fields) { f.addEventListener("blur", () => f.value && check(f)); f.addEventListener("input", () => f.getAttribute("aria-invalid") === "true" && check(f)); }
+  // Each field is checked when the visitor leaves it, then again as they type (FRM-05, FRM-06).
+  for (const f of fields) { f.addEventListener("blur", () => check(f)); f.addEventListener("input", () => f.hasAttribute("aria-invalid") && check(f)); }
+  form.addEventListener("input", () => { if (send.getAttribute("aria-busy") !== "true") send.textContent = label; });
+  const say = (text, urgent) => { state.setAttribute("aria-live", urgent ? "assertive" : "polite"); state.textContent = text; };
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (send.getAttribute("aria-busy") === "true") return;
     const bad = fields.filter((f) => !check(f));
     if (bad.length) { state.textContent = ""; bad[0].focus(); return; }
+    send.style.minWidth = `${send.offsetWidth}px`; // the button keeps its size through every state (BTN-08)
     send.setAttribute("aria-busy", "true"); send.textContent = "Sending…"; state.textContent = ""; for (const f of fields) f.readOnly = true;
-    let ok = false;
+    let result;
     try {
       const r = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
-      ok = r.ok && (await r.json()).success === true;
-    } catch { ok = false; }
-    send.setAttribute("aria-busy", "false"); send.textContent = label; for (const f of fields) f.readOnly = false;
-    if (ok) { form.reset(); state.textContent = "Your message is on its way. I will answer by email."; }
-    else state.textContent = "Your message could not be confirmed as sent. Your text is still here. Try again, or write to me on LinkedIn.";
+      result = r.ok && (await r.json().catch(() => ({}))).success === true ? "sent" : "refused";
+    } catch (err) { result = err.name === "TimeoutError" ? "late" : navigator.onLine === false ? "offline" : "unknown"; }
+    send.setAttribute("aria-busy", "false"); send.textContent = result === "sent" ? "✓ Sent" : label; for (const f of fields) f.readOnly = false;
+    if (result === "sent") { form.reset(); for (const f of fields) f.removeAttribute("aria-invalid"); say("Your message is on its way. I will answer by email."); return; }
+    say({
+      refused: "The mail service turned your message down. Your text is still here. Try again, or write to me on LinkedIn.",
+      late: "The mail service did not answer within 20 seconds, so your message may still arrive. Your text is still here. Wait a few minutes before you send it again, or write to me on LinkedIn.",
+      offline: "You seem to be offline, so nothing was sent. Your text is still here. Send it again once you are back online.",
+      unknown: "Your message could not be confirmed as sent. Your text is still here. Try again, or write to me on LinkedIn.",
+    }[result], true);
   });
 }

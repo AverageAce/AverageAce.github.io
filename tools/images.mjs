@@ -65,7 +65,9 @@ fs.writeFileSync("_data/images.json", JSON.stringify(out, null, 1) + "\n");
 // One class for each picture width. It stops a browser from stretching a picture past its own pixels, on ordinary and on sharp screens.
 const ws = [...new Set(Object.values(out).map((o) => o.w))].sort((a, b) => a - b);
 const caps = (d) => ws.map((w) => `.cap-${w}{max-width:${Math.floor(w / d)}px}`).join("\n");
-fs.writeFileSync("css/caps.css", `/* Written by tools/images.mjs. */\n${caps(1)}\n@media (min-resolution:1.25dppx){\n${caps(1.5)}\n}\n@media (min-resolution:1.75dppx) and (min-width:700px){\n${caps(2)}\n}\n@media (min-resolution:2.25dppx) and (min-width:500px){\n${caps(3)}\n}\n`);
+// Each density uses the next step up, so between two steps the picture is drawn a little smaller, never larger.
+const steps = [[1, 1.25], [1.25, 1.5], [1.5, 1.75], [1.75, 2], [2, 2.5], [2.5, 3], [3, 4]];
+fs.writeFileSync("css/caps.css", `/* Written by tools/images.mjs. */\n${caps(1)}\n` + steps.map(([above, d]) => `@media (resolution > ${above}dppx){\n${caps(d)}\n}\n`).join(""));
 const mb = (k) => (report.reduce((s, r) => s + r[k], 0) / 1048576).toFixed(1), low = [...report].sort((a, b) => a.score - b.score);
 console.log(`${report.length} pictures. Originals ${mb("before")} MB, web copies ${mb("after")} MB (all sizes).`);
 console.log(`Similarity to the original at full size: lowest ${low[0].score.toFixed(4)} (${low[0].id}), middle ${low[low.length >> 1].score.toFixed(4)}.`);

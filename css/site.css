@@ -16,7 +16,8 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{background:var(--bg);scroll-padding-top:calc(var(--bar-h) + 24px);-webkit-text-size-adjust:100%}
+html{background:var(--bg);scroll-padding-top:calc(var(--bar-now,var(--bar-h)) + 24px);-webkit-text-size-adjust:100%}
+html:has(.group){scroll-padding-top:calc(var(--bar-now,var(--bar-h)) + 96px)} /* room for the sticky section heading */
 body{margin:0;background:var(--bg);color:var(--text);font:400 1.125rem/1.6 "Mona Sans",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:0 var(--pad) 96px;outline:0}
 h1,h2,h3,.tile-title,.next-title{font-family:var(--title);font-stretch:108%}
@@ -24,7 +25,7 @@ h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
 h1{font-size:clamp(2.1rem,5.2vw,4rem);font-weight:700;letter-spacing:-.01em}
 h2{font-size:clamp(1.4rem,2.4vw,1.8rem);font-weight:700;letter-spacing:-.01em}
 h3{font-size:1.25rem;font-weight:700}
-p{margin:0 0 1em;max-width:65ch}
+p{margin:0 0 1em;max-width:52ch} /* Mona Sans fits about 1.4 letters in 1ch: this keeps lines under 75 letters (TYP-06) */
 a{color:var(--hot-text);text-underline-offset:.18em}
 img{display:block}
 :focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
@@ -38,7 +39,7 @@ img{display:block}
 .mark g{transition:transform .25s var(--ease)}
 .name{font:800 1.02rem/1 var(--title);font-stretch:125%;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .bar nav{display:flex;flex-wrap:wrap;gap:4px}
-.bar nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:var(--dim);font:var(--nav);letter-spacing:.08em;text-decoration:none;position:relative;border-radius:8px;transition:color .15s}
+.bar nav a{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:0 14px;color:var(--dim);font:var(--nav);letter-spacing:.08em;text-decoration:none;position:relative;border-radius:8px;transition:color .15s}
 .bar nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:3px;border-radius:2px;background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
 .bar nav a[aria-current]{color:#fff;font-weight:700}
 .bar nav a[aria-current]::after{transform:none}
@@ -99,7 +100,7 @@ img{transition:opacity .35s}
 .facts dd{margin:0;font-weight:600}
 .hero .shot{margin:0}
 .shot{margin:0;min-width:0;display:grid;justify-items:center;align-content:start;grid-column:1/-1}
-.frame{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;overflow:hidden;border-radius:var(--r);cursor:zoom-in}
+.frame{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;overflow:hidden;border-radius:var(--r);background:var(--s2);cursor:zoom-in}
 /* Frame counter: which picture of the page this is, in the corner of the one in view (js/site.js). */
 .counter{position:absolute;left:12px;bottom:12px;padding:5px 9px;border-radius:5px;background:rgb(13 12 12/.86);color:#fff;font:var(--label);letter-spacing:.08em;pointer-events:none;transition:opacity .2s}
 .counter.new{opacity:0}
@@ -109,9 +110,9 @@ img{transition:opacity .35s}
 .frame:focus-visible .inspect{opacity:1;transform:none}
 figcaption{width:100%;color:var(--dim);font-size:1rem;padding:10px 2px 0}
 .hero figcaption{text-align:center}
-.story{max-width:65ch;margin:clamp(36px,6vw,72px) auto;font-size:1.1875rem}
+.story{max-width:48ch;margin:clamp(36px,6vw,72px) auto;font-size:1.1875rem}
 .group,.compare{margin-top:clamp(48px,8vw,104px)}
-.group>h2{position:sticky;top:var(--bar-h);z-index:3;padding:14px 0;background:var(--bg);margin-bottom:8px}
+.group>h2{position:sticky;top:var(--bar-now,var(--bar-h));z-index:3;padding:14px 0;background:var(--bg);margin-bottom:8px}
 .compare>h2{margin-bottom:18px}
 .group>h2{display:flex;align-items:baseline;gap:.4em}
 .of{margin-left:auto;padding-left:24px;color:var(--faint);font-size:1rem;font-weight:500;letter-spacing:0}
@@ -127,7 +128,8 @@ figcaption{width:100%;color:var(--dim);font-size:1rem;padding:10px 2px 0}
 .wipe>*{grid-area:1/1}
 .over{clip-path:inset(0 0 0 var(--cut))}
 .edge{position:absolute;top:0;bottom:0;left:var(--cut);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.5);pointer-events:none}
-.edge::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff url(/img/arrows.svg) center/26px no-repeat;box-shadow:0 2px 10px rgb(0 0 0/.5)}
+.edge::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff url(/img/arrows.svg) center/26px no-repeat;box-shadow:0 2px 10px rgb(0 0 0/.5);transition:transform .15s var(--ease)}
+.wipe:has(input:active) .edge::after{transform:scale(1.4)} /* the handle grows while held (SEL-04) */
 .wipe input{position:relative;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .wipe:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
 .hint{color:var(--dim);margin:12px auto 0;text-align:center;max-width:none}
@@ -144,6 +146,7 @@ html:not(.js) .hint,html:not(.js) .wipe input{display:none}
 .v-cap span{display:block;color:var(--dim);font-size:1rem}
 .v-stage{overflow:auto;display:grid;position:relative;overscroll-behavior:contain}
 .v-stage img{margin:auto}
+.v-stage:focus-visible{outline-offset:-3px}
 .v-stage.big{cursor:grab}.v-stage.big.drag{cursor:grabbing;user-select:none}
 .v-note{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none}
 .v-note .btn{pointer-events:auto}
@@ -162,8 +165,8 @@ html:not(.js) .hint,html:not(.js) .wipe input{display:none}
 .cv h2{color:var(--text)}
 .job{margin:0 0 28px}.job:last-child{margin:0}
 .job .when{color:var(--dim);margin:4px 0 10px}
-.cv ul{margin:0;padding-left:1.15em;max-width:58ch}.cv li{margin:0 0 .5em}.cv li::marker{color:var(--hot)}
-.cv p{max-width:58ch;margin:0 0 .6em}
+.cv ul{margin:0;padding-left:1.15em;max-width:50ch}.cv li{margin:0 0 .5em}.cv li::marker{color:var(--hot)}
+.cv p{max-width:50ch;margin:0 0 .6em}
 .links{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;max-width:640px}
 .links a{display:grid;gap:2px;padding:18px 20px;border:1.5px solid var(--edge);border-radius:var(--r);color:var(--text);text-decoration:none;transition:border-color .15s,transform .2s var(--ease)}
 .links strong{font-size:1.2rem}.links span{color:var(--dim)}
@@ -171,10 +174,12 @@ form{max-width:640px;margin-top:56px;display:grid;gap:18px}
 form h2{margin-bottom:4px}
 .field{display:grid;gap:6px}
 .field label{font-weight:600}
-.field input,.field textarea{width:100%;min-height:56px;padding:14px 16px;border:1.5px solid var(--edge);border-radius:10px;background:var(--s1);color:var(--text);font:inherit}
+.field input,.field textarea{width:100%;min-height:56px;padding:14px 16px;border:1.5px solid var(--edge);border-radius:var(--r);background:var(--s1);color:var(--text);font:inherit}
 .field textarea{min-height:176px;resize:vertical}
 .field [aria-invalid=true]{border-color:#ffb4a3;border-width:2.5px}
 .err{margin:0;color:#ffb4a3;font-weight:600}
+.field-hint{margin:0;color:var(--dim);font-size:1rem}
+.field:has([aria-invalid=false]) label::after{content:" ✓" / "";color:#9ad7a5} /* the field passed */
 .err:empty{display:none}
 .trap{position:absolute;left:-9999px}
 .form-end{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:10px}

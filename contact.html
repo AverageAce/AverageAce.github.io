@@ -11,7 +11,7 @@ lead: hyperion/1
   <li><a href="https://www.linkedin.com/in/carterburn"><strong>LinkedIn</strong><span>Write me a message there</span></a></li>
   <li><a href="https://www.artstation.com/averageace"><strong>ArtStation</strong><span>My 3D portfolio there</span></a></li>
 </ul>
-{% if site.contact_key != "" %}
+{% if site.contact_key and site.contact_key != "" %}
 <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
   <h2>Send me a message</h2>
   <p>I need all three fields to answer you.</p>
@@ -19,8 +19,8 @@ lead: hyperion/1
   <input type="hidden" name="subject" value="Message from your portfolio site">
   <p class="trap" aria-hidden="true"><label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
   <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required maxlength="120" aria-describedby="c-name-err"><p class="err" id="c-name-err"></p></div>
-  <div class="field"><label for="c-email">Your email</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="c-email-err"><p class="err" id="c-email-err"></p></div>
-  <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" required maxlength="5000" aria-describedby="c-message-err"></textarea><p class="err" id="c-message-err"></p></div>
+  <div class="field"><label for="c-email">Your email</label><p class="field-hint" id="c-email-hint">An address I can answer, such as name@example.com.</p><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="c-email-hint c-email-err"><p class="err" id="c-email-err"></p></div>
+  <div class="field"><label for="c-message">Message</label><p class="field-hint" id="c-message-hint">Up to 5,000 characters.</p><textarea id="c-message" name="message" required maxlength="5000" aria-describedby="c-message-hint c-message-err"></textarea><p class="err" id="c-message-err"></p></div>
   <p>Your message travels through Web3Forms, a mail service, which keeps a copy for 30 days.</p>
   <div class="form-end"><button class="btn btn-main" type="submit">Send the message</button><p class="state" role="status"></p></div>
 </form>

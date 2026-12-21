@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "_layouts/default.html"
+        ],
+        "createdAt": "2026-12-20T18:48:08.835Z",
+        "reason": "Claude: no content scrolls. The match is the loading placeholder's light sweep in css/site.css (keyframes sweep), which ends when the picture arrives and is off under reduced motion. The owner asked for loading skeletons on 20 Dec 2026."
+      },
+      {
+        "rule": "overused-font",
+        "value": "Mona Sans",
+        "files": [
+          "css/site.css"
+        ],
+        "createdAt": "2026-12-21T03:58:07.437Z",
+        "reason": "Claude: the owner chose the type direction \"Engineered\" (Hubot Sans, Mona Sans, Martian Mono) on the round 2 page on 21 Dec 2026, from three directions shown as pictures."
+      }
+    ]
+  }
+}
