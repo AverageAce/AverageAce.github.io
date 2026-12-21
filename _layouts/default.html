@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/css/caps.css">
 <link rel="stylesheet" href="/css/work.css">
 <script src="/js/site.js" defer></script>
+{% if jekyll.environment == "development" and page.url == "/" %}<link rel="stylesheet" href="/css/hero-preview.css"><script src="/js/hero-preview.js" defer></script>{% endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -44,6 +45,7 @@
 </main>
 <footer class="foot">
   <p>© Casey Arterburn {{ site.time | date: "%Y" }}. All rights reserved.</p>
+  <p class="here">Washington, DC<span class="clock" hidden></span></p>
   <p><a href="https://www.linkedin.com/in/carterburn">LinkedIn</a> <a href="https://www.artstation.com/averageace">ArtStation</a></p>
 </footer>
 </body>

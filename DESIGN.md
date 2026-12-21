@@ -59,7 +59,20 @@ The renders are the reason the site exists. Everything else gives them room, say
 - Home, About, Resume, Contact and the missing page share the logo card as their link picture. Project pages keep their own first picture.
 - No visible credit for the logo's symbols; the license texts stay in `licenses/`.
 
-## Approved (21 December 2026, round 6)
+## Approved (21 December 2026, round 7)
+
+From the Awwwards portfolio study (notes in `_Resume/work/site/research/`), with Codex's own study.
+
+- First screen: one render across the full width, at true brightness, with a small chip naming its project; it links to the project. The headline, the line about the owner and the resume button follow under it. Lead render: the Hyperion hangar (In the Black). Still open: the SRS99D and KP9 renders are 2048 px wide, so on a sharp screen they stop at 1024 px; the preview switch shows them with the page, their own background extended, or stretched (softer).
+- Sliding sheet: the rest of the home page is a sheet with a lit top edge and rounded top corners that slides over the pinned render, which steps back to 94% (MOT-21). Under reduced motion the render scrolls away like the rest of the page.
+- Words: "I’m Casey Arterburn, a technical artist building mixed reality interfaces in Unity and C# near Washington, DC." The gallery: "Selected renders, 2014 to 2023 · 8 projects".
+- Signature, named views: renders from one camera share one frame, switched with labelled buttons; the orange selection corners slide to the chosen one (MOT-08). KUSA KP9 and the SRS99D: Compare, Final, Clay over the approved divider. SRS99D: Tan, Gray, Silver. Each view has its own address (`#view-gray`, and `#view-final` and `#view-clay` for the divider); a view not yet chosen loads only when chosen, over its own placeholder, with the same retry and WebP fallback as every picture. The divider stays directly under the first picture; the named views follow it.
+- Interface details: a project's facts sit inside faint corner brackets, with one readout line under them (project number, picture count, views). Orange corners stay for what is selected.
+- The grid stays (round 4). No live 3D viewer: the owner's source models may be lost.
+- Project pages: chapter links when a project has three or more groups, each group with its own address; the next project shows its picture, role and years, and its picture travels into the next page; film links name the film and its length.
+- Fixes: one-column phone tiles (under 560 px) show the whole render, uncropped; from 560 px the round 4 crop (4:3) stays. The viewer loads a size that fits first, over a picture-shaped placeholder, and never draws a copy wider than its own pixels; "Actual pixels" loads the original first and changes size only once it is here.
+- Details: each picture in the viewer has its own address (`#picture-16`, also an id on the page without JavaScript); one viewing is one step in the browser's history, so Back or Close returns to the page as it was; "How I built this site", folded, at the end of About (its words are a draft for the owner); the owner's local time in the footer; counts in headings.
+
 
 - Drop shadows: a tile in reach (pointer or keyboard) lifts 3 px with its corners, on a small shadow that fades in inside the gap and never falls on the next render or a caption. The one main button of each page has a lit top and a soft glow in its own red-orange (COL-11).
 - Inner shadows: a light hairline just outside every picture, brightest on top, which never covers a pixel of a render (COL-10). Form fields are recessed: a little darker than the page and shaded from the top; a field waiting while a message is sent keeps its own look.
@@ -107,7 +120,7 @@ Impeccable's typeset, layout and polish passes, asked for by the owner, checked 
 ## Pictures
 
 - `tools/images.mjs` makes every web copy from the originals, which are archived outside this repository. It compares each full-size copy with its original.
-- AVIF at 480, 800, 1280 and 1920 px, plus one copy with every original pixel. One WebP for old browsers.
+- AVIF at 480, 800, 1280, 1920, 2880 and 3840 px (each only where the original is wider), plus one copy with every original pixel. One WebP for old browsers. The 2880 and 3840 copies (round 7) keep a full-width render on a sharp screen, and the viewer, from loading the original.
 - `css/caps.css` holds each picture's largest size, for ordinary and for sharp screens.
 - The viewer shows a picture fitted to the window or at its own pixels, never larger.
 - Renders keep their true brightness (COL-10).
@@ -127,6 +140,8 @@ Each motion has one purpose, uses `transform` and `opacity`, and goes away under
 | Frame counter | On project pages, the picture in the middle of the window shows its number, "04 / 10". Hidden from screen readers: the viewer already says it |
 | Depth on scroll | On project pages, the first picture trails the page by up to 32 px (14 px on phones, clear of the facts) over the first 400 px of scroll. Moved whole, never enlarged |
 | Lift | A tile in reach rises 3 px with its corners; its shadow fades in as a separate layer (MOT-06). No movement under reduced motion; the shadow stays |
+| Sliding sheet | Home: the page slides over the pinned first render, which steps back to 94% over the first screen of scroll. Off under reduced motion (round 7) |
+| View switch | The chosen view crossfades in over 250 ms (MOT-07) and the orange corners slide to its button in 200 ms (MOT-08). The divider glides to all final, all clay or half in 350 ms. Instant under reduced motion |
 | Buttons | A small press on click (MOT-14, MOT-19) |
 
 ## UI rules

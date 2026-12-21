@@ -12,6 +12,7 @@ year: "2022"
 order: 4
 part_of: ""
 compare: {"from": "srs99d-sniper-rifle/5", "to": "srs99d-sniper-rifle/18"}
+views: {"title": "Three finishes, one camera", "word": "finish", "words": "finishes", "items": [{"label": "Tan", "n": "2"}, {"label": "Gray", "n": "10"}, {"label": "Silver", "n": "13"}]}
 groups:
   - name: "Tan finish"
     pics:

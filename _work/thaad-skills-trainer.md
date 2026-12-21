@@ -12,7 +12,7 @@ year: "2017–2022"
 place: "Torch Technologies"
 order: 3
 part_of: ""
-links: [{"text": "Watch the video tour, part 1", "url": "https://vimeo.com/266476586"}, {"text": "Watch the video tour, part 2", "url": "https://youtu.be/aiPKEWegJ3Q"}]
+links: [{"text": "Watch the promotional video", "len": "5:36, Vimeo", "url": "https://vimeo.com/266476586"}, {"text": "Watch the 2018 promo", "len": "1:41, YouTube", "url": "https://youtu.be/aiPKEWegJ3Q"}]
 groups:
   - name: "In the simulation"
     pics:

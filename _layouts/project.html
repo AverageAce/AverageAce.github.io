@@ -2,22 +2,32 @@
 layout: default
 ---
 {%- assign parent = site.work | where: "slug", page.part_of | first -%}
+{%- assign ring = site.work | where: "part_of", page.part_of | sort: "order" -%}{%- for p in ring -%}{%- if p.slug == page.slug -%}{%- assign i = forloop.index -%}{%- endif -%}{%- endfor -%}
+{%- assign pics = 1 -%}{%- for g in page.groups -%}{%- assign pics = pics | plus: g.pics.size -%}{%- endfor -%}
+{%- assign parts = site.work | where: "part_of", page.slug | sort: "order" -%}
 <article class="project">
   <header class="head">
     <p class="trail"><a href="/">Work</a>{% if parent %} <span aria-hidden="true">/</span> <a href="{{ parent.url }}">{{ parent.title }}</a>{% endif %}</p>
     <h1>{{ page.title }}</h1>
-    <dl class="facts">
-      <div><dt>Role</dt><dd>{{ page.role }}</dd></div>
-      {% if page.year %}<div><dt>Year</dt><dd>{{ page.year }}</dd></div>{% endif %}
-      {% if page.place %}<div><dt>Made {% if page.place_word %}{{ page.place_word }}{% else %}at{% endif %}</dt><dd>{{ page.place }}</dd></div>{% endif %}
-      <div class="wide"><dt>Tools</dt><dd>{{ page.tools }}</dd></div>
-    </dl>
+    <div class="brief">
+      <dl class="facts">
+        <div><dt>Role</dt><dd>{{ page.role }}</dd></div>
+        {% if page.year %}<div><dt>Year</dt><dd>{{ page.year }}</dd></div>{% endif %}
+        {% if page.place %}<div><dt>Made {% if page.place_word %}{{ page.place_word }}{% else %}at{% endif %}</dt><dd>{{ page.place }}</dd></div>{% endif %}
+        <div class="wide"><dt>Tools</dt><dd>{{ page.tools }}</dd></div>
+      </dl>
+      <p class="readout">{% if parent %}Part {{ i }} of {{ ring.size }} in {{ parent.title }}{% else %}Project {{ i | prepend: "0" | slice: -2, 2 }} of {{ ring.size | prepend: "0" | slice: -2, 2 }}{% endif %}{% if parts.size > 0 %} · {{ parts.size }} parts{% else %} · {{ pics }} picture{% if pics != 1 %}s{% endif %}{% endif %}{% if page.compare %} · final and clay{% endif %}{% if page.views %} · {{ page.views.items.size }} {{ page.views.words }}{% endif %}</p>
+    </div>
   </header>
   <div class="hero vt-{{ page.slug }}">{% include shot.html id=page.lead cap=page.lead_cap name=page.title eager=true %}</div>
   {% if page.compare %}
   {% assign a = site.data.images[page.compare.from] %}
-  <section class="compare" aria-labelledby="h-compare">
+  <section class="compare" id="final-and-clay" aria-labelledby="h-compare">
     <h2 id="h-compare">Final and clay, from one camera</h2>
+    <div class="switch switch-cmp" role="radiogroup" aria-label="What the picture shows" hidden>
+      <label><input type="radio" name="cmp" value="compare" checked><span>Compare</span></label><label><input type="radio" name="cmp" value="final"><span>Final</span></label><label><input type="radio" name="cmp" value="clay"><span>Clay</span></label>
+      <span class="switch-sel" aria-hidden="true"></span>
+    </div>
     <div class="wipe cap-{{ a.w }}">
       {% assign ca = page.title | append: ": textured render" %}{% assign cb = page.title | append: ": clay render from the same camera" %}
       {% include picture.html id=page.compare.from sizes="min(94vw, 1304px)" alt=ca %}
@@ -28,21 +38,39 @@ layout: default
     </div>
     <p class="hint">Drag across the picture, or use the arrow keys.</p>
   </section>{% endif %}
+  {% if page.views %}
+  {% assign v0 = page.folder | append: "/" | append: page.views.items[0].n %}{% assign vim = site.data.images[v0] %}
+  <section class="views" id="views" aria-labelledby="h-views">
+    <h2 id="h-views">{{ page.views.title }}</h2>
+    <div class="switch" role="radiogroup" aria-labelledby="h-views">{% for v in page.views.items %}
+      <label><input type="radio" name="view" value="{{ v.label | slugify }}"{% if forloop.first %} checked{% endif %}><span>{{ v.label }}</span></label>{% endfor %}
+      <span class="switch-sel" aria-hidden="true"></span>
+    </div>
+    <div class="stack cap-{{ vim.w }}">{% for v in page.views.items %}{% assign vid = page.folder | append: "/" | append: v.n %}{% assign valt = page.title | append: ", " | append: v.label | downcase | append: " " | append: page.views.word %}
+      <div class="layer{% if forloop.first %} on{% endif %}" id="view-{{ v.label | slugify }}" data-view="{{ v.label | slugify }}">{% if forloop.first %}{% include picture.html id=vid sizes="min(94vw, 1304px)" alt=valt %}{% else %}{% include picture.html id=vid sizes="min(94vw, 1304px)" alt=valt later=true %}{% endif %}</div>{% endfor %}
+    </div>
+    <p class="readout views-readout" aria-live="polite"><span class="v-name">{{ page.views.items[0].label }} {{ page.views.word }}</span> · <span class="v-n">1</span> of {{ page.views.items.size }} · {{ vim.w }} × {{ vim.h }} pixels</p>
+  </section>{% endif %}
   {% assign words = content | strip_html | strip_newlines | strip %}{% if words != "" or page.links %}
   <div class="story">
     {{ content }}
-    {% if page.links %}<p class="actions">{% for l in page.links %}<a class="btn" href="{{ l.url }}">{{ l.text }}</a>{% endfor %}</p>{% endif %}
+    {% if page.links %}<p class="actions">{% for l in page.links %}<a class="btn" href="{{ l.url }}">{{ l.text }}{% if l.len %} <span class="len">{{ l.len }}</span>{% endif %}</a>{% endfor %}</p>{% endif %}
   </div>{% endif %}
-  {% assign parts = site.work | where: "part_of", page.slug | sort: "order" %}{% if parts.size > 0 %}
+  {% if page.groups.size > 2 %}
+  <nav class="chapters" aria-label="Sections of this project">
+    <ul>{% for g in page.groups %}<li><a href="#{{ g.name | slugify }}">{{ g.name }}</a></li>{% endfor %}</ul>
+  </nav>{% endif %}
+  {% if parts.size > 0 %}
   <section class="group" aria-labelledby="h-parts">
     <h2 id="h-parts">What I made for it <span class="count">{{ parts.size }}</span></h2>
     <ul class="grid grid-even">{% for p in parts %}{% include tile.html p=p %}{% endfor %}</ul>
   </section>{% endif %}
   {% for g in page.groups %}
-  <section class="group" aria-labelledby="g{{ forloop.index }}">
+  <section class="group" id="{{ g.name | slugify }}" aria-labelledby="g{{ forloop.index }}">
     <h2 id="g{{ forloop.index }}">{{ g.name }} {% if g.pics.size > 1 %}<span class="count">{{ g.pics.size }}</span>{% endif %}<span class="of" aria-hidden="true">{{ page.title }}</span></h2>
     <div class="shots">{% assign n = 0 %}{% for s in g.pics %}{% assign id = page.folder | append: "/" | append: s.n %}{% assign sp = s.span | default: "" %}{% if n > 0 and sp != cur %}</div>{% assign n = 0 %}{% endif %}{% if sp != "" and n == 0 %}<div class="row">{% assign cur = sp %}{% endif %}{% include shot.html id=id cap=s.cap name=page.title span=s.span %}{% if sp != "" %}{% assign n = n | plus: 1 %}{% assign most = 2 %}{% if sp == "third" %}{% assign most = 3 %}{% endif %}{% if n == most %}</div>{% assign n = 0 %}{% endif %}{% endif %}{% endfor %}{% if n > 0 %}</div>{% endif %}</div>
   </section>{% endfor %}
-  {% assign ring = site.work | where: "part_of", page.part_of | sort: "order" %}{% for p in ring %}{% if p.slug == page.slug %}{% assign i = forloop.index %}{% endif %}{% endfor %}{% assign next = ring[i] | default: ring[0] %}
-  <nav class="next" aria-label="Next project"><a href="{{ next.url }}"><span class="next-word">Next project</span> <span class="next-title">{{ next.title }}</span></a></nav>
+  {% assign next = ring[i] | default: ring[0] %}
+  <nav class="next" aria-label="Next project"><a href="{{ next.url }}"><span class="next-art vt-{{ next.slug }}">{% include picture.html id=next.lead sizes="(min-width: 760px) 280px, 40vw" alt="" %}</span><span class="next-text"><span class="next-word">Next project</span> <span class="next-title">{{ next.title }}</span><span class="next-meta">{{ next.role }}{% if next.year %} · {{ next.year }}{% endif %}</span></span></a></nav>
+  {% if parent %}<p class="all-work"><a href="/">All work</a></p>{% endif %}
 </article>

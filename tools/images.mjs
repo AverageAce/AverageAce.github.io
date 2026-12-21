@@ -16,7 +16,7 @@ const FOLDERS = { // folder of originals -> project address
 };
 // Pictures that no page ever showed. They stay in the archive.
 const UNUSED = new Set(["about/profile-image.png", "asset-4/banner-1.PNG", "asset-4/banner-2.PNG", "asset-8/banner-image-1.jpg", "asset-8/banner-image-2.jpg"]);
-const STEPS = [480, 800, 1280, 1920];
+const STEPS = [480, 800, 1280, 1920, 2880, 3840]; // 2880 and 3840: a full-width render on sharp screens, without the original (round 7)
 const FULL = { quality: 88, effort: 6, chromaSubsampling: "4:4:4" };  // the copy with every pixel
 const STEP = { quality: 80, effort: 6, chromaSubsampling: "4:4:4" };
 

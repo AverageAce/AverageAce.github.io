@@ -20,6 +20,7 @@
   --glow:0 0 0 1px rgb(231 76 50/.35),0 6px 22px rgb(231 76 50/.3); /* the main action's glow, in its own colour (COL-11) */
   --edge-lit:0 -1px 0 rgb(255 255 255/.12),0 0 0 1px rgb(255 255 255/.06);
   --well:inset 0 2px 5px rgb(0 0 0/.45);
+  --grid-bg:radial-gradient(circle,rgb(255 255 255/.045) 1px,transparent 1.6px) center -1px/32px 32px,linear-gradient(rgb(255 255 255/.012) 1px,transparent 1px) center -1px/160px 160px,linear-gradient(90deg,rgb(255 255 255/.012) 1px,transparent 1px) center -1px/160px 160px,linear-gradient(rgb(255 255 255/.01) 1px,transparent 1px) center -1px/32px 32px,linear-gradient(90deg,rgb(255 255 255/.01) 1px,transparent 1px) center -1px/32px 32px;
   color-scheme:dark; accent-color:var(--hot);
 }
 *{box-sizing:border-box}
@@ -28,7 +29,7 @@ html{background:var(--bg);scroll-padding-top:calc(var(--bar-now,var(--bar-h)) + 
 html:has(.group){scroll-padding-top:calc(var(--bar-now,var(--bar-h)) + 96px)} /* room for the sticky section heading */
 /* Background (round 5): one dot in the middle of every 32 px square of a faint grid, over the whole page, with a soft red-orange glow from the top left.
    Kept well below the dividers (13% white): lines at 1% (every 160 px a little more), dots at 4.5%. Dots never touch a line (COL-01). */
-body{margin:0;background:radial-gradient(circle,rgb(255 255 255/.045) 1px,transparent 1.6px) center -1px/32px 32px,linear-gradient(rgb(255 255 255/.012) 1px,transparent 1px) center -1px/160px 160px,linear-gradient(90deg,rgb(255 255 255/.012) 1px,transparent 1px) center -1px/160px 160px,linear-gradient(rgb(255 255 255/.01) 1px,transparent 1px) center -1px/32px 32px,linear-gradient(90deg,rgb(255 255 255/.01) 1px,transparent 1px) center -1px/32px 32px,radial-gradient(1100px 680px at 8% -160px,rgb(231 76 50/.07),transparent 68%),radial-gradient(1000px 800px at 105% 300px,rgb(255 240 230/.03),transparent 70%),var(--bg);color:var(--text);font:400 1.125rem/1.6 "Mona Sans",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;background:var(--grid-bg),radial-gradient(1100px 680px at 8% -160px,rgb(231 76 50/.07),transparent 68%),radial-gradient(1000px 800px at 105% 300px,rgb(255 240 230/.03),transparent 70%),var(--bg);color:var(--text);font:400 1.125rem/1.6 "Mona Sans",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:0 var(--pad) 96px;outline:0}
 h1,h2,h3,.tile-title,.next-title{font-family:var(--title);font-stretch:108%}
 h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
@@ -43,6 +44,7 @@ p,li,dd,figcaption{text-wrap:pretty} /* no one-word last lines */
 .icon{width:1.1em;height:1.1em;flex:none;fill:currentColor}
 img{display:block}
 :focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:-999px;z-index:20;background:#fff;color:#111;padding:12px 18px;border-radius:0 0 8px 0}
 .skip:focus{left:0;top:0}
 
@@ -65,6 +67,15 @@ img{display:block}
 .btn-main{background:linear-gradient(rgb(255 255 255/.12),transparent 60%) var(--hot);border-color:var(--hot);color:#171010;box-shadow:var(--glow)} /* lit from above, with a soft glow: one per page (COL-11) */
 .actions{display:flex;flex-wrap:wrap;gap:12px;max-width:none;margin:28px 0 0}
 
+/* Home (round 7): one render across the full width; the rest of the page is a sheet that slides over it. */
+main:has(> .home-hero){max-width:none;padding:0}
+.home-hero{margin:0}
+.hero-art{position:relative;display:block;width:100%;margin:0 auto;aspect-ratio:16/9;max-height:calc(100svh - var(--bar-now,var(--bar-h)) - 112px);min-height:200px;overflow:hidden;color:#fff;text-decoration:none}
+.hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-art:focus-visible{outline-offset:-6px}
+.hero-art:focus-visible::after{content:"";position:absolute;z-index:3;inset:6px;border:2px solid #000;pointer-events:none} /* a dark edge inside the white ring, so it shows on light renders too */
+.hero-tag{position:absolute;z-index:2;left:max(var(--pad),calc((100% - 1400px)/2 + var(--pad)));bottom:16px;max-width:calc(100% - 2*var(--pad));padding:5px 10px;border-radius:4px;background:rgb(13 12 12/.86);font:var(--label);letter-spacing:.04em;transition:background-color .15s} /* a chip, like the divider's labels: the render around it keeps its true brightness (COL-10) */
+.sheet{position:relative;z-index:1;padding:0 max(var(--pad),calc((100% - 1400px)/2 + var(--pad))) 96px;background:var(--grid-bg),radial-gradient(1100px 680px at 8% -160px,rgb(231 76 50/.07),transparent 68%),var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -1px 0 rgb(255 255 255/.12)} /* lit top edge, no shadow on the render (round 6) */
 /* Home */
 .intro{padding:clamp(32px,5vw,56px) 0 clamp(28px,3vw,40px);display:grid;gap:14px}
 .intro h1{max-width:24ch;font-size:clamp(1.9rem,3.7vw,3.1rem)}
@@ -89,9 +100,9 @@ img{display:block}
 .tile-pic::before,.more-cell a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r);box-shadow:var(--lift);opacity:0;transition:opacity .25s var(--ease);pointer-events:none}
 .tile a:focus-visible .tile-pic,.more-cell a:focus-visible{transform:translateY(-3px)}
 .tile a:focus-visible .tile-pic::before,.more-cell a:focus-visible::before{opacity:1}
-.tile-art{display:block;position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:var(--r);isolation:isolate}
-.tile-art,.frame,.portrait,.wipe{box-shadow:var(--edge-lit)} /* a light hairline just outside each picture, brightest on top; it never covers the render (COL-10) */
-.tile-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.tile-art{display:block;position:relative;overflow:hidden;border-radius:var(--r);isolation:isolate} /* phones: the whole render, uncropped (round 7) */
+.tile-art,.frame,.portrait,.wipe,.stack,.next-art,.hero-art{box-shadow:var(--edge-lit)} /* a light hairline just outside each picture, brightest on top; it never covers the render (COL-10) */
+.tile-art img{position:relative;width:100%;height:auto;transition:opacity .35s}
 .tile-text{display:grid;gap:4px;padding:12px 0 2px}
 .tile-title{font-weight:650;font-size:1.125rem;line-height:1.2;text-wrap:balance}
 .grid-home .tile-title::before{counter-increment:tile;content:counter(tile,decimal-leading-zero);margin-right:.6em;color:var(--hot-text);font:var(--label);letter-spacing:.06em;vertical-align:.12em}
@@ -110,8 +121,8 @@ img{display:block}
 .buckets{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
 /* Placeholders: the shape of the picture, with a light that crosses it until the picture is there */
-.tile-art,.frame,.wipe,.portrait{background:var(--s2)}
-.tile-art::before,.frame::before,.wipe::before,.portrait::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgb(255 255 255/.09) 50%,transparent 75%);animation:sweep 1.5s linear infinite}
+.tile-art,.frame,.wipe,.portrait,.hero-art,.layer,.next-art{background:var(--s2)}
+.tile-art::before,.frame::before,.wipe::before,.portrait::before,.hero-art::before,.layer::before,.next-art::before,.v-pic::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgb(255 255 255/.09) 50%,transparent 75%);animation:sweep 1.5s linear infinite}
 .ready::before{display:none}
 .js img.wait{opacity:0}
 img{transition:opacity .35s}
@@ -122,7 +133,11 @@ img{transition:opacity .35s}
 .head{padding:clamp(28px,5vw,56px) 0 28px;display:grid;gap:14px}
 .trail{margin:0;color:var(--faint);font:var(--label);letter-spacing:.08em}
 .trail a{color:var(--dim);display:inline-flex;align-items:center;min-height:44px;min-width:44px}
-.facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin:8px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin:0}
+/* Briefing (round 7): the facts inside faint corner brackets, with one line of data under them. Orange corners stay for what is selected. */
+.brief{position:relative;display:grid;gap:14px;margin-top:8px;padding:16px 0}
+.brief::before{content:"";position:absolute;inset:0 -14px;pointer-events:none;--b:rgb(255 255 255/.3);background:linear-gradient(var(--b) 0 0) 0 0/14px 1.5px,linear-gradient(var(--b) 0 0) 0 0/1.5px 14px,linear-gradient(var(--b) 0 0) 100% 0/14px 1.5px,linear-gradient(var(--b) 0 0) 100% 0/1.5px 14px,linear-gradient(var(--b) 0 0) 0 100%/14px 1.5px,linear-gradient(var(--b) 0 0) 0 100%/1.5px 14px,linear-gradient(var(--b) 0 0) 100% 100%/14px 1.5px,linear-gradient(var(--b) 0 0) 100% 100%/1.5px 14px;background-repeat:no-repeat}
+.readout{margin:0;color:var(--faint);font:var(--label);letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .facts dt{color:var(--faint);font:var(--label);letter-spacing:.08em}
 .facts dd{margin:0;font-weight:600}
 .hero .shot{margin:0}
@@ -138,18 +153,44 @@ img{transition:opacity .35s}
 figcaption{width:100%;color:var(--dim);font-size:1rem;padding:10px 2px 0}
 .hero figcaption{text-align:center}
 .story{margin:clamp(36px,6vw,72px) 0;font-size:1.25rem}
-.group,.compare{margin-top:clamp(48px,8vw,104px)}
+.group,.compare,.views{margin-top:clamp(48px,8vw,104px)}
 .group>h2{position:sticky;top:var(--bar-now,var(--bar-h));z-index:3;padding:14px 0;background:rgb(23 22 22/.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);margin-bottom:8px} /* frosted like the bar, so no plain band slides over the pattern */
-.compare>h2{margin-bottom:18px}
+.compare>h2,.views>h2{margin-bottom:18px}
+/* Named views (round 7): one frame, several renders from one camera. Orange corners slide to the chosen view (MOT-08). */
+.switch{position:relative;display:inline-flex;flex-wrap:wrap;gap:4px;margin:0 0 16px;padding:4px;border:1.5px solid var(--edge);border-radius:calc(var(--r) + 4px);background:var(--s1)}
+.switch label{position:relative;display:inline-flex}
+.switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.switch label>span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--r);color:var(--dim);font-weight:600;transition:color .15s,background-color .15s}
+.switch input:checked+span{color:#fff;background:var(--s2)}
+.switch input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.switch-sel{position:absolute;left:0;top:0;width:var(--w,0);height:var(--h,0);transform:translate(var(--x,0),var(--y,0));opacity:0;pointer-events:none;background:var(--corners);background-repeat:no-repeat;transition:transform .2s var(--ease)}
+.switch.ready .switch-sel{opacity:1}
+.stack{position:relative;display:grid;margin:0 auto;border-radius:var(--r);overflow:hidden}
+.stack>.layer{position:relative;grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),visibility 0s .25s}
+.stack>.layer.on{opacity:1;visibility:visible;transition:opacity .25s var(--ease)}
+.stack img{position:relative;width:100%;height:auto}
+.views-readout{margin-top:12px;text-align:center}
+html:not(.js) .views .switch{display:none}
+.wipe[data-mode=final] .edge,.wipe[data-mode=clay] .edge,.wipe[data-mode=final] .side-b,.wipe[data-mode=clay] .side-a{opacity:0}
+.edge,.side{transition:opacity .15s}
+.chapters{margin:clamp(28px,4vw,40px) 0 0}
+.chapters ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chapters a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--edge);border-radius:var(--r);color:var(--text);font-size:1rem;text-decoration:none;transition:border-color .15s}
+.len{margin-left:.55em;color:var(--dim);font-weight:500;font-size:.9375rem}
 .group>h2{display:flex;align-items:baseline;gap:.4em}
 .of{margin-left:auto;padding-left:24px;color:var(--faint);font-size:1rem;font-weight:500;letter-spacing:0}
 .count{color:var(--faint);font-weight:500;margin-left:.3em}
 .shots{display:grid;grid-template-columns:1fr;gap:28px 16px}
 .row{display:contents} /* phones: one picture per line */
 .next{margin-top:clamp(64px,10vw,128px);border-top:1px solid var(--line)}
-.next a{display:grid;gap:4px;padding:32px 0;color:var(--text);text-decoration:none}
+.next a{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center;padding:32px 0;color:var(--text);text-decoration:none}
+.next-art{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r)}
+.next-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.next-text{display:grid;gap:4px;min-width:0}
+.next-meta{color:var(--faint);font:var(--label);letter-spacing:.01em}
+.all-work{margin:0}.all-work a{display:inline-flex;align-items:center;min-height:44px}
 .next-word{color:var(--dim)}
-.next-title{font-size:clamp(1.8rem,4.6vw,3.2rem);font-weight:750;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;transition:transform .3s var(--ease),color .15s}
+.next-title{overflow-wrap:break-word;hyphens:auto;font-size:clamp(1.8rem,4.6vw,3.2rem);font-weight:750;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;transition:transform .3s var(--ease),color .15s}
 
 /* Final and clay */
 .wipe{position:relative;display:grid;margin:0 auto;border-radius:var(--r);overflow:hidden;--cut:50%}
@@ -161,7 +202,7 @@ figcaption{width:100%;color:var(--dim);font-size:1rem;padding:10px 2px 0}
 .wipe input{position:relative;z-index:2;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .wipe:has(input:focus-visible){outline:3px solid #fff;outline-offset:3px}
 .hint{color:var(--dim);margin:12px auto 0;text-align:center;max-width:none}
-html:not(.js) .hint,html:not(.js) .wipe input{display:none}
+html:not(.js) .hint,html:not(.js) .wipe input,html:not(.js) .wipe .edge{display:none}
 .side{position:absolute;top:12px;z-index:1;padding:4px 12px;border-radius:4px;background:rgb(13 12 12/.9);color:#fff;font-size:1rem;line-height:1.4;pointer-events:none}
 .side-a{left:12px}.side-b{right:12px}
 
@@ -173,12 +214,15 @@ html:not(.js) .hint,html:not(.js) .wipe input{display:none}
 .v-cap{flex:1 1 220px;margin:0;line-height:1.3;max-width:none}
 .v-cap span{display:block;color:var(--dim);font-size:1rem;font-variant-numeric:tabular-nums}
 .v-stage{overflow:auto;display:grid;position:relative;overscroll-behavior:contain}
-.v-stage img{margin:auto}
+.v-stage img{display:block}
+.v-pic{position:relative;display:block;margin:auto;overflow:hidden;border-radius:2px;background:var(--s2)}
 .v-stage{border:3px solid transparent}
 .v-stage:focus-visible{border-color:#000;outline-offset:-6px;border-radius:0}
 .v-stage.big{cursor:grab}.v-stage.big.drag{cursor:grabbing;user-select:none}
 .v-note{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none}
 .v-note .btn{pointer-events:auto}
+.v-pic.ready::before,.v-pic.ready{background:none}
+.v-pic.ready::before{display:none}
 
 
 /* About, Resume, Contact */
@@ -190,6 +234,12 @@ html:not(.js) .hint,html:not(.js) .wipe input{display:none}
 .about-text{display:grid;gap:8px;font-size:1.25rem}
 .about-text .actions{margin-top:8px}
 .about-text h1{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:12px}
+.built{margin-top:24px;border-top:1px solid var(--line);padding-top:8px;font-size:1.125rem}
+.built summary{display:flex;align-items:center;gap:.6em;min-height:48px;cursor:pointer;font-weight:600;list-style:none}
+.built summary::-webkit-details-marker{display:none}
+.built summary::before{content:"";width:.5em;height:.5em;border-right:2px solid var(--hot-text);border-bottom:2px solid var(--hot-text);transform:rotate(-45deg);transition:transform .2s var(--ease)}
+.built[open] summary::before{transform:rotate(45deg)}
+.built ul{margin:4px 0 0;padding-left:1.15em}.built li{margin:0 0 .5em}.built li::marker{color:var(--hot)}
 .cv{background:linear-gradient(rgb(255 255 255/.025),transparent 160px),var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(8px,2vw,24px) clamp(20px,3vw,32px)} /* one panel, the next surface up (COL-09); no shadow */
 .cv section{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:12px 40px}
 .cv section:first-child{border-top:0}
@@ -221,6 +271,7 @@ form h2{margin-bottom:4px}
 .foot{border-top:1px solid var(--line);padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;color:var(--dim)}
 .foot p{margin:0;display:flex;gap:20px;align-items:center;text-wrap:balance}
 .foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--text)}
+.here{font-variant-numeric:tabular-nums}
 
 @media (hover:hover){
   .bar nav a:hover{color:#fff}.bar nav a:not([aria-current]):hover::after{transform:none;background:var(--edge)}
@@ -235,11 +286,15 @@ form h2{margin-bottom:4px}
   .frame:hover .inspect{opacity:1;transform:none}
   .links a:hover{border-color:#fff;transform:translateY(-2px)}
   .next a:hover .next-title{transform:translateX(12px);color:var(--hot-text)}
+  .switch label:hover>span{color:#fff}
+  .chapters a:hover{border-color:#fff}
+  .hero-art:hover .hero-tag{background:#000}
 }
 @media (hover:none){.inspect{opacity:1;transform:none;padding:5px 11px}}
 @media (min-width:560px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .tile-art{aspect-ratio:4/3} /* round 4: more of each wide render than a square shows */
+  .tile-art img{position:absolute;inset:0;height:100%;object-fit:cover}
   .tile-lead{grid-column:span 2}.tile-lead .tile-art{aspect-ratio:16/10}
   .more-cell a{height:auto;aspect-ratio:4/3}
 }
@@ -272,7 +327,9 @@ form h2{margin-bottom:4px}
   .bar nav a::after{left:clamp(3px,1.2vw,14px);right:clamp(3px,1.2vw,14px)}
   .of{display:none}
   .project{display:flex;flex-direction:column}.head{display:contents}
-  .trail{order:0;margin-top:20px}.head h1{order:1;margin:10px 0 20px}.hero{order:2}.facts{order:3;margin:22px 0 0}
+  .trail{order:0;margin-top:20px}.head h1{order:1;margin:10px 0 20px}.hero{order:2}.brief{order:3;margin:22px 0 0}
+  .next a{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+  .hero-tag{bottom:10px}.hero-tag .nowrap{display:none} /* phones: the project name only, so the label stays one short line */
   .project>:not(.head):not(.hero){order:4}.project>.story{margin-bottom:0} /* flex items keep both margins */
 }
 @media (prefers-reduced-transparency:reduce){.bar{background:var(--bar);backdrop-filter:none;-webkit-backdrop-filter:none}.group>h2{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
@@ -290,12 +347,16 @@ form h2{margin-bottom:4px}
     .hero .shot{animation:depth linear both;animation-timeline:scroll(root);animation-range:0px 400px}
   }
   .viewer[open]{animation:open .2s var(--ease)}
+  /* Sliding sheet (round 7): the render stays while the page slides over it, and steps back a little (MOT-21). */
+  .home-hero{position:sticky;top:var(--bar-now,var(--bar-h))}
+  @supports (animation-timeline:scroll()){.hero-art{transform-origin:50% 0;animation:recede linear both;animation-timeline:scroll(root);animation-range:0px 80svh}}
   /* Changing hats: the signs of the logo light up in turn (js/site.js adds .hats). */
   .hats .sign{animation:hat .3s ease-out calc(var(--i,0)*.25s) both}
 }
 @keyframes settle{from{transform:translateY(14px)}}
 @keyframes arrive{from{transform:translateY(36px)}}
 @keyframes depth{to{transform:translateY(var(--depth,32px))}}
+@keyframes recede{to{transform:scale(.94)}}
 @keyframes open{from{opacity:0;transform:scale(.985)}}
 @keyframes hat{20%,70%{color:#fff4ef}}
 @media (prefers-reduced-motion:reduce){

@@ -12,7 +12,7 @@ year: "2015–2017"
 place: "Impeller Studios"
 order: 1
 part_of: ""
-links: [{"text": "Visit the game’s site", "url": "https://intheblack.gg/"}, {"text": "Watch the teaser", "url": "https://www.youtube.com/watch?v=IqBqHbvsSt0"}, {"text": "Watch “Beautiful and Dangerous”", "url": "https://www.youtube.com/watch?v=DxxPL-8wWsM"}]
+links: [{"text": "Visit the game’s site", "url": "https://intheblack.gg/"}, {"text": "Watch the teaser trailer", "len": "0:54, YouTube", "url": "https://www.youtube.com/watch?v=IqBqHbvsSt0"}, {"text": "Watch “Beautiful and Dangerous”", "len": "0:59, YouTube", "url": "https://www.youtube.com/watch?v=DxxPL-8wWsM"}]
 groups:
   - name: "In the game"
     pics:

@@ -2,15 +2,22 @@
 title: Work
 description: Casey Arterburn is a technical artist and mixed reality developer in the Washington, DC area. Headset interfaces, simulation and 3D art.
 lead: hyperion/1
+hero: {"id": "hyperion/1", "slug": "in-the-black", "cap": "Hyperion Heavy Fighter in its hangar"}
 ---
+{%- assign hp = site.work | where: "slug", page.hero.slug | first -%}{%- assign him = site.data.images[page.hero.id] -%}
+<figure class="home-hero">
+  <a class="hero-art cap-{{ him.w }}" href="{{ hp.url }}">{% assign alt = hp.title | append: ": " | append: page.hero.cap %}{% include picture.html id=page.hero.id sizes="100vw" alt=alt eager=true %}<span class="hero-tag" aria-hidden="true">{{ hp.title }} <span class="nowrap">· {{ page.hero.cap }}</span></span></a>
+</figure>
+<div class="sheet">
 <div class="intro">
   <h1>Worlds, machines, and the interfaces that run them. <span class="h1-next">I change hats often, and effort never.</span></h1>
-  <p>I’m Casey Arterburn, a technical artist and mixed reality developer near Washington, DC.</p>
+  <p>I’m Casey Arterburn, a technical artist building mixed reality interfaces in Unity and C# near Washington, DC.</p>
   <p class="actions"><a class="btn btn-main btn-go" href="/resume">Read my resume {% include icon-arrow.html %}</a></p>
 </div>
 {% assign top = site.work | where: "part_of", "" | sort: "order" %}
-<h2 class="grid-title">Selected work, 2014 to 2023</h2>
+<h2 class="grid-title">Selected renders, 2014 to 2023 <span class="nowrap">· {{ top.size }} projects</span></h2>
 <ul class="grid grid-home">
 {% for p in top %}{% if forloop.first %}{% include tile.html p=p lead=true %}{% else %}{% assign soon = false %}{% if forloop.index < 4 %}{% assign soon = true %}{% endif %}{% include tile.html p=p eager=soon %}{% endif %}{% endfor %}
 <li class="more-cell"><a href="https://www.artstation.com/averageace"><span class="more-name">More work</span><span class="more-where">on ArtStation {% include icon-arrow.html %}</span><span class="sel" aria-hidden="true"></span></a></li>
 </ul>
+</div>
