@@ -237,7 +237,7 @@ html:not(.js) .hint,html:not(.js) .wipe input,html:not(.js) .wipe .edge{display:
 .built{margin-top:24px;border-top:1px solid var(--line);padding-top:8px;font-size:1.125rem}
 .built summary{display:flex;align-items:center;gap:.6em;min-height:48px;cursor:pointer;font-weight:600;list-style:none}
 .built summary::-webkit-details-marker{display:none}
-.built summary::before{content:"";width:.5em;height:.5em;border-right:2px solid var(--hot-text);border-bottom:2px solid var(--hot-text);transform:rotate(-45deg);transition:transform .2s var(--ease)}
+.built summary::before{content:"";width:.5em;height:.5em;border:solid var(--hot-text);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s var(--ease)}
 .built[open] summary::before{transform:rotate(45deg)}
 .built ul{margin:4px 0 0;padding-left:1.15em}.built li{margin:0 0 .5em}.built li::marker{color:var(--hot)}
 .cv{background:linear-gradient(rgb(255 255 255/.025),transparent 160px),var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(8px,2vw,24px) clamp(20px,3vw,32px)} /* one panel, the next surface up (COL-09); no shadow */
