@@ -1,0 +1,78 @@
+---
+title: How I built this site
+description: Casey Arterburn's portfolio, written by hand for CS50x in 2024 and rebuilt with AI coding agents in 2026.
+permalink: /how-i-built-this
+lead: built/2026-round-7
+---
+{%- assign name = "Screenshot of this site" -%}
+<article class="project history">
+  <header class="head">
+    <p class="trail"><a href="/about">About</a></p>
+    <h1>How I built this site</h1>
+    <div class="brief">
+      <dl class="facts">
+        <div><dt>First version</dt><dd>November 2024, by hand</dd></div>
+        <div><dt>Rebuilt</dt><dd>December 2026, with AI agents</dd></div>
+        <div><dt>Runs on</dt><dd>GitHub Pages</dd></div>
+      </dl>
+      <p class="readout">2 versions · 7 rounds of questions · 7 pictures</p>
+    </div>
+  </header>
+  <div class="story">
+    <p>I wrote the first version of this site by hand in 2024, for CS50x, Harvard’s online introduction to computer science. When AI agents arrived that could build software, I rebuilt it with them. The two versions follow how I have grown as a creator: first I wrote every line myself, now I direct the work.</p>
+  </div>
+
+  <section class="group" id="2024" aria-labelledby="h-2024">
+    <h2 id="h-2024">2024: written by hand <span class="of" aria-hidden="true">How I built this site</span></h2>
+    <div class="story">
+      <p>For CS50x I wrote 16 pages of HTML, CSS and JavaScript. Bootstrap gave me the grid, the menu bar, the buttons and the contact form. A short script made each thumbnail grow under the pointer and show its project’s name. The site went live on GitHub Pages on 20 November 2024.</p>
+      <p>My notes for the course list every HTML tag and CSS property I used, and end with this: “Bootstrap was extremely helpful in creating this site. It made so many things painless.” My last note to myself that year was a to-do list. Its second line read “Replace index thumbnails with high resolution versions.”</p>
+    </div>
+    <div class="shots"><div class="row">
+      {% include shot.html id="built/2024-home" cap="Home, November 2024" name=name span="half" %}
+      {% include shot.html id="built/2024-kp9" cap="The KUSA KP9 page, 2024" name=name span="half" %}
+    </div></div>
+  </section>
+
+  <section class="group" id="2026" aria-labelledby="h-2026">
+    <h2 id="h-2026">2026: rebuilt with AI agents <span class="of" aria-hidden="true">How I built this site</span></h2>
+    <div class="story">
+      <p>In December 2026 I rebuilt the site with two AI agents. Claude Code, from Anthropic, did the building. OpenAI’s Codex studied some of the same questions on its own and reviewed the biggest changes, as a second opinion.</p>
+      <p>I directed and they built. Each round, the agents brought me a page of questions, with pictures of every choice and a recommended answer. I answered, they built my answers, and I checked the result on a preview before the next round. Seven rounds of questions and a new logo took the site from the 2024 gallery to what you see now. The 2024 to-do list got done along the way: every thumbnail now comes from the full-size render.</p>
+    </div>
+    <div class="shots">
+      <div class="row">
+        {% include shot.html id="built/2026-first-rebuild" cap="20 December: the first rebuild, with the 2024 lettering" name=name span="half" %}
+        {% include shot.html id="built/2026-round-2" cap="Round 2: the type and the headline" name=name span="half" %}
+      </div>
+      <div class="row">
+        {% include shot.html id="built/2026-round-3" cap="Round 3: the new logo" name=name span="half" %}
+        {% include shot.html id="built/2026-round-6" cap="Round 6: depth, and a panel for the resume" name=name span="half" %}
+      </div>
+      {% include shot.html id="built/2026-round-7" cap="Round 7: one render across the full width" name=name %}
+    </div>
+  </section>
+
+  <section class="group" id="under-the-hood" aria-labelledby="h-hood">
+    <h2 id="h-hood">What changed under the hood <span class="of" aria-hidden="true">How I built this site</span></h2>
+    <table class="then-now">
+      <caption>Home, 2024 and now. Measured on a 1440 × 900 window of a sharp screen, with nothing saved from earlier visits.</caption>
+      <thead><tr><th scope="col"><span class="sr">What</span></th><th scope="col">2024</th><th scope="col">Now</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Downloaded on opening</th><td>5.00 MB</td><td>1.22 MB</td></tr>
+        <tr><th scope="row">Outside servers</th><td>2: Bootstrap and Google Fonts</td><td>None</td></tr>
+        <tr><th scope="row">Pictures</th><td>JPEG and PNG, as uploaded</td><td>AVIF in up to seven sizes, WebP for old browsers</td></tr>
+      </tbody>
+    </table>
+    <ul class="story hood">
+      <li>Every render is stored in several sizes made from the original, and no picture is ever shown larger than its own pixels.</li>
+      <li>Two details come from the 3D tools I use: pictures fill in square by square, the way a renderer draws its buckets, and orange corners mark what is selected.</li>
+      <li>It works with a mouse, a keyboard or a finger, and with reduced motion turned on. Without JavaScript every picture still shows; JavaScript adds the viewer, the switches and the loading effects.</li>
+      <li>Plain HTML, CSS and JavaScript, built with Jekyll, with no trackers and no outside scripts.</li>
+    </ul>
+    <div class="story">
+      <p>What stayed is the work. Every render here is mine, made between 2014 and 2023. The agents changed how it is shown, not the renders themselves.</p>
+      <p class="actions"><a class="btn" href="/about">Back to About</a> <a class="btn" href="/contact">Get in touch</a></p>
+    </div>
+  </section>
+</article>

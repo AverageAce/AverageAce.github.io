@@ -59,13 +59,19 @@ The renders are the reason the site exists. Everything else gives them room, say
 - Home, About, Resume, Contact and the missing page share the logo card as their link picture. Project pages keep their own first picture.
 - No visible credit for the logo's symbols; the license texts stay in `licenses/`.
 
+## Requested (21 December 2026): How I built this site
+
+- Its own page, `/how-i-built-this`, linked from the end of About and from the footer. It tells the story with pictures: the 2024 site written by hand for CS50x (Bootstrap, 16 pages, live 20 November 2024), then the 2026 rebuild with AI agents (Claude Code building, Codex as a second opinion), round by round. The words are a draft for the owner to edit.
+- Pictures: screenshots of the 2024 site and of Home at five commits of the rebuild, 1280 × 800 on a 2x screen. Originals in `_Resume/work/site/history`; web copies in `img/built/`, made the way `tools/images.mjs` makes every picture.
+- A then-and-now table measured on the real pages: Home downloads 5.00 MB on opening in 2024 and 1.22 MB now (1440 × 900, 2x screen, nothing cached).
+
 ## Approved (21 December 2026, round 7)
 
 From the Awwwards portfolio study (notes in `_Resume/work/site/research/`), with Codex's own study.
 
 - First screen: one render across the full width, at true brightness, with a small chip naming its project; it links to the project. The headline, the line about the owner and the resume button follow under it. Lead render: the Hyperion hangar (In the Black). The owner compared the SRS99D and KP9 renders there (2048 px wide, so narrower than a sharp-screen window; shown with the page around them, their background extended, or stretched) and kept the hangar (21 December 2026). The preview switch is removed; it is in commit `4d38a93`.
 - Sliding sheet: the rest of the home page is a sheet with a lit top edge and rounded top corners that slides over the pinned render, which steps back to 94% (MOT-21). Under reduced motion the render scrolls away like the rest of the page.
-- Words: "I’m Casey Arterburn, a technical artist building mixed reality interfaces in Unity and C# near Washington, DC." The gallery: "Selected renders, 2014 to 2023 · 8 projects".
+- Words (the owner's own line, 21 December 2026): "I’m Casey, thanks for visiting. I’m a multi-disciplinary technical artist currently building mixed reality interfaces in Unity and C# near Washington, DC." The gallery: "Selected renders, 2014 to 2023 · 8 projects".
 - Signature, named views: renders from one camera share one frame, switched with labelled buttons; the orange selection corners slide to the chosen one (MOT-08). KUSA KP9 and the SRS99D: Compare, Final, Clay over the approved divider. SRS99D: Tan, Gray, Silver. Each view has its own address (`#view-gray`, and `#view-final` and `#view-clay` for the divider); a view not yet chosen loads only when chosen, over its own placeholder, with the same retry and WebP fallback as every picture. The divider stays directly under the first picture; the named views follow it.
 - Interface details: a project's facts sit inside faint corner brackets, with one readout line under them (project number, picture count, views). Orange corners stay for what is selected.
 - The grid stays (round 4). No live 3D viewer: the owner's source models may be lost.

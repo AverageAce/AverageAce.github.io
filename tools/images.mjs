@@ -13,6 +13,7 @@ const FOLDERS = { // folder of originals -> project address
   "asset-1": "kusa-kp9", "asset-2": "srs99d-sniper-rifle", "asset-3": "ar15-safe-queen", "asset-4": "thaad-skills-trainer",
   "asset-5": "in-the-black", "asset-5/hyperion": "hyperion", "asset-5/pegasus": "pegasus-cockpit", "asset-5/weapons": "ship-weapons",
   "asset-5/environments": "environments", "asset-6": "mech-concept", "asset-7": "lone-wolf", "asset-8": "deep-siege", "about": "about",
+  "../../../../work/site/history": "built", // pictures of the site itself, for "How I built this site", kept in _Resume/work/site/history
 };
 // Pictures that no page ever showed. They stay in the archive.
 const UNUSED = new Set(["about/profile-image.png", "asset-4/banner-1.PNG", "asset-4/banner-2.PNG", "asset-8/banner-image-1.jpg", "asset-8/banner-image-2.jpg"]);

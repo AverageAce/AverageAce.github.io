@@ -234,12 +234,15 @@ html:not(.js) .hint,html:not(.js) .wipe input,html:not(.js) .wipe .edge{display:
 .about-text{display:grid;gap:8px;font-size:1.25rem}
 .about-text .actions{margin-top:8px}
 .about-text h1{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:12px}
-.built{margin-top:24px;border-top:1px solid var(--line);padding-top:8px;font-size:1.125rem}
-.built summary{display:flex;align-items:center;gap:.6em;min-height:48px;cursor:pointer;font-weight:600;list-style:none}
-.built summary::-webkit-details-marker{display:none}
-.built summary::before{content:"";width:.5em;height:.5em;border:solid var(--hot-text);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s var(--ease)}
-.built[open] summary::before{transform:rotate(45deg)}
-.built ul{margin:4px 0 0;padding-left:1.15em}.built li{margin:0 0 .5em}.built li::marker{color:var(--hot)}
+.built{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+/* How I built this site: a then-and-now table and a short list, in the project page's frame. */
+.then-now{width:100%;margin:8px 0 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.then-now caption{caption-side:bottom;padding-top:12px;color:var(--dim);text-align:left;font-size:1rem}
+.then-now th,.then-now td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.then-now thead th{color:var(--faint);font:var(--label);letter-spacing:.04em}
+.then-now tbody th{font-weight:600;width:28%}
+.then-now td:last-child{color:#fff}
+.hood{margin-bottom:0;padding-left:1.15em}.hood li{margin:0 0 .6em}.hood li::marker{color:var(--hot)}
 .cv{background:linear-gradient(rgb(255 255 255/.025),transparent 160px),var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(8px,2vw,24px) clamp(20px,3vw,32px)} /* one panel, the next surface up (COL-09); no shadow */
 .cv section{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:12px 40px}
 .cv section:first-child{border-top:0}
@@ -271,7 +274,7 @@ form h2{margin-bottom:4px}
 .foot{border-top:1px solid var(--line);padding-block:24px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;color:var(--dim)}
 .foot p{margin:0;display:flex;gap:20px;align-items:center;text-wrap:balance}
 .foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--text)}
-.here{font-variant-numeric:tabular-nums}
+.foot p.here{display:block;font-variant-numeric:tabular-nums} /* the time follows the place, with no gap */
 
 @media (hover:hover){
   .bar nav a:hover{color:#fff}.bar nav a:not([aria-current]):hover::after{transform:none;background:var(--edge)}

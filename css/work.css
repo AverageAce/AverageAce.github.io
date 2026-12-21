@@ -6,5 +6,6 @@ layout: null
 {% endif %}{% endfor %}{%- comment -%} Each half or third picture's shape (width / height x 100), for the rows in css/site.css. {%- endcomment -%}
 {%- assign ars = "" -%}
 {%- for p in site.work -%}{%- for g in p.groups -%}{%- for s in g.pics -%}{%- if s.span -%}{%- assign id = p.folder | append: "/" | append: s.n -%}{%- assign im = site.data.images[id] -%}{%- assign a = im.w | times: 100 | divided_by: im.h -%}{%- assign ars = ars | append: a | append: " " -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endfor -%}
+{%- for pair in site.data.images -%}{%- if pair[0] contains "built/" -%}{%- assign a = pair[1].w | times: 100 | divided_by: pair[1].h -%}{%- assign ars = ars | append: a | append: " " -%}{%- endif -%}{%- endfor -%}
 {%- assign ars = ars | split: " " | uniq -%}
 {% for a in ars %}.ar-{{ a }}{--ar:{{ a }}}{% endfor %}
