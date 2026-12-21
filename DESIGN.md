@@ -32,7 +32,7 @@ The renders are the reason the site exists. Everything else gives them room, say
 
 ## Approved (20 December 2026, round 2)
 
-- Type "Engineered": Hubot Sans for the name and titles, Mona Sans for reading, Martian Mono for labels. All three are served from the site.
+- Type "Engineered": Hubot Sans for the name and titles, Mona Sans for reading, Martian Mono for labels. All three are served from the site. Replaced on 21 December 2026 by IBM Plex (fonts round, below).
 - The logo is redesigned in a separate conversation. The half-render cube stays until that logo is chosen.
 - All five motions: render buckets, selection corners, changing hats, frame counter, depth on scroll.
 - Headline: "Worlds, machines, and the interfaces that run them. I change hats often, and effort never."
@@ -58,6 +58,16 @@ The renders are the reason the site exists. Everything else gives them room, say
 - The name in the bar is set in Saira Bold (width 87.5), as in the logo files, served as a font (99 KB; since 21 December cut to the letters A–Z at that weight and width, 4 KB, same look).
 - Home, About, Resume, Contact and the missing page share the logo card as their link picture. Project pages keep their own first picture.
 - No visible credit for the logo's symbols; the license texts stay in `licenses/`.
+
+## Approved (21 December 2026, fonts round)
+
+The owner found the Engineered fonts hard to read and out of keeping with the site. Claude and Codex (`gpt-6.3-astra`) each studied the type on their own, then the real pages were set in five options; the owner chose option 3.
+
+- IBM Plex Sans for titles, reading text, menu and labels; IBM Plex Mono for numbers and readouts (tile numbers, readout lines, the frame counter, the viewer's picture line). The name stays Saira Bold at 87.5% width, as in the logo files.
+- Titles 600, tracking −.02em, normal width. Tile titles and the resume button 600. Menu 500, current page 600. Labels 500 at 13 px, tracking .005em. Readouts in Plex Mono 400 at 13 px, tracking .01em.
+- Letter heights evened out with `font-size-adjust`: reading text .525 (today's Mona Sans, so sizes read as before), labels .54, readouts .56.
+- Fonts: 64 KB in all (Plex Sans variable 46 KB, Plex Mono 15 KB, the name 4 KB), down from 160 KB. The old font files are in the git history.
+- The owner also named the reading text, and the whole Resume page, as what read worst.
 
 ## Requested (21 December 2026): How I built this site
 
@@ -103,7 +113,7 @@ From the Awwwards portfolio study (notes in `_Resume/work/site/research/`), with
 Impeccable's typeset, layout and polish passes, asked for by the owner, checked by Claude and by Codex (`gpt-6.3-astra`) on its own.
 
 - Type roles: 20 px lead text (intro, page heads, About, project stories), 18 px body and tile titles, 16 px captions and hints, 13 px labels. Lines at most 65 characters (TYP-06). `text-wrap: pretty` on running text, `balance` on titles and tile details.
-- Fonts: Saira cut to the name, 4 KB; Saira and Martian Mono preloaded with Hubot and Mona. 160 KB in all.
+- Fonts: Saira cut to the name, 4 KB; Saira and Martian Mono preloaded with Hubot and Mona. 160 KB in all. (Since the fonts round: IBM Plex, 64 KB, all preloaded.)
 - The bar, the content and the footer share one left edge (LAY-03). Home's ninth cell links to ArtStation, with the tiles' corners. Half and third pictures on project pages sit in rows that share one height, each as wide as its shape (`--ar`, from `css/work.css`); nothing is cropped. Contact has two columns from 1000 px. Resume titles wrap at their text's edge.
 - Drawn icons (Phosphor, bold) replace the → and ✓ glyphs. Selection and the text cursor use the accent. Links' underlines thicken on hover. The menu's hover mark is gray; only the current page has the accent bar (NAV-02). Chips on pictures use a 4 px corner (RAD-04).
 - Fixes from the Codex check: the viewer's focus ring has a dark edge (ACC-05); phones move the first picture 14 px, clear of the facts; picture retries and the viewer's time limit no longer cancel each other (LOD-04, ERR-05); the viewer falls back to WebP; the form clears old answers on edit, marks fields while sending, and asks the visitor to wait after an unconfirmed send (ERR-05, FRM-10).
@@ -116,7 +126,7 @@ Impeccable's typeset, layout and polish passes, asked for by the owner, checked 
 | Surfaces | `#211f1f`, `#2d2a2a`: lighter means higher (COL-09) |
 | Text tiers | `#e8e4e1`, `#b8b1ac`, `#9b948f` (TYP-01, COL-07) |
 | Accent | `#e74c32` for the current page and the one main action. `#ff8266` for links in text (COL-03, COL-08) |
-| Type | Name: Saira Bold at 87.5% width, capitals, as in the logo files. Titles: Hubot Sans at 108% width. Text: Mona Sans. Labels, nav, tile details: Martian Mono, at least 13 px, sentence case (TYP-03). 160 KB of fonts in all (round 4) |
+| Type | Name: Saira Bold at 87.5% width, capitals, as in the logo files. Titles, text, menu and labels: IBM Plex Sans (titles 600, −.02em). Numbers and readouts: IBM Plex Mono, at least 13 px (TYP-03). Letter heights evened with font-size-adjust. 64 KB of fonts in all (fonts round, 21 December 2026) |
 | Mark | C2, inline SVG (7 KB), 44 px in the bar, 40 px on phones. Sinks slightly when pressed (MOT-14) |
 | Running text | 18 px or more, left-aligned, filling its column (owner's choice, round 5; TYP-06 exception) |
 | Targets | At least 44 px, buttons 48 px, form fields 56 px (BTN-03, FRM-04) |

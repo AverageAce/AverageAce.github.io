@@ -1,16 +1,15 @@
 /* Casey Arterburn's portfolio. Plain CSS, no framework. Colors and sizes are set once, here. */
-/* Type "Engineered": Hubot Sans for the name and titles, Mona Sans for reading, Martian Mono for labels. */
-@font-face{font-family:"Hubot Sans";src:url(/fonts/hubot-sans-latin-standard-normal.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
-@font-face{font-family:"Mona Sans";src:url(/fonts/mona-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+/* Type (fonts round, 21 Dec 2026): IBM Plex Sans for titles, reading text, menu and labels; IBM Plex Mono for numbers and readouts; Saira for the name only. */
+@font-face{font-family:"IBM Plex Sans";src:url(/fonts/ibm-plex-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Saira";src:url(/fonts/saira-name.woff2) format("woff2");font-weight:700;font-stretch:87.5%;font-display:swap} /* the name only: Bold at 87.5% width, letters A–Z, 4 KB */
-@font-face{font-family:"Martian Mono";src:url(/fonts/martian-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
 :root{
   --bg:#171616; --bar:#0d0c0c; --s1:#211f1f; --s2:#2d2a2a;
   --text:#e8e4e1; --dim:#b8b1ac; --faint:#9b948f;
   --hot:#e74c32; --hot-text:#ff8266;
   --line:rgb(255 255 255/.13); --edge:rgb(255 255 255/.5);
-  --title:"Hubot Sans",system-ui,sans-serif;
-  --label:400 .8125rem/1.45 "Martian Mono",ui-monospace,monospace; --nav:500 .875rem/1 "Martian Mono",ui-monospace,monospace;
+  --title:"IBM Plex Sans",system-ui,sans-serif;
+  --label:500 .8125rem/1.45 "IBM Plex Sans",system-ui,sans-serif; --data:400 .8125rem/1.45 "IBM Plex Mono",ui-monospace,monospace; --nav:500 .875rem/1 "IBM Plex Sans",system-ui,sans-serif;
   --r:6px; --bar-h:64px; --pad:clamp(16px,4vw,48px);
   --ease:cubic-bezier(.22,1,.36,1);
   --corner:var(--hot-text);
@@ -29,13 +28,13 @@ html{background:var(--bg);scroll-padding-top:calc(var(--bar-now,var(--bar-h)) + 
 html:has(.group){scroll-padding-top:calc(var(--bar-now,var(--bar-h)) + 96px)} /* room for the sticky section heading */
 /* Background (round 5): one dot in the middle of every 32 px square of a faint grid, over the whole page, with a soft red-orange glow from the top left.
    Kept well below the dividers (13% white): lines at 1% (every 160 px a little more), dots at 4.5%. Dots never touch a line (COL-01). */
-body{margin:0;background:var(--grid-bg),radial-gradient(1100px 680px at 8% -160px,rgb(231 76 50/.07),transparent 68%),radial-gradient(1000px 800px at 105% 300px,rgb(255 240 230/.03),transparent 70%),var(--bg);color:var(--text);font:400 1.125rem/1.6 "Mona Sans",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;background:var(--grid-bg),radial-gradient(1100px 680px at 8% -160px,rgb(231 76 50/.07),transparent 68%),radial-gradient(1000px 800px at 105% 300px,rgb(255 240 230/.03),transparent 70%),var(--bg);color:var(--text);font:400 1.125rem/1.6 "IBM Plex Sans",system-ui,sans-serif;font-size-adjust:.525;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:0 var(--pad) 96px;outline:0}
-h1,h2,h3,.tile-title,.next-title{font-family:var(--title);font-stretch:108%}
+h1,h2,h3,.tile-title,.next-title{font-family:var(--title)}
 h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
-h1{font-size:clamp(2.1rem,5.2vw,4rem);font-weight:700;letter-spacing:-.01em}
-h2{font-size:clamp(1.4rem,2.4vw,1.8rem);font-weight:700;letter-spacing:-.01em}
-h3{font-size:1.25rem;font-weight:700}
+h1{font-size:clamp(2.1rem,5.2vw,4rem);font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(1.4rem,2.4vw,1.8rem);font-weight:600;letter-spacing:-.02em}
+h3{font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
 p{margin:0 0 1em} /* running text fills its column: the owner's choice (round 5), an exception to TYP-06 */
 a{color:var(--hot-text);text-underline-offset:.18em;text-decoration-thickness:1px}
 ::selection{background:rgb(231 76 50/.5);color:#fff}
@@ -56,9 +55,9 @@ img{display:block}
 .brand:active .mark{transform:scale(.94)} /* the logo sinks when pressed (MOT-14) */
 .name{font:700 1.02rem/1 "Saira",var(--title);font-stretch:87.5%;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .bar nav{display:flex;flex-wrap:wrap;gap:4px}
-.bar nav a{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:0 14px;color:var(--dim);font:var(--nav);letter-spacing:.08em;text-decoration:none;position:relative;border-radius:var(--r);transition:color .15s}
+.bar nav a{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:44px;padding:0 14px;color:var(--dim);font:var(--nav);letter-spacing:.005em;text-decoration:none;position:relative;border-radius:var(--r);transition:color .15s}
 .bar nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:7px;height:3px;border-radius:2px;background:var(--hot);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--ease)}
-.bar nav a[aria-current]{color:#fff;font-weight:700}
+.bar nav a[aria-current]{color:#fff;font-weight:600}
 .bar nav a[aria-current]::after{transform:none}
 
 /* Buttons */
@@ -74,7 +73,7 @@ main:has(> .home-hero){max-width:none;padding:0}
 .hero-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-art:focus-visible{outline-offset:-6px}
 .hero-art:focus-visible::after{content:"";position:absolute;z-index:3;inset:6px;border:2px solid #000;pointer-events:none} /* a dark edge inside the white ring, so it shows on light renders too */
-.hero-tag{position:absolute;z-index:2;left:max(var(--pad),calc((100% - 1400px)/2 + var(--pad)));bottom:16px;max-width:calc(100% - 2*var(--pad));padding:5px 10px;border-radius:4px;background:rgb(13 12 12/.86);font:var(--label);letter-spacing:.04em;transition:background-color .15s} /* a chip, like the divider's labels: the render around it keeps its true brightness (COL-10) */
+.hero-tag{position:absolute;z-index:2;left:max(var(--pad),calc((100% - 1400px)/2 + var(--pad)));bottom:16px;max-width:calc(100% - 2*var(--pad));padding:5px 10px;border-radius:4px;background:rgb(13 12 12/.86);font:var(--label);letter-spacing:.005em;font-size-adjust:.54;transition:background-color .15s} /* a chip, like the divider's labels: the render around it keeps its true brightness (COL-10) */
 .sheet{position:relative;z-index:1;padding:0 max(var(--pad),calc((100% - 1400px)/2 + var(--pad))) 96px;background:var(--grid-bg),radial-gradient(1100px 680px at 8% -160px,rgb(231 76 50/.07),transparent 68%),var(--bg);border-radius:20px 20px 0 0;box-shadow:0 -1px 0 rgb(255 255 255/.12)} /* lit top edge, no shadow on the render (round 6) */
 /* Home */
 .intro{padding:clamp(32px,5vw,56px) 0 clamp(28px,3vw,40px);display:grid;gap:14px}
@@ -84,11 +83,11 @@ main:has(> .home-hero){max-width:none;padding:0}
 .h1-next{display:block;margin-top:.45em}
 /* The resume button: as wide as the line above it, with the selection corners of the tiles (round 3). */
 .intro .actions{font-size:1.25rem}
-.btn-go{position:relative;width:100%;min-height:56px;justify-content:space-between;gap:16px;padding-inline:22px;font:650 1.125rem/1.2 var(--title);font-stretch:108%}
+.btn-go{position:relative;width:100%;min-height:56px;justify-content:space-between;gap:16px;padding-inline:22px;font:600 1.125rem/1.2 var(--title)}
 .btn-go .icon{width:1.35em;height:1.35em;transition:transform .2s var(--ease)}
 .btn-go::before{content:"";position:absolute;inset:-10px;pointer-events:none;opacity:0;transform:scale(1.03);transition:opacity .12s,transform .2s var(--ease);background:var(--corners);background-repeat:no-repeat}
 .btn-go:focus-visible::before{opacity:1;transform:none}
-.grid-title{display:flex;gap:14px;align-items:center;margin:0 0 18px;font:var(--label);letter-spacing:.02em;color:var(--faint)}
+.grid-title{display:flex;gap:14px;align-items:center;margin:0 0 18px;font:var(--label);letter-spacing:.005em;font-size-adjust:.54;color:var(--faint)}
 .grid-title::after{content:"";flex:1;height:1px;background:var(--line)}
 .grid{list-style:none;margin:0;padding:0;display:grid;gap:30px 18px;grid-template-columns:1fr}
 .grid-home{counter-reset:tile}
@@ -104,14 +103,14 @@ main:has(> .home-hero){max-width:none;padding:0}
 .tile-art,.frame,.portrait,.wipe,.stack,.next-art,.hero-art{box-shadow:var(--edge-lit)} /* a light hairline just outside each picture, brightest on top; it never covers the render (COL-10) */
 .tile-art img{position:relative;width:100%;height:auto;transition:opacity .35s}
 .tile-text{display:grid;gap:4px;padding:12px 0 2px}
-.tile-title{font-weight:650;font-size:1.125rem;line-height:1.2;text-wrap:balance}
-.grid-home .tile-title::before{counter-increment:tile;content:counter(tile,decimal-leading-zero);margin-right:.6em;color:var(--hot-text);font:var(--label);letter-spacing:.06em;vertical-align:.12em}
-.tile-meta{font:var(--label);letter-spacing:.01em;color:var(--faint);text-wrap:balance}
+.tile-title{font-weight:600;font-size:1.125rem;line-height:1.2;text-wrap:balance}
+.grid-home .tile-title::before{counter-increment:tile;content:counter(tile,decimal-leading-zero);margin-right:.6em;color:var(--hot-text);font:var(--data);letter-spacing:.01em;font-size-adjust:.56;vertical-align:.12em}
+.tile-meta{font:var(--label);letter-spacing:.005em;font-size-adjust:.54;color:var(--faint);text-wrap:balance}
 .nowrap{white-space:nowrap}
 /* The last cell of the home grid: a way on to ArtStation, the shape of a tile, with the same selection corners. */
 .more-cell a{position:relative;display:grid;place-content:center;justify-items:center;gap:10px;min-height:120px;height:100%;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--s1);color:var(--text);text-decoration:none;text-align:center}
-.more-cell .more-name{font:650 1.12rem/1.2 var(--title);font-stretch:108%}
-.more-cell .more-where{display:flex;align-items:center;gap:.5em;font:var(--label);letter-spacing:.06em;color:var(--hot-text)}
+.more-cell .more-name{font:600 1.12rem/1.2 var(--title);letter-spacing:-.02em}
+.more-cell .more-where{display:flex;align-items:center;gap:.5em;font:var(--label);letter-spacing:.005em;font-size-adjust:.54;color:var(--hot-text)}
 .more-cell .icon{transition:transform .2s var(--ease)}
 .more-cell a:focus-visible .sel{opacity:1;transform:none}
 /* Selection corners: orange corners around the picture, as on a selected object in a 3D editor. The picture stays clear. */
@@ -131,20 +130,20 @@ img{transition:opacity .35s}
 
 /* Project pages */
 .head{padding:clamp(28px,5vw,56px) 0 28px;display:grid;gap:14px}
-.trail{margin:0;color:var(--faint);font:var(--label);letter-spacing:.08em}
+.trail{margin:0;color:var(--faint);font:var(--label);letter-spacing:.005em;font-size-adjust:.54}
 .trail a{color:var(--dim);display:inline-flex;align-items:center;min-height:44px;min-width:44px}
 .facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin:0}
 /* Briefing (round 7): the facts inside faint corner brackets, with one line of data under them. Orange corners stay for what is selected. */
 .brief{position:relative;display:grid;gap:14px;margin-top:8px;padding:16px 0}
 .brief::before{content:"";position:absolute;inset:0 -14px;pointer-events:none;--b:rgb(255 255 255/.3);background:linear-gradient(var(--b) 0 0) 0 0/14px 1.5px,linear-gradient(var(--b) 0 0) 0 0/1.5px 14px,linear-gradient(var(--b) 0 0) 100% 0/14px 1.5px,linear-gradient(var(--b) 0 0) 100% 0/1.5px 14px,linear-gradient(var(--b) 0 0) 0 100%/14px 1.5px,linear-gradient(var(--b) 0 0) 0 100%/1.5px 14px,linear-gradient(var(--b) 0 0) 100% 100%/14px 1.5px,linear-gradient(var(--b) 0 0) 100% 100%/1.5px 14px;background-repeat:no-repeat}
-.readout{margin:0;color:var(--faint);font:var(--label);letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.facts dt{color:var(--faint);font:var(--label);letter-spacing:.08em}
+.readout{margin:0;color:var(--faint);font:var(--data);letter-spacing:.01em;font-size-adjust:.56;font-variant-numeric:tabular-nums}
+.facts dt{color:var(--faint);font:var(--label);letter-spacing:.005em;font-size-adjust:.54}
 .facts dd{margin:0;font-weight:600}
 .hero .shot{margin:0}
 .shot{margin:0;min-width:0;display:grid;justify-items:center;align-content:start;grid-column:1/-1}
 .frame{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;overflow:hidden;border-radius:var(--r);background:var(--s2);cursor:zoom-in}
 /* Frame counter: which picture of the page this is, in the corner of the one in view (js/site.js). */
-.counter{position:absolute;left:12px;bottom:12px;padding:5px 9px;border-radius:4px;background:rgb(13 12 12/.86);color:#fff;font:var(--label);letter-spacing:.08em;pointer-events:none;transition:opacity .2s}
+.counter{position:absolute;left:12px;bottom:12px;padding:5px 9px;border-radius:4px;background:rgb(13 12 12/.86);color:#fff;font:var(--data);letter-spacing:.01em;font-size-adjust:.56;pointer-events:none;transition:opacity .2s}
 .counter.new{opacity:0}
 .frame:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .frame img,.wipe img{position:relative;width:100%;height:auto}
@@ -187,10 +186,10 @@ html:not(.js) .views .switch{display:none}
 .next-art{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r)}
 .next-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .next-text{display:grid;gap:4px;min-width:0}
-.next-meta{color:var(--faint);font:var(--label);letter-spacing:.01em}
+.next-meta{color:var(--faint);font:var(--label);letter-spacing:.005em;font-size-adjust:.54}
 .all-work{margin:0}.all-work a{display:inline-flex;align-items:center;min-height:44px}
 .next-word{color:var(--dim)}
-.next-title{overflow-wrap:break-word;hyphens:auto;font-size:clamp(1.8rem,4.6vw,3.2rem);font-weight:750;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;transition:transform .3s var(--ease),color .15s}
+.next-title{overflow-wrap:break-word;hyphens:auto;font-size:clamp(1.8rem,4.6vw,3.2rem);font-weight:600;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;transition:transform .3s var(--ease),color .15s}
 
 /* Final and clay */
 .wipe{position:relative;display:grid;margin:0 auto;border-radius:var(--r);overflow:hidden;--cut:50%}
@@ -212,7 +211,7 @@ html:not(.js) .hint,html:not(.js) .wipe input,html:not(.js) .wipe .edge{display:
 .viewer::backdrop{background:#0d0c0c}
 .v-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;border-bottom:1px solid var(--line)}
 .v-cap{flex:1 1 220px;margin:0;line-height:1.3;max-width:none}
-.v-cap span{display:block;color:var(--dim);font-size:1rem;font-variant-numeric:tabular-nums}
+.v-cap span{display:block;color:var(--dim);font-size:1rem;font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.01em;font-size-adjust:.56;font-variant-numeric:tabular-nums}
 .v-stage{overflow:auto;display:grid;position:relative;overscroll-behavior:contain}
 .v-stage img{display:block}
 .v-pic{position:relative;display:block;margin:auto;overflow:hidden;border-radius:2px;background:var(--s2)}
@@ -235,11 +234,12 @@ html:not(.js) .hint,html:not(.js) .wipe input,html:not(.js) .wipe .edge{display:
 .about-text .actions{margin-top:8px}
 .about-text h1{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:12px}
 .built{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.built a{display:inline-flex;align-items:center;min-height:44px;font-weight:600} /* a 44 px target (BTN-03) */
 /* How I built this site: a then-and-now table and a short list, in the project page's frame. */
 .then-now{width:100%;margin:8px 0 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .then-now caption{caption-side:bottom;padding-top:12px;color:var(--dim);text-align:left;font-size:1rem}
 .then-now th,.then-now td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.then-now thead th{color:var(--faint);font:var(--label);letter-spacing:.04em}
+.then-now thead th{color:var(--faint);font:var(--label);letter-spacing:.005em;font-size-adjust:.54}
 .then-now tbody th{font-weight:600;width:28%}
 .then-now td:last-child{color:#fff}
 .hood{margin-bottom:0;padding-left:1.15em}.hood li{margin:0 0 .6em}.hood li::marker{color:var(--hot)}
