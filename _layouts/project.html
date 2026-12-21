@@ -41,7 +41,7 @@ layout: default
   {% for g in page.groups %}
   <section class="group" aria-labelledby="g{{ forloop.index }}">
     <h2 id="g{{ forloop.index }}">{{ g.name }} {% if g.pics.size > 1 %}<span class="count">{{ g.pics.size }}</span>{% endif %}<span class="of" aria-hidden="true">{{ page.title }}</span></h2>
-    <div class="shots">{% for s in g.pics %}{% assign id = page.folder | append: "/" | append: s.n %}{% include shot.html id=id cap=s.cap name=page.title span=s.span %}{% endfor %}</div>
+    <div class="shots">{% assign n = 0 %}{% for s in g.pics %}{% assign id = page.folder | append: "/" | append: s.n %}{% assign sp = s.span | default: "" %}{% if n > 0 and sp != cur %}</div>{% assign n = 0 %}{% endif %}{% if sp != "" and n == 0 %}<div class="row">{% assign cur = sp %}{% endif %}{% include shot.html id=id cap=s.cap name=page.title span=s.span %}{% if sp != "" %}{% assign n = n | plus: 1 %}{% assign most = 2 %}{% if sp == "third" %}{% assign most = 3 %}{% endif %}{% if n == most %}</div>{% assign n = 0 %}{% endif %}{% endif %}{% endfor %}{% if n > 0 %}</div>{% endif %}</div>
   </section>{% endfor %}
   {% assign ring = site.work | where: "part_of", page.part_of | sort: "order" %}{% for p in ring %}{% if p.slug == page.slug %}{% assign i = forloop.index %}{% endif %}{% endfor %}{% assign next = ring[i] | default: ring[0] %}
   <nav class="next" aria-label="Next project"><a href="{{ next.url }}"><span class="next-word">Next project</span> <span class="next-title">{{ next.title }}</span></a></nav>

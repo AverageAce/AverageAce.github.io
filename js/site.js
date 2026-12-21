@@ -47,7 +47,7 @@ for (const img of $$("picture img")) {
   const home = box.matches(".tile-art") ? box.closest("li") : box.parentElement;
   let late = 0;
   const done = () => {
-    clearTimeout(late); delete img.dataset.failed; home.querySelector(":scope > .fail")?.remove();
+    clearTimeout(late); delete img.dataset.failed; if (!$("img[data-failed]", box)) home.querySelector(":scope > .fail")?.remove();
     if (buckets && !drawn.has(box)) { box.classList.add("ready"); reveal(box, img); return; } // stays hidden until it is in view
     img.classList.remove("wait"); if (!inWipe || $$("img", box).every((i) => i.complete && i.naturalWidth)) box.classList.add("ready");
   };
@@ -144,7 +144,7 @@ if (frames.length) {
   const box = make("dialog", { className: "viewer" }, make("div", { className: "v-bar" }, cap, size, ...(frames.length > 1 ? [prev, next] : []), close), stage);
   box.setAttribute("aria-label", "Picture viewer"); stage.setAttribute("aria-label", "Picture at actual pixels. The arrow keys move around it."); document.body.append(box);
   let at = 0, img, big = false, slow = 0;
-  const own = () => { const f = frames[at]; return [f.dataset.w / devicePixelRatio, f.dataset.h / devicePixelRatio]; };
+  const own = () => { const f = frames[at], webp = img?.dataset.webp && img.naturalWidth; return [(webp ? img.naturalWidth : f.dataset.w) / devicePixelRatio, (webp ? img.naturalHeight : f.dataset.h) / devicePixelRatio]; };
   const fit = () => {
     const [w, h] = own(), k = Math.min(1, stage.clientWidth / w, stage.clientHeight / h);
     const room = k < 0.98;
@@ -157,11 +157,11 @@ if (frames.length) {
     const f = frames[at], name = f.parentElement.querySelector("figcaption").textContent;
     cap.replaceChildren(name, make("span", { textContent: `${at + 1} of ${frames.length} · ${f.dataset.w} × ${f.dataset.h} pixels` }));
     const note = make("div", { className: "v-note", role: "status" }, "Loading the full picture…");
-    img = make("img", { alt: $("img", f).alt, decoding: "async" });
+    const mine = img = make("img", { alt: $("img", f).alt, decoding: "async" });
     const stuck = (text) => { clearTimeout(slow); const again = btn("Try again"); again.onclick = () => show(at); note.replaceChildren(text, again); };
     clearTimeout(slow); slow = setTimeout(() => img.complete || stuck("The full picture is taking long to arrive."), 20000);
-    img.onload = () => { clearTimeout(slow); note.remove(); };
-    img.onerror = () => stuck("The full picture did not load.");
+    img.onload = () => { if (img !== mine) return; clearTimeout(slow); note.remove(); if (img.dataset.webp) fit(); };
+    img.onerror = () => { if (img !== mine) return; if (!img.dataset.webp) { img.dataset.webp = "1"; img.src = $("img", f).getAttribute("src"); return; } stuck("The full picture did not load."); };
     stage.replaceChildren(img, note); fit(); img.src = f.href;
   };
   let opener;
@@ -193,25 +193,27 @@ if (form) {
   for (const f of fields) { f.addEventListener("blur", () => check(f)); f.addEventListener("input", () => f.hasAttribute("aria-invalid") && check(f)); }
   form.addEventListener("input", () => { if (send.getAttribute("aria-busy") !== "true") send.textContent = label; });
   const say = (text, urgent) => { state.setAttribute("aria-live", urgent ? "assertive" : "polite"); state.textContent = text; };
+  // Editing after an answer clears it, so an old message never stands next to new text (ERR-05).
+  form.addEventListener("input", () => { if (send.getAttribute("aria-busy") === "true") return; if (state.textContent) state.textContent = ""; if (send.classList.contains("done")) { send.classList.remove("done"); send.textContent = label; } });
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (send.getAttribute("aria-busy") === "true") return;
     const bad = fields.filter((f) => !check(f));
     if (bad.length) { state.textContent = ""; bad[0].focus(); return; }
     send.style.minWidth = `${send.offsetWidth}px`; // the button keeps its size through every state (BTN-08)
-    send.setAttribute("aria-busy", "true"); send.textContent = "Sending…"; state.textContent = ""; for (const f of fields) f.readOnly = true;
+    send.setAttribute("aria-busy", "true"); send.classList.remove("done"); send.textContent = "Sending…"; state.textContent = ""; for (const f of fields) f.readOnly = true;
     let result;
     try {
       const r = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
       result = r.ok && (await r.json().catch(() => ({}))).success === true ? "sent" : "refused";
     } catch (err) { result = err.name === "TimeoutError" ? "late" : navigator.onLine === false ? "offline" : "unknown"; }
-    send.setAttribute("aria-busy", "false"); send.textContent = result === "sent" ? "✓ Sent" : label; for (const f of fields) f.readOnly = false;
+    send.setAttribute("aria-busy", "false"); send.textContent = result === "sent" ? "Sent" : label; send.classList.toggle("done", result === "sent"); for (const f of fields) f.readOnly = false;
     if (result === "sent") { form.reset(); for (const f of fields) f.removeAttribute("aria-invalid"); say("Your message is on its way. I will answer by email."); return; }
     say({
       refused: "The mail service turned your message down. Your text is still here. Try again, or write to me on LinkedIn.",
       late: "The mail service did not answer within 20 seconds, so your message may still arrive. Your text is still here. Wait a few minutes before you send it again, or write to me on LinkedIn.",
       offline: "You seem to be offline, so nothing was sent. Your text is still here. Send it again once you are back online.",
-      unknown: "Your message could not be confirmed as sent. Your text is still here. Try again, or write to me on LinkedIn.",
+      unknown: "Your message could not be confirmed as sent, so it may still arrive. Your text is still here. Wait a few minutes before you send it again, or write to me on LinkedIn.",
     }[result], true);
   });
 }

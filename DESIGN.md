@@ -34,6 +34,10 @@ The renders are the reason the site exists. Everything else gives them room, say
 
 - Type "Engineered": Hubot Sans for the name and titles, Mona Sans for reading, Martian Mono for labels. All three are served from the site.
 - The logo is redesigned in a separate conversation. The half-render cube stays until that logo is chosen.
+- All five motions: render buckets, selection corners, changing hats, frame counter, depth on scroll.
+- Headline: "Worlds, machines, and the interfaces that run them. I change hats often, and effort never."
+- Codex checks the built result against the UI rules, once.
+- The contact form works: the owner's first real message arrived.
 
 ## Approved (21 December 2026, logo)
 
@@ -41,10 +45,6 @@ The renders are the reason the site exists. Everything else gives them room, say
 - Browser tab: the four keys without symbols (`img/icon.svg`, `img/favicon-32.png`). Home-screen icon: the full mark (`img/icon-180.png`).
 - The changing-hats motion flashes each key near-white in turn. This approved look animates `color`, not transform or opacity (MOT-06): it is four small shapes and never changes layout.
 - The cube, code and cap symbols come from Phosphor Icons, the headset from Tabler Icons, both MIT. Their license texts are in `licenses/`.
-- All five motions: render buckets, selection corners, changing hats, frame counter, depth on scroll.
-- Headline: "Worlds, machines, and the interfaces that run them. I change hats often, and effort never."
-- Codex checks the built result against the UI rules, once.
-- The contact form works: the owner's first real message arrived.
 
 ## Approved (21 December 2026, round 3)
 
@@ -55,9 +55,20 @@ The renders are the reason the site exists. Everything else gives them room, say
 - No zoom on tile pictures; the corners mark the tile.
 - A picture that takes over 20 seconds says so and offers a retry; one whose AVIF copy fails loads its WebP copy.
 - The hats play on the first page of a visit, and when the pointer rests on the logo.
-- The name in the bar is set in Saira Bold (width 87.5), as in the logo files, served as a font (99 KB).
+- The name in the bar is set in Saira Bold (width 87.5), as in the logo files, served as a font (99 KB; since 21 December cut to the letters A–Z at that weight and width, 4 KB, same look).
 - Home, About, Resume, Contact and the missing page share the logo card as their link picture. Project pages keep their own first picture.
 - No visible credit for the logo's symbols; the license texts stay in `licenses/`.
+
+## Round 4 pass (21 December 2026, waiting for the owner)
+
+Impeccable's typeset, layout and polish passes, asked for by the owner, checked by Claude and by Codex (`gpt-6.3-astra`) on its own. On the branch, shown on the round 4 page; not approved yet.
+
+- Type roles: 20 px lead text (intro, page heads, About, project stories), 18 px body and tile titles, 16 px captions and hints, 13 px labels. Lines at most 65 characters (TYP-06). `text-wrap: pretty` on running text, `balance` on titles and tile details.
+- Fonts: Saira cut to the name, 4 KB; Saira and Martian Mono preloaded with Hubot and Mona. 160 KB in all.
+- The bar, the content and the footer share one left edge (LAY-03). Home's ninth cell links to ArtStation, with the tiles' corners. Half and third pictures on project pages sit in rows that share one height, each as wide as its shape (`--ar`, from `css/work.css`); nothing is cropped. Contact has two columns from 1000 px. Resume titles wrap at their text's edge.
+- Drawn icons (Phosphor, bold) replace the → and ✓ glyphs. Selection and the text cursor use the accent. Links' underlines thicken on hover. The menu's hover mark is gray; only the current page has the accent bar (NAV-02). Chips on pictures use a 4 px corner (RAD-04).
+- Fixes from the Codex check: the viewer's focus ring has a dark edge (ACC-05); phones move the first picture 14 px, clear of the facts; picture retries and the viewer's time limit no longer cancel each other (LOD-04, ERR-05); the viewer falls back to WebP; the form clears old answers on edit, marks fields while sending, and asks the visitor to wait after an unconfirmed send (ERR-05, FRM-10).
+- Open on the page: the background (grid, glow, both, dots or none), tile shape (square or 4:3), the resume button on phones, years for three In the Black parts.
 
 ## Look
 
@@ -67,7 +78,7 @@ The renders are the reason the site exists. Everything else gives them room, say
 | Surfaces | `#211f1f`, `#2d2a2a`: lighter means higher (COL-09) |
 | Text tiers | `#e8e4e1`, `#b8b1ac`, `#9b948f` (TYP-01, COL-07) |
 | Accent | `#e74c32` for the current page and the one main action. `#ff8266` for links in text (COL-03, COL-08) |
-| Type | Name: Hubot Sans 800, widest (125%), capitals. Titles: Hubot Sans at 108% width. Text: Mona Sans. Labels, nav, tile details: Martian Mono, at least 13 px, sentence case (TYP-03). 156 KB of fonts in all |
+| Type | Name: Saira Bold at 87.5% width, capitals, as in the logo files. Titles: Hubot Sans at 108% width. Text: Mona Sans. Labels, nav, tile details: Martian Mono, at least 13 px, sentence case (TYP-03). 160 KB of fonts in all (round 4) |
 | Mark | C2, inline SVG (7 KB), 44 px in the bar, 40 px on phones. Sinks slightly when pressed (MOT-14) |
 | Running text | 18 px or more, left-aligned, at most 65 characters to a line (TYP-06) |
 | Targets | At least 44 px, buttons 48 px, form fields 56 px (BTN-03, FRM-04) |
@@ -92,9 +103,9 @@ Each motion has one purpose, uses `transform` and `opacity`, and goes away under
 | Pictures arriving | A small rise while scrolling, at full brightness |
 | Render buckets | A picture that arrives while the visitor is on the page fills in square by square from the middle, as a renderer draws buckets. 420 ms, each square at full quality. Not on return visits |
 | Selection corners | Orange corners around a tile's picture on hover and on keyboard focus, as on a selected object in a 3D editor. The white focus ring stays (ACC-05) |
-| Changing hats | The logo's four keys flash near-white in turn when a page opens and when the pointer rests on the logo. About 1 second |
+| Changing hats | The logo's four keys flash near-white in turn on the first page of a visit and when the pointer rests on the logo. About 1 second |
 | Frame counter | On project pages, the picture in the middle of the window shows its number, "04 / 10". Hidden from screen readers: the viewer already says it |
-| Depth on scroll | On project pages, the first picture trails the page by up to 32 px over the first 400 px of scroll. Moved whole, never enlarged |
+| Depth on scroll | On project pages, the first picture trails the page by up to 32 px (14 px on phones, clear of the facts) over the first 400 px of scroll. Moved whole, never enlarged |
 | Buttons | A small press on click (MOT-14, MOT-19) |
 
 ## UI rules
@@ -107,16 +118,18 @@ Checked by Claude, with one independent check and one follow-up by Codex (`gpt-6
 
 | Verdict | Sections |
 | --- | --- |
-| Apply | JDG, LAY, HIE, TYP, ICO, COL, OPT, BTN, FRM, NAV, LOD, ERR, FBK, MOT, ACC, HON |
+| Apply | JDG, LAY, HIE, TYP, ICO, COL, OPT, BTN, FRM, NAV, LOD, ERR, FBK, MOT, ACC, HON, SEL (the final and clay divider; Codex found it wrongly listed as not applying, 21 December) |
 | Adapt | DEP (flat galleries, raised tiles), RAD (picture corners, no nested cards), LST (galleries, resume entries), DAT (date ranges), MNU (no menu: four visible links), DLG (the picture viewer is a full-window dialog), DSP (figures on the Resume page), EMP (a Contact page without a form), EFF (finding work, reaching the owner) |
-| Do not apply: the site has none of these | SEL, TAB, FLT, SRC, UPL, ONB, SET, COM, CHT |
+| Do not apply: the site has none of these | TAB, FLT, SRC, UPL, ONB, SET, COM, CHT |
 
 ### Open list
 
 | Rule | Place | State |
 | --- | --- | --- |
 | BTN-01 | THAAD videos | "Part 1" and "part 2" do not say what each shows |
-| LOD-04 | Pictures | A slow picture has no time limit of its own. The browser ends the wait |
+| ACC-01 | Project pages on phones | A screen reader hears the facts before the first picture; the eye sees the picture first (round 3 choice). Left: neither depends on the other. Codex flags it |
+| LAY-07 | Fonts | Stand-in fonts are not tuned to the real ones' sizes, so text may shift slightly as fonts load. Not measured |
+| JDG-05 | Home tiles | Square tiles show 56% of a wide render's width. Owner's call on the round 4 page |
 
 ### Waiting checks
 
