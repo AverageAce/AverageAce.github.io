@@ -244,9 +244,10 @@ html:not(.js) .hint,html:not(.js) .wipe input,html:not(.js) .wipe .edge{display:
 .then-now td:last-child{color:#fff}
 .hood{margin-bottom:0;padding-left:1.15em}.hood li{margin:0 0 .6em}.hood li::marker{color:var(--hot)}
 .cv{background:linear-gradient(rgb(255 255 255/.025),transparent 160px),var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(8px,2vw,24px) clamp(20px,3vw,32px)} /* one panel, the next surface up (COL-09); no shadow */
-.cv section{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:12px 40px}
+.cv section{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:12px 40px;grid-template-columns:minmax(0,var(--cv-text));justify-content:center;--cv-text:66ch} /* lines of about 75 letters (TYP-06); the columns sit centred under the dividers, with equal room left and right (owner, 21 December) */
 .cv section:first-child{border-top:0}
 .cv h2{color:var(--text)}
+.cv h3{text-wrap:pretty} /* a long job title fills the line before it wraps */
 .job{margin:0 0 28px}.job:last-child{margin:0}
 .job .when{color:var(--dim);margin:4px 0 10px}
 .cv ul{margin:0;padding-left:1.15em}.cv li{margin:0 0 .5em}.cv li::marker{color:var(--hot)}
@@ -316,7 +317,7 @@ form h2{margin-bottom:4px}
   .grid{grid-template-columns:repeat(4,1fr)}
   .tile-lead{grid-row:span 2}.tile-lead .tile-pic,.tile-lead .tile-art{flex:1}.tile-lead .tile-art{aspect-ratio:auto}
   .tile-lead .tile-title{font-size:1.6rem}
-  .cv section{grid-template-columns:220px 1fr}.cv h2{font-size:1.5rem}
+  .cv section{grid-template-columns:200px minmax(0,var(--cv-text))}.cv h2{font-size:1.5rem}
   .contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 72px;align-items:start}
   .contact form{margin-top:clamp(36px,6vw,72px)}
 }

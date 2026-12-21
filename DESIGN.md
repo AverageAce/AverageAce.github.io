@@ -59,6 +59,11 @@ The renders are the reason the site exists. Everything else gives them room, say
 - Home, About, Resume, Contact and the missing page share the logo card as their link picture. Project pages keep their own first picture.
 - No visible credit for the logo's symbols; the license texts stay in `licenses/`.
 
+## Approved (21 December 2026): Resume page
+
+- The text column is limited to 66ch (full lines of about 75 to 83 letters, TYP-06), and the label and text columns sit centred under the section dividers, with equal room left and right (136 px each at 1440 px). Asked for by the owner, who named the Resume page as the hardest to read. Long job titles wrap normally, not balanced.
+- The page and its PDF are rebuilt from the public resume of 21 December (`resume-page.py`), with the lead designer line.
+
 ## Approved (21 December 2026, fonts round)
 
 The owner found the Engineered fonts hard to read and out of keeping with the site. Claude and Codex (`gpt-6.3-astra`) each studied the type on their own, then the real pages were set in five options; the owner chose option 3.
@@ -191,4 +196,4 @@ Checked by Claude, with one independent check and one follow-up by Codex (`gpt-6
 
 | Rule | Place | Reason | Date |
 | --- | --- | --- | --- |
-| TYP-06 | Running text on wide screens (Resume, About, project stories, Home's intro line) | The owner wants text to use the width as the dividers and pictures do, and chose the full column after seeing 65, 75 and 90 letters on the real pages | 21 December 2026 |
+| TYP-06 | Running text on wide screens (About, project stories, Home's intro line; no longer Resume, see below) | The owner wants text to use the width as the dividers and pictures do, and chose the full column after seeing 65, 75 and 90 letters on the real pages | 21 December 2026 |
