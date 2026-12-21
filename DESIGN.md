@@ -30,9 +30,14 @@ The renders are the reason the site exists. Everything else gives them room, say
 - New typefaces: professional, clean and uncommon, with a distinct face allowed for the name and page titles. The site follows the UI rules.
 - The history cleanup also removes the old About and KP9 texts.
 
-## Open in round 2
+## Approved (20 December 2026, round 2)
 
-Type direction, logo redrawing, motions, headline, a Codex check, and the form's first real message. The page: `_Resume/work/pages/site-round2.data.js`.
+- Type "Engineered": Hubot Sans for the name and titles, Mona Sans for reading, Martian Mono for labels. All three are served from the site.
+- The logo is redesigned in a separate conversation. The half-render cube stays until that logo is chosen.
+- All five motions: render buckets, selection corners, changing hats, frame counter, depth on scroll.
+- Headline: "Worlds, machines, and the interfaces that run them. I change hats often, and effort never."
+- Codex checks the built result against the UI rules, once.
+- The contact form works: the owner's first real message arrived.
 
 ## Look
 
@@ -42,11 +47,11 @@ Type direction, logo redrawing, motions, headline, a Codex check, and the form's
 | Surfaces | `#211f1f`, `#2d2a2a`: lighter means higher (COL-09) |
 | Text tiers | `#e8e4e1`, `#b8b1ac`, `#9b948f` (TYP-01, COL-07) |
 | Accent | `#e74c32` for the current page and the one main action. `#ff8266` for links in text (COL-03, COL-08) |
-| Type | Afacad Flux for everything. In the bar, "Casey" is heavy and "Arterburn" light |
+| Type | Name: Hubot Sans 800, widest (125%), capitals. Titles: Hubot Sans at 108% width. Text: Mona Sans. Labels, nav, tile details: Martian Mono, at least 13 px, sentence case (TYP-03). 156 KB of fonts in all |
 | Mark (draft) | A cube, half finished render, half wireframe. It repeats the idea of the final and clay divider. Inline SVG, under 1 KB |
 | Running text | 18 px or more, left-aligned, at most 65 characters to a line (TYP-06) |
 | Targets | At least 44 px, buttons 48 px, form fields 56 px (BTN-03, FRM-04) |
-| Corners | Tiles 14 px, pictures and controls 10 px |
+| Corners | 6 px for pictures, buttons and fields. Tiles have no card: the picture, then its title and details on the page |
 
 ## Pictures
 
@@ -65,7 +70,12 @@ Each motion has one purpose, uses `transform` and `opacity`, and goes away under
 | Tile to project page | The picture travels from the tile to its place on the page, so that the visitor keeps their bearings |
 | Final and clay divider | The visitor wipes between the finished render and the clay render. It moves once by itself, to show that it can. It stands right under the hero picture, with both sides labeled |
 | Pictures arriving | A small rise while scrolling, at full brightness |
-| Tiles, buttons | A 4 px lift on hover, a small press on click (MOT-14, MOT-19) |
+| Render buckets | A picture that arrives while the visitor is on the page fills in square by square from the middle, as a renderer draws buckets. 420 ms, each square at full quality. Not on return visits |
+| Selection corners | Orange corners around a tile's picture on hover and on keyboard focus, as on a selected object in a 3D editor. The white focus ring stays (ACC-05) |
+| Changing hats | The logo's signs light up in turn when a page opens and when the pointer rests on the logo. Waits for the new logo: the cube has one sign |
+| Frame counter | On project pages, the picture in the middle of the window shows its number, "04 / 10". Hidden from screen readers: the viewer already says it |
+| Depth on scroll | On project pages, the first picture trails the page by up to 32 px over the first 400 px of scroll. Moved whole, never enlarged |
+| Buttons | A small press on click (MOT-14, MOT-19) |
 
 ## UI rules
 
@@ -85,13 +95,12 @@ Checked by Claude, with one independent check and one follow-up by Codex (`gpt-6
 
 | Rule | Place | State |
 | --- | --- | --- |
-| EFF-01 | Contact form | Key in place. Waits for the owner's first real message |
 | BTN-01 | THAAD videos | "Part 1" and "part 2" do not say what each shows |
 | LOD-04 | Pictures | A slow picture has no time limit of its own. The browser ends the wait |
 
 ### Waiting checks
 
-- A real message from the contact form.
+- Changing hats with the new logo.
 - VoiceOver, a real phone, Safari and Firefox.
 - The site at its real address, after the push.
 
