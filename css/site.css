@@ -21,14 +21,16 @@
 [hidden]{display:none!important}
 html{background:var(--bg);scroll-padding-top:calc(var(--bar-now,var(--bar-h)) + 24px);-webkit-text-size-adjust:100%}
 html:has(.group){scroll-padding-top:calc(var(--bar-now,var(--bar-h)) + 96px)} /* room for the sticky section heading */
-body{margin:0;background:var(--bg);color:var(--text);font:400 1.125rem/1.6 "Mona Sans",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+/* Background (round 5): one dot in the middle of every 32 px square of a faint grid, over the whole page, with a soft red-orange glow from the top left.
+   Kept well below the dividers (13% white): lines at 1% (every 160 px a little more), dots at 4.5%. Dots never touch a line (COL-01). */
+body{margin:0;background:radial-gradient(circle,rgb(255 255 255/.045) 1px,transparent 1.6px) center -1px/32px 32px,linear-gradient(rgb(255 255 255/.012) 1px,transparent 1px) center -1px/160px 160px,linear-gradient(90deg,rgb(255 255 255/.012) 1px,transparent 1px) center -1px/160px 160px,linear-gradient(rgb(255 255 255/.01) 1px,transparent 1px) center -1px/32px 32px,linear-gradient(90deg,rgb(255 255 255/.01) 1px,transparent 1px) center -1px/32px 32px,radial-gradient(1100px 680px at 8% -160px,rgb(231 76 50/.07),transparent 68%),radial-gradient(1000px 800px at 105% 300px,rgb(255 240 230/.03),transparent 70%),var(--bg);color:var(--text);font:400 1.125rem/1.6 "Mona Sans",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:0 var(--pad) 96px;outline:0}
 h1,h2,h3,.tile-title,.next-title{font-family:var(--title);font-stretch:108%}
 h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
 h1{font-size:clamp(2.1rem,5.2vw,4rem);font-weight:700;letter-spacing:-.01em}
 h2{font-size:clamp(1.4rem,2.4vw,1.8rem);font-weight:700;letter-spacing:-.01em}
 h3{font-size:1.25rem;font-weight:700}
-p{margin:0 0 1em;max-width:52ch} /* Mona Sans fits about 1.4 letters in 1ch: this keeps lines under 75 letters (TYP-06) */
+p{margin:0 0 1em} /* running text fills its column: the owner's choice (round 5), an exception to TYP-06 */
 a{color:var(--hot-text);text-underline-offset:.18em;text-decoration-thickness:1px}
 ::selection{background:rgb(231 76 50/.5);color:#fff}
 input,textarea{caret-color:var(--hot-text)}
@@ -61,11 +63,11 @@ img{display:block}
 /* Home */
 .intro{padding:clamp(32px,5vw,56px) 0 clamp(28px,3vw,40px);display:grid;gap:14px}
 .intro h1{max-width:24ch;font-size:clamp(1.9rem,3.7vw,3.1rem)}
-.intro p{color:var(--dim);font-size:1.25rem;margin:0;max-width:44ch}
+.intro p{color:var(--dim);font-size:1.25rem;margin:0}
 .intro .actions{margin-top:8px}
 .h1-next{display:block;margin-top:.45em}
 /* The resume button: as wide as the line above it, with the selection corners of the tiles (round 3). */
-.intro .actions{font-size:1.25rem;max-width:44ch}
+.intro .actions{font-size:1.25rem}
 .btn-go{position:relative;width:100%;min-height:56px;justify-content:space-between;gap:16px;padding-inline:22px;font:650 1.125rem/1.2 var(--title);font-stretch:108%}
 .btn-go .icon{width:1.35em;height:1.35em;transition:transform .2s var(--ease)}
 .btn-go::before{content:"";position:absolute;inset:-10px;pointer-events:none;opacity:0;transform:scale(1.03);transition:opacity .12s,transform .2s var(--ease);background:var(--corners);background-repeat:no-repeat}
@@ -124,9 +126,9 @@ img{transition:opacity .35s}
 .frame:focus-visible .inspect{opacity:1;transform:none}
 figcaption{width:100%;color:var(--dim);font-size:1rem;padding:10px 2px 0}
 .hero figcaption{text-align:center}
-.story{max-width:44ch;margin:clamp(36px,6vw,72px) auto;font-size:1.25rem}
+.story{margin:clamp(36px,6vw,72px) 0;font-size:1.25rem}
 .group,.compare{margin-top:clamp(48px,8vw,104px)}
-.group>h2{position:sticky;top:var(--bar-now,var(--bar-h));z-index:3;padding:14px 0;background:var(--bg);margin-bottom:8px}
+.group>h2{position:sticky;top:var(--bar-now,var(--bar-h));z-index:3;padding:14px 0;background:rgb(23 22 22/.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);margin-bottom:8px} /* frosted like the bar, so no plain band slides over the pattern */
 .compare>h2{margin-bottom:18px}
 .group>h2{display:flex;align-items:baseline;gap:.4em}
 .of{margin-left:auto;padding-left:24px;color:var(--faint);font-size:1rem;font-weight:500;letter-spacing:0}
@@ -175,15 +177,14 @@ html:not(.js) .hint,html:not(.js) .wipe input{display:none}
 .portrait{position:relative;overflow:hidden;border-radius:var(--r);max-width:560px}
 .portrait img{position:relative;width:100%;height:auto}
 .about-text{display:grid;gap:8px;font-size:1.25rem}
-.about-text p{max-width:46ch} /* about 64 letters to a line (TYP-06) */
 .about-text .actions{margin-top:8px}
 .about-text h1{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:12px}
 .cv section{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:12px 40px}
 .cv h2{color:var(--text)}
 .job{margin:0 0 28px}.job:last-child{margin:0}
 .job .when{color:var(--dim);margin:4px 0 10px}
-.cv ul{margin:0;padding-left:1.15em;max-width:31.75rem}.cv li{margin:0 0 .5em}.cv li::marker{color:var(--hot)}
-.cv p,.cv h3{max-width:31.75rem}.cv p{margin:0 0 .6em} /* titles wrap at the edge of the text under them; about 65 letters (TYP-06) */
+.cv ul{margin:0;padding-left:1.15em}.cv li{margin:0 0 .5em}.cv li::marker{color:var(--hot)}
+.cv p{margin:0 0 .6em}
 .links{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;max-width:640px}
 .links a{display:grid;gap:2px;padding:18px 20px;border:1.5px solid var(--edge);border-radius:var(--r);color:var(--text);text-decoration:none;transition:border-color .15s,transform .2s var(--ease)}
 .links strong{font-size:1.25rem}.links span{color:var(--dim)}
@@ -258,7 +259,7 @@ form h2{margin-bottom:4px}
   .trail{order:0;margin-top:20px}.head h1{order:1;margin:10px 0 20px}.hero{order:2}.facts{order:3;margin:22px 0 0}
   .project>:not(.head):not(.hero){order:4}.project>.story{margin-bottom:0} /* flex items keep both margins */
 }
-@media (prefers-reduced-transparency:reduce){.bar{background:var(--bar);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce){.bar{background:var(--bar);backdrop-filter:none;-webkit-backdrop-filter:none}.group>h2{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 /* Motion. Everything here is extra: without it, the page is complete. */
 @media (prefers-reduced-motion:no-preference){

@@ -59,13 +59,18 @@ The renders are the reason the site exists. Everything else gives them room, say
 - Home, About, Resume, Contact and the missing page share the logo card as their link picture. Project pages keep their own first picture.
 - No visible credit for the logo's symbols; the license texts stay in `licenses/`.
 
+## Approved (21 December 2026, round 5)
+
+- Background: a faint grid over the whole page (lines every 32 px, slightly stronger every 160 px), one dot in the middle of every square, and a soft red-orange glow from the top left. Made fainter the same day at the owner's word, because the grid began to clash with the dividers: lines at 1% white (1.2% every 160 px), dots at 4.5%, against 13% for dividers. Dots never touch a line; the faintest text keeps 5.2:1 where the patterns are brightest (COL-01). Sticky section headings are frosted, like the bar.
+- Running text fills its column on wide screens, up to the dividers. The owner chose this over 75- and 90-letter widths after seeing all of them on the real pages. Lines run past TYP-06's 75 letters (about 126 on Resume and 144 in a project story at 1440 px): an exception the owner accepted (see Exceptions).
+
 ## Approved (21 December 2026, round 4)
 
-- The typeset, layout and polish pass below stays. Its text width is open: the owner finds 65 letters too narrow on wide screens (round 5).
+- The typeset, layout and polish pass below stays. Its text width changed in round 5.
 - Tiles are 4:3, in place of the square grid approved on 20 December: more of each wide render shows. Mech Concept's tile keeps its top in view (`thumb_pos`).
 - Phones show the "Read my resume" button.
 - Years: Hyperion 2015–2016, Pegasus Cockpit 2016, Environments 2016–2017.
-- Background: the glow, a grid over the whole page, and fine dots, together. How dots meet the grid is open (round 5): the exact mix puts faint labels at 3.6:1 where a dot lands on a crossing, under the COL-01 floor.
+- Background: the glow, a grid over the whole page, and fine dots, together. How they meet was settled in round 5.
 
 ## Round 4 pass (21 December 2026)
 
@@ -87,7 +92,7 @@ Impeccable's typeset, layout and polish passes, asked for by the owner, checked 
 | Accent | `#e74c32` for the current page and the one main action. `#ff8266` for links in text (COL-03, COL-08) |
 | Type | Name: Saira Bold at 87.5% width, capitals, as in the logo files. Titles: Hubot Sans at 108% width. Text: Mona Sans. Labels, nav, tile details: Martian Mono, at least 13 px, sentence case (TYP-03). 160 KB of fonts in all (round 4) |
 | Mark | C2, inline SVG (7 KB), 44 px in the bar, 40 px on phones. Sinks slightly when pressed (MOT-14) |
-| Running text | 18 px or more, left-aligned, at most 65 characters to a line (TYP-06) |
+| Running text | 18 px or more, left-aligned, filling its column (owner's choice, round 5; TYP-06 exception) |
 | Targets | At least 44 px, buttons 48 px, form fields 56 px (BTN-03, FRM-04) |
 | Corners | 6 px for pictures, buttons and fields. Tiles have no card: the picture, then its title and details on the page |
 
@@ -136,7 +141,6 @@ Checked by Claude, with one independent check and one follow-up by Codex (`gpt-6
 | BTN-01 | THAAD videos | "Part 1" and "part 2" do not say what each shows |
 | ACC-01 | Project pages on phones | A screen reader hears the facts before the first picture; the eye sees the picture first (round 3 choice). Left: neither depends on the other. Codex flags it |
 | LAY-07 | Fonts | Stand-in fonts are not tuned to the real ones' sizes, so text may shift slightly as fonts load. Not measured |
-| TYP-06 | Running text on wide screens | The owner asks for text that uses the width. Lines past 75 letters break TYP-06 (not a floor); the owner chooses on the round 5 page |
 
 ### Waiting checks
 
@@ -145,4 +149,6 @@ Checked by Claude, with one independent check and one follow-up by Codex (`gpt-6
 
 ### Exceptions
 
-None.
+| Rule | Place | Reason | Date |
+| --- | --- | --- | --- |
+| TYP-06 | Running text on wide screens (Resume, About, project stories, Home's intro line) | The owner wants text to use the width as the dividers and pictures do, and chose the full column after seeing 65, 75 and 90 letters on the real pages | 21 December 2026 |
