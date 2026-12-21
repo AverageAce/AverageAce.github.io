@@ -15,6 +15,11 @@
   --ease:cubic-bezier(.22,1,.36,1);
   --corner:var(--hot-text);
   --corners:linear-gradient(var(--corner) 0 0) 0 0/20px 3px,linear-gradient(var(--corner) 0 0) 0 0/3px 20px,linear-gradient(var(--corner) 0 0) 100% 0/20px 3px,linear-gradient(var(--corner) 0 0) 100% 0/3px 20px,linear-gradient(var(--corner) 0 0) 0 100%/20px 3px,linear-gradient(var(--corner) 0 0) 0 100%/3px 20px,linear-gradient(var(--corner) 0 0) 100% 100%/20px 3px,linear-gradient(var(--corner) 0 0) 100% 100%/3px 20px;
+  /* Depth (round 6): one light from above (DEP-01). Shadows stay in the gaps and never fall on a render or a caption (COL-10, COL-01). */
+  --lift:0 2px 3px rgb(0 0 0/.5),0 8px 14px rgb(0 0 0/.45);
+  --glow:0 0 0 1px rgb(231 76 50/.35),0 6px 22px rgb(231 76 50/.3); /* the main action's glow, in its own colour (COL-11) */
+  --edge-lit:0 -1px 0 rgb(255 255 255/.12),0 0 0 1px rgb(255 255 255/.06);
+  --well:inset 0 2px 5px rgb(0 0 0/.45);
   color-scheme:dark; accent-color:var(--hot);
 }
 *{box-sizing:border-box}
@@ -57,7 +62,7 @@ img{display:block}
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.55em 1.35em;border:1.5px solid var(--edge);border-radius:var(--r);background:none;color:var(--text);font-family:inherit;font-size:1.0625rem;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),border-color .15s,background-color .15s}
 .btn:active{transform:scale(.96)}
-.btn-main{background:var(--hot);border-color:var(--hot);color:#171010}
+.btn-main{background:linear-gradient(rgb(255 255 255/.12),transparent 60%) var(--hot);border-color:var(--hot);color:#171010;box-shadow:var(--glow)} /* lit from above, with a soft glow: one per page (COL-11) */
 .actions{display:flex;flex-wrap:wrap;gap:12px;max-width:none;margin:28px 0 0}
 
 /* Home */
@@ -79,7 +84,13 @@ img{display:block}
 .tile a{display:flex;flex-direction:column;height:100%;color:var(--text);text-decoration:none}
 .tile a:focus-visible{border-radius:var(--r)}
 .tile-pic{position:relative;display:flex;flex-direction:column}
+/* Lift: the picture in reach and its corners rise 3 px; a small shadow fades in under it, inside the gap (DEP-03, MOT-06). */
+.tile-pic,.more-cell a{isolation:isolate;transition:transform .25s var(--ease)}
+.tile-pic::before,.more-cell a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r);box-shadow:var(--lift);opacity:0;transition:opacity .25s var(--ease);pointer-events:none}
+.tile a:focus-visible .tile-pic,.more-cell a:focus-visible{transform:translateY(-3px)}
+.tile a:focus-visible .tile-pic::before,.more-cell a:focus-visible::before{opacity:1}
 .tile-art{display:block;position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:var(--r);isolation:isolate}
+.tile-art,.frame,.portrait,.wipe{box-shadow:var(--edge-lit)} /* a light hairline just outside each picture, brightest on top; it never covers the render (COL-10) */
 .tile-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
 .tile-text{display:grid;gap:4px;padding:12px 0 2px}
 .tile-title{font-weight:650;font-size:1.125rem;line-height:1.2;text-wrap:balance}
@@ -179,7 +190,9 @@ html:not(.js) .hint,html:not(.js) .wipe input{display:none}
 .about-text{display:grid;gap:8px;font-size:1.25rem}
 .about-text .actions{margin-top:8px}
 .about-text h1{font-size:clamp(2rem,3.6vw,3rem);margin-bottom:12px}
+.cv{background:linear-gradient(rgb(255 255 255/.025),transparent 160px),var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(8px,2vw,24px) clamp(20px,3vw,32px)} /* one panel, the next surface up (COL-09); no shadow */
 .cv section{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:12px 40px}
+.cv section:first-child{border-top:0}
 .cv h2{color:var(--text)}
 .job{margin:0 0 28px}.job:last-child{margin:0}
 .job .when{color:var(--dim);margin:4px 0 10px}
@@ -194,6 +207,7 @@ form h2{margin-bottom:4px}
 .field label{font-weight:600}
 .field input,.field textarea{width:100%;min-height:56px;padding:14px 16px;border:1.5px solid var(--edge);border-radius:var(--r);background:var(--s1);color:var(--text);font:inherit}
 .field textarea{min-height:176px;resize:vertical}
+.field :is(input,textarea):not([readonly]){background:#131212;box-shadow:var(--well)} /* recessed: a little darker than the page, shaded from the top (round 6) */
 .field [readonly]{background:var(--bg);color:var(--dim);cursor:progress}
 .field [aria-invalid=true]{border-color:#ffb4a3;border-width:2.5px}
 .err{margin:0;color:#ffb4a3;font-weight:600}
@@ -211,8 +225,10 @@ form h2{margin-bottom:4px}
 @media (hover:hover){
   .bar nav a:hover{color:#fff}.bar nav a:not([aria-current]):hover::after{transform:none;background:var(--edge)}
   .btn:hover{border-color:#fff;background:rgb(255 255 255/.07)}
-  .btn-main:hover{background:#ff7a5f;border-color:#ff7a5f}
+  .btn-main:hover{background:linear-gradient(rgb(255 255 255/.12),transparent 60%) #ff7a5f;border-color:#ff7a5f}
   .tile a:hover .sel,.more-cell a:hover .sel{opacity:1;transform:none}
+  .tile a:hover .tile-pic,.more-cell a:hover{transform:translateY(-3px)}
+  .tile a:hover .tile-pic::before,.more-cell a:hover::before{opacity:1}
   .more-cell a:hover .icon{transform:translateX(4px)}
   a:hover{text-decoration-thickness:2px}
   .btn-go:hover::before{opacity:1;transform:none}.btn-go:hover .icon{transform:translateX(4px)}
@@ -284,5 +300,6 @@ form h2{margin-bottom:4px}
 @keyframes hat{20%,70%{color:#fff4ef}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .tile-pic,.more-cell a{transform:none!important} /* the lift keeps its shadow and does not move */
   .brand:active .mark,.btn-go .icon,.more-cell .icon,.btn-go::before,.links a:hover,.next a:hover .next-title,.btn:active,.sel{transform:none}
 }

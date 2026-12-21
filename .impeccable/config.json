@@ -14,12 +14,32 @@
       },
       {
         "rule": "overused-font",
-        "value": "Mona Sans",
+        "value": "mona sans",
         "files": [
           "css/site.css"
         ],
         "createdAt": "2026-12-21T03:58:07.437Z",
         "reason": "Claude: the owner chose the type direction \"Engineered\" (Hubot Sans, Mona Sans, Martian Mono) on the round 2 page on 21 Dec 2026, from three directions shown as pictures."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "_layouts/default.html",
+          "css/site.css"
+        ],
+        "createdAt": "2026-12-21T15:49:46.470Z",
+        "reason": "Claude: the owner chose a soft glow on the one main button of each page on the round 6 page (21 Dec 2026). The UI rules ask for exactly this on dark surfaces (COL-11: emphasise the main action with a soft glow in its own colour, not a drop shadow), and they outrank skill defaults in this project."
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "_layouts/default.html",
+          "css/site.css"
+        ],
+        "createdAt": "2026-12-21T15:49:46.486Z",
+        "reason": "Claude: the owner asked for the grid background in their own words on the round 4 page (21 Dec 2026: glow and grid plus fine dots, grid over the whole page) and picked this form on round 5; it echoes the 3D editor's floor grid of the selection corners and render buckets."
       }
     ]
   }

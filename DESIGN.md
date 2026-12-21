@@ -59,6 +59,13 @@ The renders are the reason the site exists. Everything else gives them room, say
 - Home, About, Resume, Contact and the missing page share the logo card as their link picture. Project pages keep their own first picture.
 - No visible credit for the logo's symbols; the license texts stay in `licenses/`.
 
+## Approved (21 December 2026, round 6)
+
+- Drop shadows: a tile in reach (pointer or keyboard) lifts 3 px with its corners, on a small shadow that fades in inside the gap and never falls on the next render or a caption. The one main button of each page has a lit top and a soft glow in its own red-orange (COL-11).
+- Inner shadows: a light hairline just outside every picture, brightest on top, which never covers a pixel of a render (COL-10). Form fields are recessed: a little darker than the page and shaded from the top; a field waiting while a message is sent keeps its own look.
+- The resume sits on one panel, the next surface up (#211f1f), with a hairline and a lit top, and no shadow (COL-09).
+- Checked by Codex (`gpt-6.3-astra`) before the fixes: it would have used no shadows at all. Its findings on the first versions (a shadow over captions under the contrast floor, shadows on neighbouring renders, an animated shadow, corners left behind, a rim over render pixels) were fixed before the owner chose.
+
 ## Approved (21 December 2026, round 5)
 
 - Background: a faint grid over the whole page (lines every 32 px, slightly stronger every 160 px), one dot in the middle of every square, and a soft red-orange glow from the top left. Made fainter the same day at the owner's word, because the grid began to clash with the dividers: lines at 1% white (1.2% every 160 px), dots at 4.5%, against 13% for dividers. Dots never touch a line; the faintest text keeps 5.2:1 where the patterns are brightest (COL-01). Sticky section headings are frosted, like the bar.
@@ -94,7 +101,8 @@ Impeccable's typeset, layout and polish passes, asked for by the owner, checked 
 | Mark | C2, inline SVG (7 KB), 44 px in the bar, 40 px on phones. Sinks slightly when pressed (MOT-14) |
 | Running text | 18 px or more, left-aligned, filling its column (owner's choice, round 5; TYP-06 exception) |
 | Targets | At least 44 px, buttons 48 px, form fields 56 px (BTN-03, FRM-04) |
-| Corners | 6 px for pictures, buttons and fields. Tiles have no card: the picture, then its title and details on the page |
+| Corners | 6 px for pictures, buttons, fields and the resume panel; 4 px for chips on pictures. Tiles have no card: the picture, then its title and details on the page |
+| Depth | One light from above. Pictures: a light outer hairline. Tiles in reach: 3 px lift on `--lift`. Main button: `--glow`. Fields: `--well`. Resume: one `--s1` panel (round 6) |
 
 ## Pictures
 
@@ -118,6 +126,7 @@ Each motion has one purpose, uses `transform` and `opacity`, and goes away under
 | Changing hats | The logo's four keys flash near-white in turn on the first page of a visit and when the pointer rests on the logo. About 1 second |
 | Frame counter | On project pages, the picture in the middle of the window shows its number, "04 / 10". Hidden from screen readers: the viewer already says it |
 | Depth on scroll | On project pages, the first picture trails the page by up to 32 px (14 px on phones, clear of the facts) over the first 400 px of scroll. Moved whole, never enlarged |
+| Lift | A tile in reach rises 3 px with its corners; its shadow fades in as a separate layer (MOT-06). No movement under reduced motion; the shadow stays |
 | Buttons | A small press on click (MOT-14, MOT-19) |
 
 ## UI rules
