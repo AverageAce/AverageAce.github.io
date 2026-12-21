@@ -27,7 +27,7 @@ groups:
       - {"n": "7", "cap": "Connector panel", "span": "half"}
       - {"n": "8", "cap": "Threaded fastener", "span": "half"}
 ---
-This is a small selection of the work I did on the Terminal High-Altitude Air Defense (THAAD) Skills Trainer (TST) during my time at Torch Technologies (2017-2022). Most of my work has not been publicly released as of 2024, but a link to the publicly released video tour of the skills trainer is included below.
+This is a small selection of the work I did on the Terminal High-Altitude Air Defense (THAAD) Skills Trainer (TST) during my time at Torch Technologies (2017-2022). Most of my work on it is not public, but a link to the public video tour of the skills trainer is included below.
 
 The TST represented an effort to bring military training simulators in line with modern video game technology and polish, something our team delivered on. The TST was very well received by US servicemembers and created a paradigm shift in how military training is delivered. It shipped on Alienware devices paired with wide-screen monitors and was also available on the Oculus Rift and Microsoft HoloLens.
 

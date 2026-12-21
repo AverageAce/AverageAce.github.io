@@ -35,6 +35,7 @@ const watch = calm.matches || !window.IntersectionObserver ? null : new Intersec
 }, { threshold: 0.15 });
 
 // Pictures: hide the placeholder when a picture arrives; say so when it does not, and offer another try.
+const timer = window.IntersectionObserver ? new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { timer.unobserve(e.target); e.target.dispatchEvent(new Event("inview")); } }) : null;
 for (const img of $$("picture img")) {
   const box = img.closest(".tile-art, .frame, .portrait, .wipe");
   if (!box) continue;
@@ -42,29 +43,41 @@ for (const img of $$("picture img")) {
   // A picture already here when the page opens (a return visit) shows at once; only one that arrives gets buckets.
   const buckets = watch && !inWipe && !img.complete;
   if (buckets) watch.observe(box);
+  // A failure note goes after the tile's link, never inside it, and after any other picture.
+  const home = box.matches(".tile-art") ? box.closest("li") : box.parentElement;
+  let late = 0;
   const done = () => {
+    clearTimeout(late); delete img.dataset.failed; home.querySelector(":scope > .fail")?.remove();
     if (buckets && !drawn.has(box)) { box.classList.add("ready"); reveal(box, img); return; } // stays hidden until it is in view
     img.classList.remove("wait"); if (!inWipe || $$("img", box).every((i) => i.complete && i.naturalWidth)) box.classList.add("ready");
   };
-  const failed = () => {
+  const failed = (slow) => {
+    // If the sharper AVIF copy fails, removing its source makes the browser load the WebP copy first.
+    if (slow !== true && !img.dataset.webp && $("source", img.parentElement)) { img.dataset.webp = "1"; for (const x of $$("source", img.parentElement)) x.remove(); return; }
     img.dataset.failed = "1"; box.classList.add("ready");
-    if (box.matches(".tile-art")) { if (!$(".miss", box)) box.append(make("span", { className: "miss", textContent: "This picture did not load." })); return; } // its title and link still work
-    if (box.parentElement.querySelector(":scope > .fail")) return;
+    if (home.querySelector(":scope > .fail")) return;
     const again = make("button", { type: "button", className: "btn", textContent: "Try again" });
-    const note = make("p", { className: "fail", role: "status" }, "This picture did not load.", again);
+    const note = make("p", { className: "fail", role: "status" }, slow === true ? "This picture is taking long to arrive." : "This picture did not load.", again);
     again.onclick = () => {
       note.remove(); box.classList.remove("ready");
       const fresh = (u) => u.replace(/\.(avif|webp)(\?\d+)?/g, `.$1?${Date.now()}`);
       for (const i of $$("img[data-failed]", box)) {
         i.removeAttribute("data-failed"); i.classList.add("wait");
-        for (const s of $$("source", i.parentElement)) s.srcset = fresh(s.srcset);
+        for (const x of $$("source", i.parentElement)) x.srcset = fresh(x.srcset);
         i.src = fresh(i.getAttribute("src"));
       }
+      clearTimeout(late); late = setTimeout(() => img.complete || failed(true), 20000);
     };
-    box.after(note);
+    if (box.matches(".tile-art")) home.append(note); else box.after(note);
   };
   img.addEventListener("load", done); img.addEventListener("error", failed);
-  if (img.complete) (img.naturalWidth ? done : failed)(); else img.classList.add("wait");
+  if (img.complete) (img.naturalWidth ? done : failed)();
+  else {
+    img.classList.add("wait");
+    // Every wait ends (LOD-04): 20 seconds after the picture comes into view, the visitor gets a retry.
+    box.addEventListener("inview", () => { if (!img.complete) late = setTimeout(() => img.complete || failed(true), 20000); }, { once: true });
+    timer?.observe(box);
+  }
 }
 
 // The bar can grow taller than planned when large text wraps its links. Sticky headings and scrolling use its real height.
@@ -80,7 +93,9 @@ if (brand && signs.length > 1 && !calm.matches) {
   let rest = 0;
   brand.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") rest = setTimeout(play, 250); });
   brand.addEventListener("pointerleave", () => clearTimeout(rest));
-  play();
+  let first = true;
+  try { first = !sessionStorage.getItem("hats"); sessionStorage.setItem("hats", "1"); } catch {} // a visit is one browser tab
+  if (first) play();
 }
 
 // Frame counter: on a project page, the picture in the middle of the window shows its number, such as "04 / 11".
@@ -128,7 +143,7 @@ if (frames.length) {
   const prev = btn("Previous"), next = btn("Next"), size = btn("Actual pixels"), close = btn("Close");
   const box = make("dialog", { className: "viewer" }, make("div", { className: "v-bar" }, cap, size, ...(frames.length > 1 ? [prev, next] : []), close), stage);
   box.setAttribute("aria-label", "Picture viewer"); stage.setAttribute("aria-label", "Picture at actual pixels. The arrow keys move around it."); document.body.append(box);
-  let at = 0, img, big = false;
+  let at = 0, img, big = false, slow = 0;
   const own = () => { const f = frames[at]; return [f.dataset.w / devicePixelRatio, f.dataset.h / devicePixelRatio]; };
   const fit = () => {
     const [w, h] = own(), k = Math.min(1, stage.clientWidth / w, stage.clientHeight / h);
@@ -143,8 +158,10 @@ if (frames.length) {
     cap.replaceChildren(name, make("span", { textContent: `${at + 1} of ${frames.length} · ${f.dataset.w} × ${f.dataset.h} pixels` }));
     const note = make("div", { className: "v-note", role: "status" }, "Loading the full picture…");
     img = make("img", { alt: $("img", f).alt, decoding: "async" });
-    img.onload = () => note.remove();
-    img.onerror = () => { const again = btn("Try again"); again.onclick = () => show(at); note.replaceChildren("The full picture did not load.", again); };
+    const stuck = (text) => { clearTimeout(slow); const again = btn("Try again"); again.onclick = () => show(at); note.replaceChildren(text, again); };
+    clearTimeout(slow); slow = setTimeout(() => img.complete || stuck("The full picture is taking long to arrive."), 20000);
+    img.onload = () => { clearTimeout(slow); note.remove(); };
+    img.onerror = () => stuck("The full picture did not load.");
     stage.replaceChildren(img, note); fit(); img.src = f.href;
   };
   let opener;
@@ -154,7 +171,7 @@ if (frames.length) {
   const toggle = (x = 0.5, y = 0.5) => { if (size.hidden) return; big = !big; fit(); if (big) { stage.scrollLeft = x * img.width - stage.clientWidth / 2; stage.scrollTop = y * img.height - stage.clientHeight / 2; } };
   size.onclick = () => toggle();
   box.addEventListener("keydown", (e) => { if (big || frames.length < 2) return; if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
-  box.addEventListener("close", () => { stage.replaceChildren(); opener.focus(); });
+  box.addEventListener("close", () => { clearTimeout(slow); stage.replaceChildren(); opener.focus(); });
   addEventListener("resize", () => box.open && fit());
   // With a mouse: click to switch the size, drag to look around. A finger scrolls the stage by itself.
   let from = null, moved = false;

@@ -27,6 +27,6 @@ groups:
       - {"n": "9", "cap": "First-person view", "span": "half"}
       - {"n": "12", "cap": "Recoil spring under the dust cover", "span": "half"}
 ---
-This was a personal project I produced in 2022/2023. It was inspired by a picture of someone's build on Reddit. The owner of the real rifle was shocked when I sent it to him!
+This was a personal project I produced in 2022–2023. It was inspired by a picture of someone's build on Reddit. The owner of the real rifle was shocked when I sent it to him!
 
 It was one of my last major personal projects before I transitioned to a career in IT to make a little more money for my family. I definitely consider this one of my favorite pieces.

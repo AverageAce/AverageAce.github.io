@@ -46,6 +46,19 @@ The renders are the reason the site exists. Everything else gives them room, say
 - Codex checks the built result against the UI rules, once.
 - The contact form works: the owner's first real message arrived.
 
+## Approved (21 December 2026, round 3)
+
+- New About text (with the owner's own hobbies line), new first lines on Contact and the missing page, two dated details fixed in the THAAD and KP9 texts.
+- The headline's two sentences stand as two statements, one under the other.
+- The line about the owner sits right on top of the resume button. The button is as wide as that line, with the tiles' selection corners and a moving arrow.
+- On phones, a project's first picture comes before its facts.
+- No zoom on tile pictures; the corners mark the tile.
+- A picture that takes over 20 seconds says so and offers a retry; one whose AVIF copy fails loads its WebP copy.
+- The hats play on the first page of a visit, and when the pointer rests on the logo.
+- The name in the bar is set in Saira Bold (width 87.5), as in the logo files, served as a font (99 KB).
+- Home, About, Resume, Contact and the missing page share the logo card as their link picture. Project pages keep their own first picture.
+- No visible credit for the logo's symbols; the license texts stay in `licenses/`.
+
 ## Look
 
 | Part | Value |

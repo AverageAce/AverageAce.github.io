@@ -12,7 +12,7 @@
 <meta property="og:description" content="{{ page.description | escape }}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ site.url }}{{ page.url | remove: '.html' }}">
-<meta property="og:image" content="{{ site.url }}/img/{{ page.lead | default: 'hyperion/1' }}.webp">
+<meta property="og:image" content="{{ site.url }}/img/{% if page.collection == "work" %}{{ page.lead }}.webp{% else %}link-preview.png{% endif %}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#171616">
 <link rel="icon" href="/img/favicon-32.png" sizes="32x32">
