@@ -71,6 +71,17 @@ The owner offered five Figma files. Claude and Codex (`gpt-6.3-astra`) assessed 
 - Still to come: the forecast widgets, once the owner changes their "Fort Washington" label in Figma (SF Mono, which the Figma connection cannot load).
 - Fixed with the owner's yes (22 December 2026): picture frames get their hairline back; `all:unset` on `.frame` had cleared the round 6 edge.
 
+## Approved (22 December 2026): Resume page layout
+
+The owner found the Resume page too plain beside the other pages and offered five print resume examples. Claude and Codex (`gpt-6.3-astra`) assessed them separately; three layouts were drawn on the real page and the owner chose the sidebar.
+
+- Header: the project pages' facts brief (Role, Based, Now) with corner brackets and a readout (roles, first year, linked projects), then the PDF and LinkedIn buttons.
+- A sidebar panel (skills as grouped tags, no ratings; education and certifications) on the left from 1100 px; below that it follows the jobs. It does not stay in view: it is taller than a laptop screen, so a sticky panel would hide its end.
+- Jobs on a rail, dates in Plex Mono on the left, role and employer on separate lines. Each job's marker is the logo hat it wore: headset (Palantir), cube (Torch, Impeller), code (CFD, Agile Defense), helmet (Army National Guard). The current jobs' dates are in the accent.
+- Jobs with work on the site link to it with a small picture: Torch to the THAAD Skills Trainer, Impeller to In the Black, SCAD to Deep Siege.
+- A few results in bold, on the site only (the owner's yes); each phrase is the resume's own words, listed in `resume-page.py`. The PDF keeps even text.
+- The text column stays at 66ch (TYP-06).
+
 ## Approved (21 December 2026): Resume page
 
 - The text column is limited to 66ch (full lines of about 75 to 83 letters, TYP-06), and the label and text columns sit centred under the section dividers, with equal room left and right (136 px each at 1440 px). Asked for by the owner, who named the Resume page as the hardest to read. Long job titles wrap normally, not balanced.

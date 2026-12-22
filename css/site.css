@@ -247,15 +247,45 @@ html:not(.js) .hint,html:not(.js) .wipe input,html:not(.js) .wipe .edge{display:
 .then-now tbody th{font-weight:600;width:28%}
 .then-now td:last-child{color:#fff}
 .hood{margin-bottom:0;padding-left:1.15em}.hood li{margin:0 0 .6em}.hood li::marker{color:var(--hot)}
-.cv{background:linear-gradient(rgb(255 255 255/.025),transparent 160px),var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:clamp(8px,2vw,24px) clamp(20px,3vw,32px)} /* one panel, the next surface up (COL-09); no shadow */
-.cv section{border-top:1px solid var(--line);padding:28px 0;display:grid;gap:12px 40px;grid-template-columns:minmax(0,var(--cv-text));justify-content:center;--cv-text:66ch} /* lines of about 75 letters (TYP-06); the columns sit centred under the dividers, with equal room left and right (owner, 21 December) */
-.cv section:first-child{border-top:0}
-.cv h2{color:var(--text)}
-.cv h3{text-wrap:pretty} /* a long job title fills the line before it wraps */
-.job{margin:0 0 28px}.job:last-child{margin:0}
-.job .when{color:var(--dim);margin:4px 0 10px}
-.cv ul{margin:0;padding-left:1.15em}.cv li{margin:0 0 .5em}.cv li::marker{color:var(--hot)}
-.cv p{margin:0 0 .6em}
+/* Resume (the owner's pick, 22 Dec 2026): the facts brief, a sidebar of skills and education, and a rail of jobs whose markers are the logo's hats. */
+.hat-defs{position:absolute;width:0;height:0;overflow:hidden}
+.cv-head{gap:6px}
+.cv-head .brief{margin:6px 0 4px}
+.cv-head .readout{font-size:.8125rem} /* .page-head p would set it at 20 px */
+.cv-cols{display:grid;gap:48px;margin-top:clamp(28px,4vw,44px)}
+.cv-side{align-self:start;background:linear-gradient(rgb(255 255 255/.025),transparent 160px),var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:24px} /* one panel, the next surface up (COL-09); no shadow */
+.cv-side section+section{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.cv-side h2{margin:0 0 16px;font-size:1.25rem}
+.cv-side h3{font-size:1rem;text-wrap:pretty}.cv-side p{margin:0 0 .6em;font-size:1rem}
+.chips{margin:0 0 20px}.chips:last-child{margin-bottom:0}
+.chips h3{margin:0 0 10px;color:var(--faint);font:var(--label);letter-spacing:.005em;font-size-adjust:.54}
+.chips ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{margin:0;padding:5px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--s2);font-size:.9375rem;line-height:1.35} /* tags, not ratings: no bars or dots */
+.chips li span{color:var(--dim)}
+.org{margin:3px 0 12px;color:var(--dim)}
+.job{margin:0 0 20px}.job:last-child{margin:0}
+.work-link{display:inline-flex;align-items:center;gap:14px;margin:8px 0 0;padding:8px 16px 8px 8px;border:1.5px solid var(--edge);border-radius:var(--r);color:var(--text);text-decoration:none;transition:border-color .15s}
+.work-pic{position:relative;flex:none;width:112px;aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:var(--s2)}
+.work-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.work-text{display:grid;gap:1px}
+.work-word{color:var(--faint);font:var(--label);letter-spacing:.005em;font-size-adjust:.54}
+.work-title{font-weight:600}
+.work-link .icon{width:1.2em;height:1.2em;color:var(--hot-text);transition:transform .2s var(--ease)}
+.work-link:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tl+.tl{margin-top:clamp(44px,6vw,72px)}
+.tl>h2{margin:0 0 22px}
+.lede{margin:0;max-width:60ch;font-size:1.25rem} /* about 78 letters a line at 20 px (TYP-06) */
+.rail{list-style:none;margin:0;padding:0;position:relative}
+.rail::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:var(--line)} /* the line the hats sit on */
+.stop{display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 14px;padding:0 0 36px}.stop:last-child{padding-bottom:0}
+.stop-when{grid-column:2;grid-row:1;margin:0;color:var(--dim);font:var(--data);letter-spacing:.01em;font-size-adjust:.56;font-variant-numeric:tabular-nums}
+.stop.now .stop-when{color:var(--hot-text)}
+.hat{grid-column:1;grid-row:1/span 2;position:relative;z-index:1;width:32px;height:32px}
+.stop-body{grid-column:2;min-width:0}
+.stop-body h3{font-size:1.1875rem;line-height:1.3;text-wrap:pretty} /* a long job title fills the line before it wraps */
+.stop-body p{margin:0 0 .6em}
+.stop-body ul{margin:0 0 .4em;padding-left:1.15em}.stop-body li{margin:0 0 .5em}.stop-body li::marker{color:var(--hot)}
+.stop-body strong{font-weight:600;color:#fff} /* a few results, on the site only (the owner's yes) */
 .links{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;max-width:640px}
 .links a{display:grid;gap:2px;padding:18px 20px;border:1.5px solid var(--edge);border-radius:var(--r);color:var(--text);text-decoration:none;transition:border-color .15s,transform .2s var(--ease)}
 .links strong{font-size:1.25rem}.links span{color:var(--dim)}
@@ -296,6 +326,7 @@ form h2{margin-bottom:4px}
   .next a:hover .next-title{transform:translateX(12px);color:var(--hot-text)}
   .switch label:hover>span{color:#fff}
   .chapters a:hover{border-color:#fff}
+  .work-link:hover{border-color:#fff}.work-link:hover .icon{transform:translateX(4px)}
   .hero-art:hover .hero-tag{background:#000}
 }
 @media (hover:none){.inspect{opacity:1;transform:none;padding:5px 11px}}
@@ -309,6 +340,11 @@ form h2{margin-bottom:4px}
 @media (min-width:760px){
   .shots{grid-template-columns:repeat(6,1fr);gap:36px 16px}
   .half{grid-column:span 3}.third{grid-column:span 2}
+  .stop{grid-template-columns:132px 44px minmax(0,66ch);gap:0 18px}
+  .stop-when{grid-column:1;grid-row:1;padding-top:10px;text-align:right}
+  .hat{grid-column:2;grid-row:1;width:44px;height:44px}
+  .stop-body{grid-column:3;grid-row:1;padding-top:6px}
+  .rail::before{left:calc(132px + 18px + 21px)}
   /* A row of half or third pictures: each as wide as its shape asks, so the row shares one height and nothing is cropped (--ar from css/work.css). */
   .row{grid-column:1/-1;display:flex;gap:16px;align-items:start}
   .row>.shot{flex:var(--ar,100) 1 0;min-width:0}
@@ -323,9 +359,12 @@ form h2{margin-bottom:4px}
   .tile-lead .tile-title{font-size:1.6rem}
   .grid-ui{grid-template-columns:repeat(3,1fr)} /* six projects: two rows of three */
   .film-row{grid-template-columns:repeat(3,1fr)} /* from 1000 px the three players keep usable controls */
-  .cv section{grid-template-columns:200px minmax(0,var(--cv-text))}.cv h2{font-size:1.5rem}
   .contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 72px;align-items:start}
   .contact form{margin-top:clamp(36px,6vw,72px)}
+}
+@media (min-width:1100px){
+  .cv-cols{grid-template-columns:320px minmax(0,1fr);gap:56px} /* the sidebar on the left, as the owner picked; the jobs come first in reading order */
+  .cv-side{grid-column:1;grid-row:1}.cv-main{grid-column:2}
 }
 @media (max-width:759px){
   :root{--bar-h:60px;--depth:14px} /* the facts sit 22 px under the first picture */
