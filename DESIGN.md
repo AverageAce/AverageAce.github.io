@@ -101,7 +101,7 @@ The owner found the Engineered fonts hard to read and out of keeping with the si
 
 - Its own page, `/how-i-built-this`, linked from the end of About and from the footer. It tells the story with pictures: the 2024 site written by hand for CS50x (Bootstrap, 16 pages, live 20 November 2024), then the 2026 rebuild with AI agents (Claude Code building, Codex as a second opinion), round by round. The words are a draft for the owner to edit.
 - Pictures: screenshots of the 2024 site and of Home at five commits of the rebuild, 1280 × 800 on a 2x screen. Originals in `_Resume/work/site/history`; web copies in `img/built/`, made the way `tools/images.mjs` makes every picture.
-- A then-and-now table measured on the real pages: Home downloads 5.00 MB on opening in 2024 and 1.22 MB now (1440 × 900, 2x screen, nothing cached).
+- A then-and-now table measured on the real pages: Home downloads 5.00 MB on opening in 2024 and 1.13 MB now (1440 × 900, 2x screen, nothing cached; measured again 22 December 2026).
 
 ## Approved (21 December 2026, round 7)
 
@@ -206,9 +206,19 @@ Checked by Claude, with one independent check and one follow-up by Codex (`gpt-6
 
 | Rule | Place | State |
 | --- | --- | --- |
-| BTN-01 | THAAD videos | "Part 1" and "part 2" do not say what each shows |
 | ACC-01 | Project pages on phones | A screen reader hears the facts before the first picture; the eye sees the picture first (round 3 choice). Left: neither depends on the other. Codex flags it |
-| LAY-07 | Fonts | Stand-in fonts are not tuned to the real ones' sizes, so text may shift slightly as fonts load. Not measured |
+| LAY-07 | Fonts | Measured 22 December 2026: Arial now stands in for Plex while it loads (1.3% narrower at the same letter height, against 2.5% for system-ui). `size-adjust` cannot close the rest: `font-size-adjust` cancels it. Plex is preloaded, so the shift shows only on a slow first load. Measured shift, page height with Arial against Plex: 0 to 61 px on most pages (was up to 141 px with system-ui); the Resume page at 1440 px moves 115 px, because its 66ch column is measured in the stand-in font. Left open as the smallest remaining gap |
+
+### Final check (22 December 2026)
+
+Claude and Codex (`gpt-6.3-astra`) checked the site before launch. Fixed:
+
+- The 2024 KP9 screenshot on How I built this site showed the old KP9 text; its paragraph is now blurred (original archived in `_Resume/work/site/history/archive/`), and `clean-history.sh` also drops the readable copies from the history. Found by Codex.
+- Reflow at 320 px (ACC, LAY): the then-and-now table and the next-project title ("Environments") no longer scroll sideways.
+- Resume: facts before buttons on phones (ACC-01), `role="list"` on the rail and tag lists, the job pictures get the placeholder, reveal and retry, the readout says "3 projects linked below". Found by Codex.
+- How I built this site: the JavaScript sentence now says the final-and-clay comparisons stay at half and half without it. Found by Codex.
+
+Left open, for the owner: the rail line runs past the last hat (LAY-05, Codex); the `font` shorthand clears `font-size-adjust` on the menu and resume button, and every page preloads Plex Mono and Saira (LAY-07, Codex; changing either changes the look or speed slightly); four claims on How I built this site for the owner's word edit.
 
 ### Waiting checks
 

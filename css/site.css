@@ -8,8 +8,8 @@
   --text:#e8e4e1; --dim:#b8b1ac; --faint:#9b948f;
   --hot:#e74c32; --hot-text:#ff8266;
   --line:rgb(255 255 255/.13); --edge:rgb(255 255 255/.5);
-  --title:"IBM Plex Sans",system-ui,sans-serif;
-  --label:500 .8125rem/1.45 "IBM Plex Sans",system-ui,sans-serif; --data:400 .8125rem/1.45 "IBM Plex Mono",ui-monospace,monospace; --nav:500 .875rem/1 "IBM Plex Sans",system-ui,sans-serif;
+  --title:"IBM Plex Sans",Arial,system-ui,sans-serif; /* Arial stands in while Plex loads: at the same letter height it is 1.3% narrower, against 2.5% for system-ui (LAY-07, measured 22 Dec 2026) */
+  --label:500 .8125rem/1.45 "IBM Plex Sans",Arial,system-ui,sans-serif; --data:400 .8125rem/1.45 "IBM Plex Mono",ui-monospace,monospace; --nav:500 .875rem/1 "IBM Plex Sans",Arial,system-ui,sans-serif;
   --r:6px; --bar-h:64px; --pad:clamp(16px,4vw,48px);
   --ease:cubic-bezier(.22,1,.36,1);
   --corner:var(--hot-text);
@@ -28,7 +28,7 @@ html{background:var(--bg);scroll-padding-top:calc(var(--bar-now,var(--bar-h)) + 
 html:has(.group){scroll-padding-top:calc(var(--bar-now,var(--bar-h)) + 96px)} /* room for the sticky section heading */
 /* Background (round 5): one dot in the middle of every 32 px square of a faint grid, over the whole page, with a soft red-orange glow from the top left.
    Kept well below the dividers (13% white): lines at 1% (every 160 px a little more), dots at 4.5%. Dots never touch a line (COL-01). */
-body{margin:0;background:var(--grid-bg),radial-gradient(1100px 680px at 8% -160px,rgb(231 76 50/.07),transparent 68%),radial-gradient(1000px 800px at 105% 300px,rgb(255 240 230/.03),transparent 70%),var(--bg);color:var(--text);font:400 1.125rem/1.6 "IBM Plex Sans",system-ui,sans-serif;font-size-adjust:.525;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;background:var(--grid-bg),radial-gradient(1100px 680px at 8% -160px,rgb(231 76 50/.07),transparent 68%),radial-gradient(1000px 800px at 105% 300px,rgb(255 240 230/.03),transparent 70%),var(--bg);color:var(--text);font:400 1.125rem/1.6 "IBM Plex Sans",Arial,system-ui,sans-serif;font-size-adjust:.525;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1;width:100%;max-width:1400px;margin:0 auto;padding:0 var(--pad) 96px;outline:0}
 h1,h2,h3,.tile-title,.next-title{font-family:var(--title)}
 h1,h2,h3{line-height:1.12;text-wrap:balance;margin:0}
@@ -121,7 +121,7 @@ main:has(> .home-hero){max-width:none;padding:0}
 
 /* Placeholders: the shape of the picture, with a light that crosses it until the picture is there */
 .tile-art,.frame,.wipe,.portrait,.hero-art,.layer,.next-art{background:var(--s2)}
-.tile-art::before,.frame::before,.wipe::before,.portrait::before,.hero-art::before,.layer::before,.next-art::before,.v-pic::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgb(255 255 255/.09) 50%,transparent 75%);animation:sweep 1.5s linear infinite}
+.tile-art::before,.frame::before,.wipe::before,.portrait::before,.hero-art::before,.layer::before,.next-art::before,.v-pic::before,.work-pic::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 25%,rgb(255 255 255/.09) 50%,transparent 75%);animation:sweep 1.5s linear infinite}
 .ready::before{display:none}
 .js img.wait{opacity:0}
 img{transition:opacity .35s}
@@ -189,7 +189,7 @@ html:not(.js) .views .switch{display:none}
 .next a{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:center;padding:32px 0;color:var(--text);text-decoration:none}
 .next-art{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r)}
 .next-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.next-text{display:grid;gap:4px;min-width:0}
+.next-text{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0} /* the column may shrink, so a long title hyphenates at 320 px instead of running off the page */
 .next-meta{color:var(--faint);font:var(--label);letter-spacing:.005em;font-size-adjust:.54}
 .all-work{margin:0}.all-work a{display:inline-flex;align-items:center;min-height:44px}
 .next-word{color:var(--dim)}
@@ -246,6 +246,7 @@ html:not(.js) .hint,html:not(.js) .wipe input,html:not(.js) .wipe .edge{display:
 .then-now thead th{color:var(--faint);font:var(--label);letter-spacing:.005em;font-size-adjust:.54}
 .then-now tbody th{font-weight:600;width:28%}
 .then-now td:last-child{color:#fff}
+@media (max-width:420px){.then-now th,.then-now td{padding-right:8px}} /* fits 320 px without sideways scroll (ACC reflow) */
 .hood{margin-bottom:0;padding-left:1.15em}.hood li{margin:0 0 .6em}.hood li::marker{color:var(--hot)}
 /* Resume (the owner's pick, 22 Dec 2026): the facts brief, a sidebar of skills and education, and a rail of jobs whose markers are the logo's hats. */
 .hat-defs{position:absolute;width:0;height:0;overflow:hidden}
@@ -376,8 +377,9 @@ form h2{margin-bottom:4px}
   .bar nav a::after{left:clamp(3px,1.2vw,14px);right:clamp(3px,1.2vw,14px)}
   .of{display:none}
   .project{display:flex;flex-direction:column}.head{display:contents}
-  .trail{order:0;margin-top:20px}.head h1{order:1;margin:10px 0 20px}.hero{order:2}.brief{order:3;margin:22px 0 0}
+  .trail{order:0;margin-top:20px}.head h1{order:1;margin:10px 0 20px}.hero{order:2}.head .brief{order:3;margin:22px 0 0} /* project pages only: the Resume keeps its facts before its buttons (ACC-01) */
   .next a{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+  .next-title{font-size:clamp(1.5rem,7.5vw,1.8rem)} /* below 360 px the title shrinks a little, so one long word ("Environments") fits whole */
   .hero-tag{bottom:10px}.hero-tag .nowrap{display:none} /* phones: the project name only, so the label stays one short line */
   .project>:not(.head):not(.hero){order:4}.project>.story{margin-bottom:0} /* flex items keep both margins */
 }

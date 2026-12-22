@@ -37,14 +37,14 @@ const watch = calm.matches || !window.IntersectionObserver ? null : new Intersec
 // Pictures: hide the placeholder when a picture arrives; say so when it does not, and offer another try.
 const timer = window.IntersectionObserver ? new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { timer.unobserve(e.target); e.target.dispatchEvent(new Event("inview")); } }) : null;
 const track = (img) => {
-  const box = img.closest(".tile-art, .frame, .portrait, .wipe, .hero-art, .layer, .next-art");
+  const box = img.closest(".tile-art, .frame, .portrait, .wipe, .hero-art, .layer, .next-art, .work-pic");
   if (!box) return;
   const inWipe = box.classList.contains("wipe");
   // A picture already here when the page opens (a return visit) shows at once; only one that arrives gets buckets.
   const buckets = watch && !inWipe && !img.complete;
   if (buckets) watch.observe(box);
   // A failure note goes after a link, never inside it (a tile, the next project), and after any other picture.
-  const linked = box.matches(".tile-art, .next-art"), home = linked ? box.closest("li, nav") : box.matches(".layer") ? box.closest(".views") : box.parentElement;
+  const linked = box.matches(".tile-art, .next-art, .work-pic"), home = linked ? (box.closest(".work-link")?.parentElement || box.closest("li, nav")) : box.matches(".layer") ? box.closest(".views") : box.parentElement;
   let late = 0;
   const done = () => {
     clearTimeout(late); delete img.dataset.failed; if (!$("img[data-failed]", box)) home.querySelector(":scope > .fail")?.remove();

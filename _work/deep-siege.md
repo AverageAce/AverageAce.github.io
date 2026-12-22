@@ -12,7 +12,7 @@ year: "2015"
 place: "SCAD"
 order: 6
 part_of: ""
-links: [{"text": "Watch gameplay, part 1", "len": "4:34, YouTube", "url": "https://www.youtube.com/watch?v=fF1-t58zp1M"}, {"text": "Watch gameplay, part 2", "len": "4:02, YouTube", "url": "https://www.youtube.com/watch?v=G3B7pc6mXD8"}]
+links: [{"text": "Watch the gameplay video, without narration", "len": "4:34, YouTube", "url": "https://www.youtube.com/watch?v=fF1-t58zp1M"}, {"text": "Watch the final cut", "len": "4:02, YouTube", "url": "https://www.youtube.com/watch?v=G3B7pc6mXD8"}]
 groups:
   - name: "In the game"
     pics:
