@@ -12,12 +12,17 @@ hero: {"id": "hyperion/1", "slug": "in-the-black", "cap": "Hyperion Heavy Fighte
 <div class="intro">
   <h1>Worlds, machines, and the interfaces that run them. <span class="h1-next">I change hats often, and effort never.</span></h1>
   <p>I’m Casey, thanks for visiting. I’m a multi-disciplinary technical artist currently building mixed reality interfaces in Unity and C# near Washington, DC.</p>
-  <p class="actions"><a class="btn btn-main btn-go" href="/resume">Read my resume {% include icon-arrow.html %}</a></p>
+  <p class="actions"><a class="btn btn-main btn-go" href="/resume">Read my resume {% include icon-arrow.html %}</a> <a class="btn" href="#interfaces">See interface work</a></p>
 </div>
 {% assign top = site.work | where: "part_of", "" | sort: "order" %}
 <h2 class="grid-title">Selected renders, 2014 to 2023 <span class="nowrap">· {{ top.size }} projects</span></h2>
 <ul class="grid grid-home">
 {% for p in top %}{% if forloop.first %}{% include tile.html p=p lead=true %}{% else %}{% assign soon = false %}{% if forloop.index < 4 %}{% assign soon = true %}{% endif %}{% include tile.html p=p eager=soon %}{% endif %}{% endfor %}
 <li class="more-cell"><a href="https://www.artstation.com/averageace"><span class="more-name">More work</span><span class="more-where">on ArtStation {% include icon-arrow.html %}</span><span class="sel" aria-hidden="true"></span></a></li>
+</ul>
+{% assign ui = site.work | where: "part_of", "interfaces" | sort: "order" %}
+<h2 class="grid-title" id="interfaces">Interfaces and graphics <span class="nowrap">· {{ ui.size }} projects</span></h2>
+<ul class="grid grid-home grid-ui">
+{% for p in ui %}{% include tile.html p=p %}{% endfor %}
 </ul>
 </div>

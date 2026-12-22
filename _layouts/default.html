@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 {% if page.url contains "/contact" and site.contact_key and site.contact_key != "" %}{% assign mail = "https://api.web3forms.com" %}{% else %}{% assign mail = "'none'" %}{% endif -%}
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src {{ mail }}; form-action {{ mail }}; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src {{ mail }}; form-action {{ mail }}; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.url == "/" %}Casey Arterburn, technical artist and mixed reality developer{% else %}{{ page.title }} · Casey Arterburn{% endif %}</title>
 <meta name="description" content="{{ page.description | escape }}">

@@ -141,7 +141,7 @@ img{transition:opacity .35s}
 .facts dd{margin:0;font-weight:600}
 .hero .shot{margin:0}
 .shot{margin:0;min-width:0;display:grid;justify-items:center;align-content:start;grid-column:1/-1}
-.frame{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;overflow:hidden;border-radius:var(--r);background:var(--s2);cursor:zoom-in}
+.frame{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;overflow:hidden;border-radius:var(--r);background:var(--s2);box-shadow:var(--edge-lit);cursor:zoom-in} /* the hairline again: all:unset had cleared it (round 6) */
 /* Frame counter: which picture of the page this is, in the corner of the one in view (js/site.js). */
 .counter{position:absolute;left:12px;bottom:12px;padding:5px 9px;border-radius:4px;background:rgb(13 12 12/.86);color:#fff;font:var(--data);letter-spacing:.01em;font-size-adjust:.56;pointer-events:none;transition:opacity .2s}
 .counter.new{opacity:0}
@@ -152,9 +152,13 @@ img{transition:opacity .35s}
 figcaption{width:100%;color:var(--dim);font-size:1rem;padding:10px 2px 0}
 .hero figcaption{text-align:center}
 .story{margin:clamp(36px,6vw,72px) 0;font-size:1.25rem}
-.group,.compare,.views{margin-top:clamp(48px,8vw,104px)}
+.group,.compare,.views,.films{margin-top:clamp(48px,8vw,104px)}
 .group>h2{position:sticky;top:var(--bar-now,var(--bar-h));z-index:3;padding:14px 0;background:rgb(23 22 22/.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);margin-bottom:8px} /* frosted like the bar, so no plain band slides over the pattern */
-.compare>h2,.views>h2{margin-bottom:18px}
+.compare>h2,.views>h2,.films>h2{margin-bottom:18px}
+.film-row{display:grid;gap:28px 16px;grid-template-columns:1fr}
+.film{margin:0}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r);background:#000}
+.grid+.grid-title{margin-top:clamp(56px,8vw,96px)} /* the second shelf on Home: interfaces and graphics */
 /* Named views (round 7): one frame, several renders from one camera. Orange corners slide to the chosen view (MOT-08). */
 .switch{position:relative;display:inline-flex;flex-wrap:wrap;gap:4px;margin:0 0 16px;padding:4px;border:1.5px solid var(--edge);border-radius:calc(var(--r) + 4px);background:var(--s1)}
 .switch label{position:relative;display:inline-flex}
@@ -317,6 +321,8 @@ form h2{margin-bottom:4px}
   .grid{grid-template-columns:repeat(4,1fr)}
   .tile-lead{grid-row:span 2}.tile-lead .tile-pic,.tile-lead .tile-art{flex:1}.tile-lead .tile-art{aspect-ratio:auto}
   .tile-lead .tile-title{font-size:1.6rem}
+  .grid-ui{grid-template-columns:repeat(3,1fr)} /* six projects: two rows of three */
+  .film-row{grid-template-columns:repeat(3,1fr)} /* from 1000 px the three players keep usable controls */
   .cv section{grid-template-columns:200px minmax(0,var(--cv-text))}.cv h2{font-size:1.5rem}
   .contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 72px;align-items:start}
   .contact form{margin-top:clamp(36px,6vw,72px)}
@@ -346,7 +352,7 @@ form h2{margin-bottom:4px}
   ::view-transition-new(root){animation-duration:.22s}
   .intro h1{animation:settle .45s var(--ease)}
   @supports (animation-timeline:view()){
-    .shots .shot,.grid-home .tile:nth-child(n+6),.grid-home .more-cell{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    .shots .shot,.grid-home:not(.grid-ui) .tile:nth-child(n+6),.grid-home .more-cell{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
     /* Depth on scroll: the first picture of a project trails the page by up to 32 px. Moved whole, never enlarged, so it stays sharp. */
     .hero .shot{animation:depth linear both;animation-timeline:scroll(root);animation-range:0px 400px}
   }

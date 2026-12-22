@@ -295,3 +295,15 @@ if (form) {
     }[result], true);
   });
 }
+
+// A film that does not load says so and offers a retry, as a picture does (LOD-04).
+for (const v of $$(".film video")) {
+  const src = $("source", v);
+  src?.addEventListener("error", () => {
+    if (v.parentElement.querySelector(".fail")) return;
+    const again = make("button", { type: "button", className: "btn", textContent: "Try again" });
+    const note = make("p", { className: "fail", role: "status" }, "This film did not load.", again);
+    again.onclick = () => { note.remove(); src.src = src.getAttribute("src").replace(/(\?\d+)?$/, `?${Date.now()}`); v.load(); };
+    v.after(note);
+  });
+}

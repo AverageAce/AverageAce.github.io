@@ -7,7 +7,7 @@ layout: default
 {%- assign parts = site.work | where: "part_of", page.slug | sort: "order" -%}
 <article class="project">
   <header class="head">
-    <p class="trail"><a href="/">Work</a>{% if parent %} <span aria-hidden="true">/</span> <a href="{{ parent.url }}">{{ parent.title }}</a>{% endif %}</p>
+    <p class="trail"><a href="/">Work</a>{% if page.part_of == "interfaces" %} <span aria-hidden="true">/</span> <a href="/#interfaces">Interfaces and graphics</a>{% endif %}{% if parent %} <span aria-hidden="true">/</span> <a href="{{ parent.url }}">{{ parent.title }}</a>{% endif %}</p>
     <h1>{{ page.title }}</h1>
     <div class="brief">
       <dl class="facts">
@@ -16,10 +16,20 @@ layout: default
         {% if page.place %}<div><dt>Made {% if page.place_word %}{{ page.place_word }}{% else %}at{% endif %}</dt><dd>{{ page.place }}</dd></div>{% endif %}
         <div class="wide"><dt>Tools</dt><dd>{{ page.tools }}</dd></div>
       </dl>
-      <p class="readout">{% if parent %}Part {{ i }} of {{ ring.size }} in {{ parent.title }}{% else %}Project {{ i | prepend: "0" | slice: -2, 2 }} of {{ ring.size | prepend: "0" | slice: -2, 2 }}{% endif %}{% if parts.size > 0 %} · {{ parts.size }} parts{% else %} · {{ pics }} picture{% if pics != 1 %}s{% endif %}{% endif %}{% if page.compare %} · final and clay{% endif %}{% if page.views %} · {{ page.views.items.size }} {{ page.views.words }}{% endif %}</p>
+      <p class="readout">{% if parent %}Part {{ i }} of {{ ring.size }} in {{ parent.title }}{% else %}Project {{ i | prepend: "0" | slice: -2, 2 }} of {{ ring.size | prepend: "0" | slice: -2, 2 }}{% endif %}{% if parts.size > 0 %} · {{ parts.size }} parts{% else %} · {{ pics }} picture{% if pics != 1 %}s{% endif %}{% endif %}{% if page.films %} · {{ page.films.size }} films{% endif %}{% if page.compare %} · final and clay{% endif %}{% if page.views %} · {{ page.views.items.size }} {{ page.views.words }}{% endif %}</p>
     </div>
   </header>
   <div class="hero vt-{{ page.slug }}">{% include shot.html id=page.lead cap=page.lead_cap name=page.title eager=true %}</div>
+  {% if page.films %}
+  <section class="films" id="films" aria-labelledby="h-films">
+    <h2 id="h-films">{{ page.films_title }}</h2>
+    <div class="film-row">{% for f in page.films %}{% assign fim = site.data.images[f.poster] %}
+      <figure class="film">
+        <video controls preload="none" playsinline width="{{ fim.w }}" height="{{ fim.h }}" poster="/img/{{ f.poster }}.webp" aria-label="{{ page.title | append: ': ' | append: f.cap | escape }}"><source src="/film/{{ f.file }}.mp4" type="video/mp4"></video>
+        <figcaption>{{ f.cap }} <span class="len">{{ f.len }}</span></figcaption>
+      </figure>{% endfor %}
+    </div>
+  </section>{% endif %}
   {% if page.compare %}
   {% assign a = site.data.images[page.compare.from] %}
   <section class="compare" id="final-and-clay" aria-labelledby="h-compare">

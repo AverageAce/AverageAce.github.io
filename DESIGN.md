@@ -59,6 +59,18 @@ The renders are the reason the site exists. Everything else gives them room, say
 - Home, About, Resume, Contact and the missing page share the logo card as their link picture. Project pages keep their own first picture.
 - No visible credit for the logo's symbols; the license texts stay in `licenses/`.
 
+## Approved (21 December 2026, Figma round)
+
+The owner offered five Figma files. Claude and Codex (`gpt-6.3-astra`) assessed them separately; the owner chose on the Figma work page.
+
+- Chosen: Ballast, Training, a selection of widgets, the radio displays, the Special Forces logo animation (with the motion graphics in `_Resume/work/motion-graphics`) and the zeroing target. Both models advised against the radio displays and the insignia animation; the owner chose them anyway. Left out: the drone-team shirt art and the pin-up art.
+- Where: a second shelf on Home, "Interfaces and graphics", under the renders, two rows of three at 1000 px and up; Ballast first. A quiet "See interface work" button next to the resume button jumps to it. The menu is unchanged. Each piece is a project page with `part_of: "interfaces"`, so the render shelf still counts 8 and each shelf numbers and cycles its own projects.
+- Pictures: exported from Figma at 3x (radio at 4x, title cards and the target at 1x), one phone screen tall, in rows of three; no device frames. Lead pictures compose three screens on the site's dark ground at 4:3. Sample data: Ballast's and Training's figures are invented in the files; on copies on a "Portfolio · sample data" page in Scratchpad, Claude also replaced the widget agenda entries, the fitness-test date and record score. The originals are untouched.
+- Films: the three clips play from the site (`/film/`, metadata stripped, faststart), with controls, no autoplay and a poster; `media-src 'self'` added to the content security policy.
+- Words: drafts by Claude from the owner's facts and case studies, within the owner's "must not say" lists; the owner accepted them as drafted and gave the remaining facts (interface pages, 22 December 2026). Codex reviewed the built pages; its clear fixes are in (no "my unit" beside the insignia, no full dates above the Training countdown, invented-data captions, films three-up from 1000 px with a retry, a breadcrumb to the shelf).
+- Still to come: the forecast widgets, once the owner changes their "Fort Washington" label in Figma (SF Mono, which the Figma connection cannot load).
+- Fixed with the owner's yes (22 December 2026): picture frames get their hairline back; `all:unset` on `.frame` had cleared the round 6 edge.
+
 ## Approved (21 December 2026): Resume page
 
 - The text column is limited to 66ch (full lines of about 75 to 83 letters, TYP-06), and the label and text columns sit centred under the section dividers, with equal room left and right (136 px each at 1440 px). Asked for by the owner, who named the Resume page as the hardest to read. Long job titles wrap normally, not balanced.
